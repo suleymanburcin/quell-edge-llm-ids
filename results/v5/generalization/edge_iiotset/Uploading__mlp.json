@@ -1,0 +1,51 @@
+{
+ "unseen_recall": 1.0,
+ "benign_fpr": 0.0,
+ "known_recall": 1.0,
+ "n_unseen": 2054,
+ "n_benign": 4861,
+ "n_known": 5000,
+ "auroc_unseen": 1.0,
+ "auroc_known": 1.0,
+ "recall_at_fpr_roc_point": {
+  "0.01": {
+   "threshold": 3.802776336669922e-05,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "achieved_benign_fpr": 0.0045
+  },
+  "0.05": {
+   "threshold": 3.802776336669922e-05,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "achieved_benign_fpr": 0.0045
+  }
+ },
+ "recall_at_fpr_val_threshold": {
+  "0.01": {
+   "threshold": 0.00027304887771606445,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "test_benign_fpr": 0.0035,
+   "val_benign_fpr": 0.003,
+   "n_val_benign": 2000
+  },
+  "0.05": {
+   "threshold": 9.238719940185547e-05,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "test_benign_fpr": 0.0043,
+   "val_benign_fpr": 0.0495,
+   "n_val_benign": 2000
+  }
+ },
+ "fold": "Uploading",
+ "members": [
+  "Uploading"
+ ],
+ "det": "mlp",
+ "n_train": 25328,
+ "K": 14,
+ "seed": 42,
+ "sec": 5
+}

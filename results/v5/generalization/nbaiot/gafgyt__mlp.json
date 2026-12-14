@@ -1,0 +1,55 @@
+{
+ "unseen_recall": 0.3178,
+ "benign_fpr": 0.0148,
+ "known_recall": 1.0,
+ "n_unseen": 5000,
+ "n_benign": 5000,
+ "n_known": 5000,
+ "auroc_unseen": 0.9861,
+ "auroc_known": 0.9897,
+ "recall_at_fpr_roc_point": {
+  "0.01": {
+   "threshold": 1.0,
+   "unseen_recall": 0.0,
+   "known_recall": 0.0,
+   "achieved_benign_fpr": 0.0
+  },
+  "0.05": {
+   "threshold": 9.5367431640625e-07,
+   "unseen_recall": 0.9986,
+   "known_recall": 1.0,
+   "achieved_benign_fpr": 0.0394
+  }
+ },
+ "recall_at_fpr_val_threshold": {
+  "0.01": {
+   "threshold": 0.050103843212127686,
+   "unseen_recall": 0.9708,
+   "known_recall": 1.0,
+   "test_benign_fpr": 0.0154,
+   "val_benign_fpr": 0.0095,
+   "n_val_benign": 2000
+  },
+  "0.05": {
+   "threshold": 5.9604644775390625e-06,
+   "unseen_recall": 0.9986,
+   "known_recall": 1.0,
+   "test_benign_fpr": 0.0278,
+   "val_benign_fpr": 0.0495,
+   "n_val_benign": 2000
+  }
+ },
+ "fold": "gafgyt",
+ "members": [
+  "gafgyt_combo",
+  "gafgyt_junk",
+  "gafgyt_scan",
+  "gafgyt_tcp",
+  "gafgyt_udp"
+ ],
+ "det": "mlp",
+ "n_train": 12000,
+ "K": 6,
+ "seed": 42,
+ "sec": 3
+}

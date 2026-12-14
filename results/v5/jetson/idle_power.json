@@ -1,0 +1,12 @@
+{
+ "seconds": 60,
+ "mean_w": 6.032,
+ "max_w": 6.378,
+ "n_samples": 573,
+ "ram_peak_mb": 943,
+ "ram_min_mb": 928,
+ "swap_peak_mb": 22,
+ "tj_max_c": 47.593,
+ "gpu_util_mean": 0.0,
+ "note": "board input power (VDD_IN) with no detector loaded, same state as the runs"
+}

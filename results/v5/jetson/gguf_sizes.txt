@@ -1,0 +1,6 @@
+-rw-r--r-- 1 bluefin bluefin  994156192 Ara 12 08:11 /home/bluefin/jetson_bundle_v5/edge_iiotset_s42/qwen05/model-f16.gguf
+-rw-r--r-- 1 bluefin bluefin  397807264 Ara 12 08:11 /home/bluefin/jetson_bundle_v5/edge_iiotset_s42/qwen05/model-q4_k_m.gguf
+-rw-r--r-- 1 bluefin bluefin  531067552 Ara 12 08:11 /home/bluefin/jetson_bundle_v5/edge_iiotset_s42/qwen05/model-q8_0.gguf
+-rw-r--r-- 1 bluefin bluefin 3093668704 Ara 12 08:09 /home/bluefin/jetson_bundle_v5/edge_iiotset_s42/qwen15/model-f16.gguf
+-rw-r--r-- 1 bluefin bluefin  986047840 Ara 12 08:10 /home/bluefin/jetson_bundle_v5/edge_iiotset_s42/qwen15/model-q4_k_m.gguf
+-rw-r--r-- 1 bluefin bluefin 1646572384 Ara 12 08:09 /home/bluefin/jetson_bundle_v5/edge_iiotset_s42/qwen15/model-q8_0.gguf

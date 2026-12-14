@@ -1,0 +1,51 @@
+{
+ "unseen_recall": 1.0,
+ "benign_fpr": 0.0,
+ "known_recall": 1.0,
+ "n_unseen": 201,
+ "n_benign": 4861,
+ "n_known": 5000,
+ "auroc_unseen": 1.0,
+ "auroc_known": 1.0,
+ "recall_at_fpr_roc_point": {
+  "0.01": {
+   "threshold": 9.715557098388672e-05,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "achieved_benign_fpr": 0.001
+  },
+  "0.05": {
+   "threshold": 9.715557098388672e-05,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "achieved_benign_fpr": 0.001
+  }
+ },
+ "recall_at_fpr_val_threshold": {
+  "0.01": {
+   "threshold": 9.715557098388672e-05,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "test_benign_fpr": 0.001,
+   "val_benign_fpr": 0.0,
+   "n_val_benign": 2000
+  },
+  "0.05": {
+   "threshold": 7.295608520507812e-05,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "test_benign_fpr": 0.0656,
+   "val_benign_fpr": 0.034,
+   "n_val_benign": 2000
+  }
+ },
+ "fold": "Fingerprinting",
+ "members": [
+  "Fingerprinting"
+ ],
+ "det": "mlp",
+ "n_train": 26728,
+ "K": 14,
+ "seed": 42,
+ "sec": 12
+}

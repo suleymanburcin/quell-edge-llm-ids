@@ -1,0 +1,68 @@
+{
+ "unseen_recall": 1.0,
+ "benign_fpr": 0.0,
+ "known_recall": 1.0,
+ "n_unseen": 2054,
+ "n_benign": 4861,
+ "n_known": 5000,
+ "auroc_unseen": 1.0,
+ "auroc_known": 1.0,
+ "recall_at_fpr_roc_point": {
+  "0.01": {
+   "threshold": 6.139278411865234e-05,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "achieved_benign_fpr": 0.0004
+  },
+  "0.05": {
+   "threshold": 6.139278411865234e-05,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "achieved_benign_fpr": 0.0004
+  }
+ },
+ "recall_at_fpr_val_threshold": {
+  "0.01": {
+   "threshold": 9.036064147949219e-05,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "test_benign_fpr": 0.0002,
+   "val_benign_fpr": 0.002,
+   "n_val_benign": 2000
+  },
+  "0.05": {
+   "threshold": 8.726119995117188e-05,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "test_benign_fpr": 0.0002,
+   "val_benign_fpr": 0.0375,
+   "n_val_benign": 2000
+  }
+ },
+ "fold": "Uploading",
+ "members": [
+  "Uploading"
+ ],
+ "det": "modernbert",
+ "n_train": 25328,
+ "K": 14,
+ "seed": 42,
+ "sec": 863,
+ "model": "answerdotai/ModernBERT-base",
+ "max_len": 481,
+ "max_len_main_run": 481,
+ "len_stats": {
+  "p50": 460.0,
+  "p99": 465.0,
+  "max": 492,
+  "max_len": 481,
+  "trunc_rate": 0.0003333333333333333,
+  "n": 3000
+ },
+ "lr": 5e-05,
+ "bs": 8,
+ "ga": 2,
+ "train_s": 786,
+ "resumed_from": null,
+ "peak_gpu_mem_gb": 5.1
+}

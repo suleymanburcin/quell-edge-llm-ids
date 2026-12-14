@@ -1,0 +1,50 @@
+0.00.103.738 I srv  llama_server: initializing ...
+0.00.103.763 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.104.474 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.106.663 I srv    load_model: loading model '/home/bluefin/jetson_bundle_v5/edge_iiotset_s42/qwen15/model-f16.gguf'
+0.01.204.273 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.19.336.492 W llama_init_from_model: model default pooling_type is [-1], but [3] was specified
+0.19.507.844 I cmn          init: llama threadpool init, n_threads = 6
+0.19.508.118 W init: embeddings required but some input tokens were not marked as outputs -> overriding
+0.20.135.896 W init: embeddings required but some input tokens were not marked as outputs -> overriding
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+0.20.196.790 E CUDA error: out of memory
+0.20.196.808 E   current device: 0, in function ggml_cuda_graph_evaluate_and_capture at /home/bluefin/llama.cpp-quell/ggml/src/ggml-cuda/ggml-cuda.cu:4603
+0.20.196.810 E   cudaGraphInstantiate(&graph->instance, graph->graph, __null, __null, 0)
+/home/bluefin/llama.cpp-quell/ggml/src/ggml-cuda/ggml-cuda.cu:109: CUDA error
+[New LWP 31630]
+[New LWP 31631]
+[New LWP 31632]
+[New LWP 31633]
+[New LWP 31634]
+[New LWP 31635]
+[New LWP 31636]
+[New LWP 31637]
+[New LWP 31639]
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/aarch64-linux-gnu/libthread_db.so.1".
+0x0000ffffade09980 in __GI___wait4 (pid=<optimized out>, stat_loc=0x0, options=0, usage=0x0) at ../sysdeps/unix/sysv/linux/wait4.c:30
+30	../sysdeps/unix/sysv/linux/wait4.c: No such file or directory.
+#0  0x0000ffffade09980 in __GI___wait4 (pid=<optimized out>, stat_loc=0x0, options=0, usage=0x0) at ../sysdeps/unix/sysv/linux/wait4.c:30
+30	in ../sysdeps/unix/sysv/linux/wait4.c
+#1  0x0000ffffad2832c4 in ggml_print_backtrace () from /home/bluefin/llama.cpp-quell/build/bin/libggml-base.so.0
+#2  0x0000ffffad283458 in ggml_abort () from /home/bluefin/llama.cpp-quell/build/bin/libggml-base.so.0
+#3  0x0000ffffa0a14bf0 in ggml_cuda_error(char const*, char const*, char const*, int, char const*) () from /home/bluefin/llama.cpp-quell/build/bin/libggml-cuda.so.0
+#4  0x0000ffffa0a275b8 in ggml_backend_cuda_graph_compute(ggml_backend*, ggml_cgraph*) () from /home/bluefin/llama.cpp-quell/build/bin/libggml-cuda.so.0
+#5  0x0000ffffad2a16e4 in ggml_backend_sched_graph_compute_async () from /home/bluefin/llama.cpp-quell/build/bin/libggml-base.so.0
+#6  0x0000ffffad520610 in llama_context::graph_compute(ggml_cgraph*, bool) () from /home/bluefin/llama.cpp-quell/build/bin/libllama.so.0
+#7  0x0000ffffad523068 in llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&) () from /home/bluefin/llama.cpp-quell/build/bin/libllama.so.0
+#8  0x0000ffffad52c560 in llama_context::decode(llama_batch_ext const&) () from /home/bluefin/llama.cpp-quell/build/bin/libllama.so.0
+#9  0x0000ffffadab1ef8 in common_context_can_seq_rm(llama_context*) () from /home/bluefin/llama.cpp-quell/build/bin/libllama-common.so.0
+#10 0x0000ffffae2ca960 in server_context_impl::load_model(common_params&) () from /home/bluefin/llama.cpp-quell/build/bin/libllama-server-impl.so
+#11 0x0000ffffae21b5e4 in llama_server(common_params&, int, char**, server_child&) () from /home/bluefin/llama.cpp-quell/build/bin/libllama-server-impl.so
+#12 0x0000ffffae21d560 in llama_server(int, char**) () from /home/bluefin/llama.cpp-quell/build/bin/libllama-server-impl.so
+#13 0x0000ffffadd77400 in __libc_start_call_main (main=main@entry=0xaaaae59b10c0 <main>, argc=argc@entry=18, argv=argv@entry=0xffffe81e05d8) at ../sysdeps/nptl/libc_start_call_main.h:58
+58	../sysdeps/nptl/libc_start_call_main.h: No such file or directory.
+#14 0x0000ffffadd774d8 in __libc_start_main_impl (main=0xaaaae59b10c0 <main>, argc=18, argv=0xffffe81e05d8, init=<optimized out>, fini=<optimized out>, rtld_fini=<optimized out>, stack_end=<optimized out>) at ../csu/libc-start.c:392
+392	../csu/libc-start.c: No such file or directory.
+#15 0x0000aaaae59b1130 in _start ()
+[Inferior 1 (process 31623) detached]

@@ -1,0 +1,62 @@
+{
+ "unseen_recall": 0.9998,
+ "benign_fpr": 0.1473,
+ "known_recall": 0.9962,
+ "n_unseen": 5000,
+ "n_benign": 1405,
+ "n_known": 5000,
+ "auroc_unseen": 0.9965,
+ "auroc_known": 0.9985,
+ "recall_at_fpr_roc_point": {
+  "0.01": {
+   "threshold": 0.9974116086959839,
+   "unseen_recall": 0.9204,
+   "known_recall": 0.9884,
+   "achieved_benign_fpr": 0.01
+  },
+  "0.05": {
+   "threshold": 0.9761940240859985,
+   "unseen_recall": 0.9936,
+   "known_recall": 0.992,
+   "achieved_benign_fpr": 0.0498
+  }
+ },
+ "recall_at_fpr_val_threshold": {
+  "0.01": {
+   "threshold": 0.9984678030014038,
+   "unseen_recall": 0.8576,
+   "known_recall": 0.9866,
+   "test_benign_fpr": 0.0093,
+   "val_benign_fpr": 0.0095,
+   "n_val_benign": 2000
+  },
+  "0.05": {
+   "threshold": 0.9816754460334778,
+   "unseen_recall": 0.9922,
+   "known_recall": 0.9914,
+   "test_benign_fpr": 0.0441,
+   "val_benign_fpr": 0.0495,
+   "n_val_benign": 2000
+  }
+ },
+ "fold": "DDoS",
+ "members": [
+  "DDoS-ACK_Fragmentation",
+  "DDoS-HTTP_Flood",
+  "DDoS-ICMP_Flood",
+  "DDoS-ICMP_Fragmentation",
+  "DDoS-PSHACK_Flood",
+  "DDoS-RSTFINFlood",
+  "DDoS-SYN_Flood",
+  "DDoS-SlowLoris",
+  "DDoS-SynonymousIP_Flood",
+  "DDoS-TCP_Flood",
+  "DDoS-UDP_Flood",
+  "DDoS-UDP_Fragmentation"
+ ],
+ "det": "xgb",
+ "n_train": 26312,
+ "K": 22,
+ "seed": 42,
+ "sec": 16
+}

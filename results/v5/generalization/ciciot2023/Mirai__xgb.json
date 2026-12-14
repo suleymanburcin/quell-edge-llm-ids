@@ -1,0 +1,53 @@
+{
+ "unseen_recall": 0.9997,
+ "benign_fpr": 0.1552,
+ "known_recall": 0.9996,
+ "n_unseen": 3396,
+ "n_benign": 1405,
+ "n_known": 5000,
+ "auroc_unseen": 0.9988,
+ "auroc_known": 0.9997,
+ "recall_at_fpr_roc_point": {
+  "0.01": {
+   "threshold": 0.9977600574493408,
+   "unseen_recall": 0.9918,
+   "known_recall": 0.9962,
+   "achieved_benign_fpr": 0.01
+  },
+  "0.05": {
+   "threshold": 0.9736555814743042,
+   "unseen_recall": 0.9988,
+   "known_recall": 0.9976,
+   "achieved_benign_fpr": 0.0498
+  }
+ },
+ "recall_at_fpr_val_threshold": {
+  "0.01": {
+   "threshold": 0.9982030987739563,
+   "unseen_recall": 0.9909,
+   "known_recall": 0.996,
+   "test_benign_fpr": 0.0085,
+   "val_benign_fpr": 0.0095,
+   "n_val_benign": 2000
+  },
+  "0.05": {
+   "threshold": 0.9774851202964783,
+   "unseen_recall": 0.9988,
+   "known_recall": 0.9974,
+   "test_benign_fpr": 0.0441,
+   "val_benign_fpr": 0.0495,
+   "n_val_benign": 2000
+  }
+ },
+ "fold": "Mirai",
+ "members": [
+  "Mirai-greeth_flood",
+  "Mirai-greip_flood",
+  "Mirai-udpplain"
+ ],
+ "det": "xgb",
+ "n_train": 41297,
+ "K": 31,
+ "seed": 42,
+ "sec": 28
+}

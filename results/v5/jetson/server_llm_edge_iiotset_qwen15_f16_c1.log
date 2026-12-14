@@ -1,0 +1,59 @@
+0.00.065.170 I srv  llama_server: initializing ...
+0.00.065.195 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.065.887 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.068.110 I srv    load_model: loading model '/home/bluefin/jetson_bundle_v5/edge_iiotset_s42/qwen15/model-f16.gguf'
+0.01.127.829 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.49.994.056 W llama_init_from_model: model default pooling_type is [-1], but [3] was specified
+0.50.102.694 I cmn          init: llama threadpool init, n_threads = 6
+0.50.102.956 W init: embeddings required but some input tokens were not marked as outputs -> overriding
+0.50.306.204 W init: embeddings required but some input tokens were not marked as outputs -> overriding
+0.50.347.704 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 512, kv_unified = 'false'
+0.50.356.469 I srv  llama_server: model loaded
+0.50.356.483 I srv  llama_server: listening on http://127.0.0.1:8088
+0.52.282.293 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+0.52.282.320 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+/home/bluefin/llama.cpp-quell/ggml/src/ggml-cuda/ggml-cuda.cu:109: CUDA error
+0.53.887.459 E CUDA error: out of memory
+0.53.887.479 E   current device: 0, in function alloc at /home/bluefin/llama.cpp-quell/ggml/src/ggml-cuda/ggml-cuda.cu:583
+0.53.887.481 E   cuMemCreate(&handle, reserve_size, &prop, 0)
+[New LWP 31252]
+[New LWP 31253]
+[New LWP 31254]
+[New LWP 31255]
+[New LWP 31256]
+[New LWP 31257]
+[New LWP 31258]
+[New LWP 31259]
+[New LWP 31260]
+[New LWP 31364]
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/aarch64-linux-gnu/libthread_db.so.1".
+0x0000ffff8b249980 in __GI___wait4 (pid=<optimized out>, stat_loc=0x0, options=0, usage=0x0) at ../sysdeps/unix/sysv/linux/wait4.c:30
+30	../sysdeps/unix/sysv/linux/wait4.c: No such file or directory.
+#0  0x0000ffff8b249980 in __GI___wait4 (pid=<optimized out>, stat_loc=0x0, options=0, usage=0x0) at ../sysdeps/unix/sysv/linux/wait4.c:30
+30	in ../sysdeps/unix/sysv/linux/wait4.c
+#1  0x0000ffff8a6c32c4 in ggml_print_backtrace () from /home/bluefin/llama.cpp-quell/build/bin/libggml-base.so.0
+#2  0x0000ffff8a6c3458 in ggml_abort () from /home/bluefin/llama.cpp-quell/build/bin/libggml-base.so.0
+#3  0x0000ffff7de54bf0 in ggml_cuda_error(char const*, char const*, char const*, int, char const*) () from /home/bluefin/llama.cpp-quell/build/bin/libggml-cuda.so.0
+#4  0x0000ffff7de69c98 in ggml_cuda_pool_vmm::alloc(unsigned long, unsigned long*) () from /home/bluefin/llama.cpp-quell/build/bin/libggml-cuda.so.0
+#5  0x0000ffff7de5fe24 in ggml_cuda_mul_mat_cublas(ggml_backend_cuda_context&, ggml_tensor const*, ggml_tensor const*, ggml_tensor*) () from /home/bluefin/llama.cpp-quell/build/bin/libggml-cuda.so.0
+#6  0x0000ffff7de66da4 in ggml_backend_cuda_graph_compute(ggml_backend*, ggml_cgraph*) () from /home/bluefin/llama.cpp-quell/build/bin/libggml-cuda.so.0
+#7  0x0000ffff8a6e16e4 in ggml_backend_sched_graph_compute_async () from /home/bluefin/llama.cpp-quell/build/bin/libggml-base.so.0
+#8  0x0000ffff8a960610 in llama_context::graph_compute(ggml_cgraph*, bool) () from /home/bluefin/llama.cpp-quell/build/bin/libllama.so.0
+#9  0x0000ffff8a963068 in llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&) () from /home/bluefin/llama.cpp-quell/build/bin/libllama.so.0
+#10 0x0000ffff8a96c560 in llama_context::decode(llama_batch_ext const&) () from /home/bluefin/llama.cpp-quell/build/bin/libllama.so.0
+#11 0x0000ffff8b6f07bc in std::_Function_handler<void (), server_context_impl::decode(int&, int)::{lambda()#1}>::_M_invoke(std::_Any_data const&) () from /home/bluefin/llama.cpp-quell/build/bin/libllama-server-impl.so
+#12 0x0000ffff8b6abd2c in server_queue::yield_to_queue(std::function<void ()>&&) () from /home/bluefin/llama.cpp-quell/build/bin/libllama-server-impl.so
+#13 0x0000ffff8b701f70 in server_context_impl::decode(int&, int) () from /home/bluefin/llama.cpp-quell/build/bin/libllama-server-impl.so
+#14 0x0000ffff8b707314 in server_context_impl::update_slots() () from /home/bluefin/llama.cpp-quell/build/bin/libllama-server-impl.so
+#15 0x0000ffff8b6ac794 in server_queue::start_loop(long) () from /home/bluefin/llama.cpp-quell/build/bin/libllama-server-impl.so
+#16 0x0000ffff8b65b8fc in llama_server(common_params&, int, char**, server_child&) () from /home/bluefin/llama.cpp-quell/build/bin/libllama-server-impl.so
+#17 0x0000ffff8b65d560 in llama_server(int, char**) () from /home/bluefin/llama.cpp-quell/build/bin/libllama-server-impl.so
+#18 0x0000ffff8b1b7400 in __libc_start_call_main (main=main@entry=0xaaaaeaa610c0 <main>, argc=argc@entry=18, argv=argv@entry=0xffffde362f08) at ../sysdeps/nptl/libc_start_call_main.h:58
+58	../sysdeps/nptl/libc_start_call_main.h: No such file or directory.
+#19 0x0000ffff8b1b74d8 in __libc_start_main_impl (main=0xaaaaeaa610c0 <main>, argc=18, argv=0xffffde362f08, init=<optimized out>, fini=<optimized out>, rtld_fini=<optimized out>, stack_end=<optimized out>) at ../csu/libc-start.c:392
+392	../csu/libc-start.c: No such file or directory.
+#20 0x0000aaaaeaa61130 in _start ()
+[Inferior 1 (process 31247) detached]

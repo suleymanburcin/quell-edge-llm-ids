@@ -1,0 +1,73 @@
+{
+ "unseen_recall": 0.9697,
+ "benign_fpr": 0.1644,
+ "known_recall": 0.9992,
+ "n_unseen": 33,
+ "n_benign": 1405,
+ "n_known": 5000,
+ "auroc_unseen": 0.9626,
+ "auroc_known": 0.9996,
+ "recall_at_fpr_roc_point": {
+  "0.01": {
+   "threshold": 0.9839310050010681,
+   "unseen_recall": 0.5152,
+   "known_recall": 0.9968,
+   "achieved_benign_fpr": 0.01
+  },
+  "0.05": {
+   "threshold": 0.93061363697052,
+   "unseen_recall": 0.7273,
+   "known_recall": 0.9982,
+   "achieved_benign_fpr": 0.0498
+  }
+ },
+ "recall_at_fpr_val_threshold": {
+  "0.01": {
+   "threshold": 0.9862063527107239,
+   "unseen_recall": 0.4848,
+   "known_recall": 0.9968,
+   "test_benign_fpr": 0.0078,
+   "val_benign_fpr": 0.0095,
+   "n_val_benign": 2000
+  },
+  "0.05": {
+   "threshold": 0.9292352199554443,
+   "unseen_recall": 0.7273,
+   "known_recall": 0.9982,
+   "test_benign_fpr": 0.0505,
+   "val_benign_fpr": 0.0495,
+   "n_val_benign": 2000
+  }
+ },
+ "fold": "Web",
+ "members": [
+  "Backdoor_Malware",
+  "BrowserHijacking",
+  "CommandInjection",
+  "SqlInjection",
+  "Uploading_Attack",
+  "XSS"
+ ],
+ "det": "modernbert",
+ "n_train": 46805,
+ "K": 28,
+ "seed": 42,
+ "sec": 1160,
+ "model": "answerdotai/ModernBERT-base",
+ "max_len": 383,
+ "max_len_main_run": 383,
+ "len_stats": {
+  "p50": 355.0,
+  "p99": 367.0,
+  "max": 372,
+  "max_len": 383,
+  "trunc_rate": 0.0,
+  "n": 3000
+ },
+ "lr": 5e-05,
+ "bs": 8,
+ "ga": 2,
+ "train_s": 1123,
+ "resumed_from": null,
+ "peak_gpu_mem_gb": 4.58
+}

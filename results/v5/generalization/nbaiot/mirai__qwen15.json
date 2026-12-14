@@ -1,0 +1,72 @@
+{
+ "unseen_recall": 0.9994,
+ "benign_fpr": 0.0038,
+ "known_recall": 0.9992,
+ "n_unseen": 5000,
+ "n_benign": 5000,
+ "n_known": 5000,
+ "auroc_unseen": 1.0,
+ "auroc_known": 0.9998,
+ "recall_at_fpr_roc_point": {
+  "0.01": {
+   "threshold": 0.09649544954299927,
+   "unseen_recall": 0.9998,
+   "known_recall": 0.9992,
+   "achieved_benign_fpr": 0.0098
+  },
+  "0.05": {
+   "threshold": 0.0001188516616821289,
+   "unseen_recall": 1.0,
+   "known_recall": 0.9994,
+   "achieved_benign_fpr": 0.0498
+  }
+ },
+ "recall_at_fpr_val_threshold": {
+  "0.01": {
+   "threshold": 0.00377500057220459,
+   "unseen_recall": 0.9998,
+   "known_recall": 0.9994,
+   "test_benign_fpr": 0.018,
+   "val_benign_fpr": 0.0095,
+   "n_val_benign": 2000
+  },
+  "0.05": {
+   "threshold": 5.519390106201172e-05,
+   "unseen_recall": 1.0,
+   "known_recall": 0.9996,
+   "test_benign_fpr": 0.0862,
+   "val_benign_fpr": 0.0495,
+   "n_val_benign": 2000
+  }
+ },
+ "fold": "mirai",
+ "members": [
+  "mirai_ack",
+  "mirai_scan",
+  "mirai_syn",
+  "mirai_udp",
+  "mirai_udpplain"
+ ],
+ "det": "qwen15",
+ "n_train": 12000,
+ "K": 6,
+ "seed": 42,
+ "sec": 13376,
+ "model": "Qwen/Qwen2.5-1.5B",
+ "max_len": 1727,
+ "max_len_main_run": 1727,
+ "len_stats": {
+  "p50": 1524.0,
+  "p99": 1711.039999999999,
+  "max": 1839,
+  "max_len": 1727,
+  "trunc_rate": 0.009,
+  "n": 3000
+ },
+ "lr": 0.0002,
+ "bs": 2,
+ "ga": 8,
+ "train_s": 11712,
+ "resumed_from": null,
+ "peak_gpu_mem_gb": 3.49
+}

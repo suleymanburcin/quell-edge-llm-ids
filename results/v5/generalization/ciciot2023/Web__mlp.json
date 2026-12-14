@@ -1,0 +1,56 @@
+{
+ "unseen_recall": 0.9697,
+ "benign_fpr": 0.4206,
+ "known_recall": 0.9992,
+ "n_unseen": 33,
+ "n_benign": 1405,
+ "n_known": 5000,
+ "auroc_unseen": 0.9078,
+ "auroc_known": 0.9988,
+ "recall_at_fpr_roc_point": {
+  "0.01": {
+   "threshold": 0.9974086880683899,
+   "unseen_recall": 0.0606,
+   "known_recall": 0.9934,
+   "achieved_benign_fpr": 0.01
+  },
+  "0.05": {
+   "threshold": 0.9711278080940247,
+   "unseen_recall": 0.3939,
+   "known_recall": 0.9962,
+   "achieved_benign_fpr": 0.0498
+  }
+ },
+ "recall_at_fpr_val_threshold": {
+  "0.01": {
+   "threshold": 0.9929765462875366,
+   "unseen_recall": 0.2121,
+   "known_recall": 0.9942,
+   "test_benign_fpr": 0.0185,
+   "val_benign_fpr": 0.0095,
+   "n_val_benign": 2000
+  },
+  "0.05": {
+   "threshold": 0.9625710248947144,
+   "unseen_recall": 0.5455,
+   "known_recall": 0.9974,
+   "test_benign_fpr": 0.0577,
+   "val_benign_fpr": 0.0495,
+   "n_val_benign": 2000
+  }
+ },
+ "fold": "Web",
+ "members": [
+  "Backdoor_Malware",
+  "BrowserHijacking",
+  "CommandInjection",
+  "SqlInjection",
+  "Uploading_Attack",
+  "XSS"
+ ],
+ "det": "mlp",
+ "n_train": 46805,
+ "K": 28,
+ "seed": 42,
+ "sec": 16
+}

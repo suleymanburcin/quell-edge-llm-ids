@@ -1,0 +1,55 @@
+{
+ "unseen_recall": 0.9988,
+ "benign_fpr": 0.0006,
+ "known_recall": 0.9992,
+ "n_unseen": 5000,
+ "n_benign": 5000,
+ "n_known": 5000,
+ "auroc_unseen": 0.9999,
+ "auroc_known": 1.0,
+ "recall_at_fpr_roc_point": {
+  "0.01": {
+   "threshold": 0.03016871213912964,
+   "unseen_recall": 0.9998,
+   "known_recall": 0.9998,
+   "achieved_benign_fpr": 0.0098
+  },
+  "0.05": {
+   "threshold": 0.0005015134811401367,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "achieved_benign_fpr": 0.0498
+  }
+ },
+ "recall_at_fpr_val_threshold": {
+  "0.01": {
+   "threshold": 0.07273024320602417,
+   "unseen_recall": 0.9998,
+   "known_recall": 0.9998,
+   "test_benign_fpr": 0.0054,
+   "val_benign_fpr": 0.0095,
+   "n_val_benign": 2000
+  },
+  "0.05": {
+   "threshold": 0.0007578134536743164,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "test_benign_fpr": 0.0402,
+   "val_benign_fpr": 0.0495,
+   "n_val_benign": 2000
+  }
+ },
+ "fold": "mirai",
+ "members": [
+  "mirai_ack",
+  "mirai_scan",
+  "mirai_syn",
+  "mirai_udp",
+  "mirai_udpplain"
+ ],
+ "det": "xgb",
+ "n_train": 12000,
+ "K": 6,
+ "seed": 42,
+ "sec": 4
+}

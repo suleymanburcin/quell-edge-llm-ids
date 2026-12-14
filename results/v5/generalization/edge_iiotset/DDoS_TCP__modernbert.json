@@ -1,0 +1,68 @@
+{
+ "unseen_recall": 1.0,
+ "benign_fpr": 0.0,
+ "known_recall": 1.0,
+ "n_unseen": 2050,
+ "n_benign": 4861,
+ "n_known": 5000,
+ "auroc_unseen": 1.0,
+ "auroc_known": 1.0,
+ "recall_at_fpr_roc_point": {
+  "0.01": {
+   "threshold": 2.86102294921875e-06,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "achieved_benign_fpr": 0.006
+  },
+  "0.05": {
+   "threshold": 2.86102294921875e-06,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "achieved_benign_fpr": 0.006
+  }
+ },
+ "recall_at_fpr_val_threshold": {
+  "0.01": {
+   "threshold": 5.459785461425781e-05,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "test_benign_fpr": 0.0004,
+   "val_benign_fpr": 0.0095,
+   "n_val_benign": 2000
+  },
+  "0.05": {
+   "threshold": 2.205371856689453e-05,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "test_benign_fpr": 0.0008,
+   "val_benign_fpr": 0.0195,
+   "n_val_benign": 2000
+  }
+ },
+ "fold": "DDoS_TCP",
+ "members": [
+  "DDoS_TCP"
+ ],
+ "det": "modernbert",
+ "n_train": 25328,
+ "K": 14,
+ "seed": 42,
+ "sec": 864,
+ "model": "answerdotai/ModernBERT-base",
+ "max_len": 481,
+ "max_len_main_run": 481,
+ "len_stats": {
+  "p50": 460.0,
+  "p99": 465.0,
+  "max": 492,
+  "max_len": 481,
+  "trunc_rate": 0.0003333333333333333,
+  "n": 3000
+ },
+ "lr": 5e-05,
+ "bs": 8,
+ "ga": 2,
+ "train_s": 789,
+ "resumed_from": null,
+ "peak_gpu_mem_gb": 5.1
+}

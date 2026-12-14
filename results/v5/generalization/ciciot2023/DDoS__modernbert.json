@@ -1,0 +1,79 @@
+{
+ "unseen_recall": 1.0,
+ "benign_fpr": 0.1751,
+ "known_recall": 0.997,
+ "n_unseen": 5000,
+ "n_benign": 1405,
+ "n_known": 5000,
+ "auroc_unseen": 1.0,
+ "auroc_known": 0.9984,
+ "recall_at_fpr_roc_point": {
+  "0.01": {
+   "threshold": 0.9905316829681396,
+   "unseen_recall": 1.0,
+   "known_recall": 0.9846,
+   "achieved_benign_fpr": 0.01
+  },
+  "0.05": {
+   "threshold": 0.9549727439880371,
+   "unseen_recall": 1.0,
+   "known_recall": 0.9908,
+   "achieved_benign_fpr": 0.0498
+  }
+ },
+ "recall_at_fpr_val_threshold": {
+  "0.01": {
+   "threshold": 0.9946253895759583,
+   "unseen_recall": 1.0,
+   "known_recall": 0.9828,
+   "test_benign_fpr": 0.0071,
+   "val_benign_fpr": 0.0095,
+   "n_val_benign": 2000
+  },
+  "0.05": {
+   "threshold": 0.953801691532135,
+   "unseen_recall": 1.0,
+   "known_recall": 0.991,
+   "test_benign_fpr": 0.0505,
+   "val_benign_fpr": 0.0495,
+   "n_val_benign": 2000
+  }
+ },
+ "fold": "DDoS",
+ "members": [
+  "DDoS-ACK_Fragmentation",
+  "DDoS-HTTP_Flood",
+  "DDoS-ICMP_Flood",
+  "DDoS-ICMP_Fragmentation",
+  "DDoS-PSHACK_Flood",
+  "DDoS-RSTFINFlood",
+  "DDoS-SYN_Flood",
+  "DDoS-SlowLoris",
+  "DDoS-SynonymousIP_Flood",
+  "DDoS-TCP_Flood",
+  "DDoS-UDP_Flood",
+  "DDoS-UDP_Fragmentation"
+ ],
+ "det": "modernbert",
+ "n_train": 26312,
+ "K": 22,
+ "seed": 42,
+ "sec": 687,
+ "model": "answerdotai/ModernBERT-base",
+ "max_len": 383,
+ "max_len_main_run": 383,
+ "len_stats": {
+  "p50": 355.0,
+  "p99": 367.0,
+  "max": 372,
+  "max_len": 383,
+  "trunc_rate": 0.0,
+  "n": 3000
+ },
+ "lr": 5e-05,
+ "bs": 8,
+ "ga": 2,
+ "train_s": 625,
+ "resumed_from": null,
+ "peak_gpu_mem_gb": 4.58
+}

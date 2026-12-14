@@ -1,0 +1,46 @@
+{
+ "tag": "q8_0",
+ "model": "Qwen/Qwen2.5-1.5B",
+ "detector_dataset": "edge_iiotset",
+ "seed": 42,
+ "max_len": 380,
+ "n": 300,
+ "source": "nbaiot_s42/qwen15/subset.jsonl",
+ "mode": "cost",
+ "endpoint": "completion",
+ "concurrency": 1,
+ "ubatch": 512,
+ "latency_ms": {
+  "mean": 804.8,
+  "p50": 804.3,
+  "p95": 881.4
+ },
+ "throughput_per_s": 1.24,
+ "wall_s": 241.4,
+ "prompt_tokens": {
+  "mean": 1503.0,
+  "p50": 1519.0,
+  "max": 1727
+ },
+ "power": {
+  "mean_w": 17.415,
+  "max_w": 17.714,
+  "n_samples": 2304,
+  "ram_peak_mb": 3096,
+  "ram_min_mb": 3055,
+  "swap_peak_mb": 27,
+  "tj_max_c": 65.312,
+  "gpu_util_mean": 97.7,
+  "idle_w": 6.032,
+  "net_mean_w": 11.383
+ },
+ "idle_w": 6.032,
+ "energy_per_record": {
+  "energy_mj": 14015.824,
+  "energy_net_mj": 9161.19
+ },
+ "energy_basis_ms": 804.81,
+ "server_vmhwm_mb": 2338,
+ "server_vmrss_mb": 2338,
+ "llama_cpp_commit_export": "4413a192410fad1f054e9216114087a3e01527a0"
+}

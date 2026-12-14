@@ -1,0 +1,68 @@
+{
+ "unseen_recall": 1.0,
+ "benign_fpr": 0.0,
+ "known_recall": 1.0,
+ "n_unseen": 2011,
+ "n_benign": 4861,
+ "n_known": 5000,
+ "auroc_unseen": 1.0,
+ "auroc_known": 1.0,
+ "recall_at_fpr_roc_point": {
+  "0.01": {
+   "threshold": 0.0008907914161682129,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "achieved_benign_fpr": 0.0093
+  },
+  "0.05": {
+   "threshold": 0.0008907914161682129,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "achieved_benign_fpr": 0.0093
+  }
+ },
+ "recall_at_fpr_val_threshold": {
+  "0.01": {
+   "threshold": 0.0008907914161682129,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "test_benign_fpr": 0.0093,
+   "val_benign_fpr": 0.0055,
+   "n_val_benign": 2000
+  },
+  "0.05": {
+   "threshold": 0.000705718994140625,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "test_benign_fpr": 0.0728,
+   "val_benign_fpr": 0.0385,
+   "n_val_benign": 2000
+  }
+ },
+ "fold": "XSS",
+ "members": [
+  "XSS"
+ ],
+ "det": "qwen15",
+ "n_train": 25328,
+ "K": 14,
+ "seed": 42,
+ "sec": 3066,
+ "model": "Qwen/Qwen2.5-1.5B",
+ "max_len": 380,
+ "max_len_main_run": 380,
+ "len_stats": {
+  "p50": 355.0,
+  "p99": 364.00999999999976,
+  "max": 394,
+  "max_len": 380,
+  "trunc_rate": 0.0003333333333333333,
+  "n": 3000
+ },
+ "lr": 0.0002,
+ "bs": 2,
+ "ga": 8,
+ "train_s": 2753,
+ "resumed_from": "/home/workspace/quell-edge-llm-ids/models/v5/ckpt/gen_edge_iiotset_XSS_Qwen2.5-1.5B_s42/checkpoint-1400",
+ "peak_gpu_mem_gb": 2.08
+}

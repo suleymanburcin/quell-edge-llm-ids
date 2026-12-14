@@ -1,0 +1,72 @@
+{
+ "unseen_recall": 0.3472,
+ "benign_fpr": 0.0004,
+ "known_recall": 0.9998,
+ "n_unseen": 5000,
+ "n_benign": 5000,
+ "n_known": 5000,
+ "auroc_unseen": 0.999,
+ "auroc_known": 1.0,
+ "recall_at_fpr_roc_point": {
+  "0.01": {
+   "threshold": 0.00034940242767333984,
+   "unseen_recall": 0.9974,
+   "known_recall": 1.0,
+   "achieved_benign_fpr": 0.0098
+  },
+  "0.05": {
+   "threshold": 1.3947486877441406e-05,
+   "unseen_recall": 0.9988,
+   "known_recall": 1.0,
+   "achieved_benign_fpr": 0.0496
+  }
+ },
+ "recall_at_fpr_val_threshold": {
+  "0.01": {
+   "threshold": 0.0019306540489196777,
+   "unseen_recall": 0.9956,
+   "known_recall": 1.0,
+   "test_benign_fpr": 0.004,
+   "val_benign_fpr": 0.0095,
+   "n_val_benign": 2000
+  },
+  "0.05": {
+   "threshold": 5.4836273193359375e-06,
+   "unseen_recall": 0.9992,
+   "known_recall": 1.0,
+   "test_benign_fpr": 0.0664,
+   "val_benign_fpr": 0.0495,
+   "n_val_benign": 2000
+  }
+ },
+ "fold": "gafgyt",
+ "members": [
+  "gafgyt_combo",
+  "gafgyt_junk",
+  "gafgyt_scan",
+  "gafgyt_tcp",
+  "gafgyt_udp"
+ ],
+ "det": "qwen15",
+ "n_train": 12000,
+ "K": 6,
+ "seed": 42,
+ "sec": 4017,
+ "model": "Qwen/Qwen2.5-1.5B",
+ "max_len": 1727,
+ "max_len_main_run": 1727,
+ "len_stats": {
+  "p50": 1524.0,
+  "p99": 1711.039999999999,
+  "max": 1839,
+  "max_len": 1727,
+  "trunc_rate": 0.009,
+  "n": 3000
+ },
+ "lr": 0.0002,
+ "bs": 2,
+ "ga": 8,
+ "train_s": 2350,
+ "resumed_from": "/home/workspace/quell-edge-llm-ids/models/v5/ckpt/gen_nbaiot_gafgyt_Qwen2.5-1.5B_s42/checkpoint-1200",
+ "peak_gpu_mem_gb": 3.49
+}

@@ -1,0 +1,69 @@
+{
+ "unseen_recall": 0.6774,
+ "benign_fpr": 0.1288,
+ "known_recall": 0.9998,
+ "n_unseen": 623,
+ "n_benign": 1405,
+ "n_known": 5000,
+ "auroc_unseen": 0.8924,
+ "auroc_known": 0.9999,
+ "recall_at_fpr_roc_point": {
+  "0.01": {
+   "threshold": 0.9830785393714905,
+   "unseen_recall": 0.5152,
+   "known_recall": 0.999,
+   "achieved_benign_fpr": 0.01
+  },
+  "0.05": {
+   "threshold": 0.9169809818267822,
+   "unseen_recall": 0.5795,
+   "known_recall": 0.9996,
+   "achieved_benign_fpr": 0.0498
+  }
+ },
+ "recall_at_fpr_val_threshold": {
+  "0.01": {
+   "threshold": 0.9810569882392883,
+   "unseen_recall": 0.5185,
+   "known_recall": 0.999,
+   "test_benign_fpr": 0.0135,
+   "val_benign_fpr": 0.0095,
+   "n_val_benign": 2000
+  },
+  "0.05": {
+   "threshold": 0.9140661954879761,
+   "unseen_recall": 0.5795,
+   "known_recall": 0.9996,
+   "test_benign_fpr": 0.0512,
+   "val_benign_fpr": 0.0495,
+   "n_val_benign": 2000
+  }
+ },
+ "fold": "Spoofing",
+ "members": [
+  "DNS_Spoofing",
+  "MITM-ArpSpoofing"
+ ],
+ "det": "modernbert",
+ "n_train": 43297,
+ "K": 32,
+ "seed": 42,
+ "sec": 1084,
+ "model": "answerdotai/ModernBERT-base",
+ "max_len": 383,
+ "max_len_main_run": 383,
+ "len_stats": {
+  "p50": 355.0,
+  "p99": 367.0,
+  "max": 372,
+  "max_len": 383,
+  "trunc_rate": 0.0,
+  "n": 3000
+ },
+ "lr": 5e-05,
+ "bs": 8,
+ "ga": 2,
+ "train_s": 1044,
+ "resumed_from": null,
+ "peak_gpu_mem_gb": 4.58
+}

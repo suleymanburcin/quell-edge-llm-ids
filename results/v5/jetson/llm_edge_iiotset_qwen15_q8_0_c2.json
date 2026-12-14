@@ -1,0 +1,61 @@
+{
+ "tag": "q8_0",
+ "model": "Qwen/Qwen2.5-1.5B",
+ "detector_dataset": "edge_iiotset",
+ "seed": 42,
+ "max_len": 380,
+ "n": 300,
+ "source": "edge_iiotset_s42/qwen15/subset.jsonl",
+ "mode": "accuracy",
+ "endpoint": "embedding",
+ "concurrency": 2,
+ "ubatch": 832,
+ "latency_ms": {
+  "mean": 491.0,
+  "p50": 481.4,
+  "p95": 727.6
+ },
+ "throughput_per_s": 4.07,
+ "wall_s": 73.8,
+ "prompt_tokens": {
+  "mean": 354.0,
+  "p50": 355.0,
+  "max": 363
+ },
+ "power": {
+  "mean_w": 16.868,
+  "max_w": 17.442,
+  "n_samples": 705,
+  "ram_peak_mb": 4232,
+  "ram_min_mb": 3581,
+  "swap_peak_mb": 115,
+  "tj_max_c": 65.5,
+  "gpu_util_mean": 94.3,
+  "idle_w": 6.032,
+  "net_mean_w": 10.836
+ },
+ "idle_w": 6.032,
+ "energy_per_record": {
+  "energy_mj": 4149.402,
+  "energy_net_mj": 2665.575
+ },
+ "energy_basis_ms": 245.99,
+ "server_vmhwm_mb": 3569,
+ "server_vmrss_mb": 3569,
+ "metrics": {
+  "acc": 0.79,
+  "macro_f1_all": 0.7566,
+  "macro_f1_present": 0.7566,
+  "n_classes_all": 15,
+  "n_classes_present": 15
+ },
+ "fp16_merged_on_same_rows": {
+  "acc": 0.7667,
+  "macro_f1_all": 0.7233,
+  "macro_f1_present": 0.7233,
+  "n_classes_all": 15,
+  "n_classes_present": 15
+ },
+ "agreement_with_fp16_merged": 0.9267,
+ "llama_cpp_commit_export": "4413a192410fad1f054e9216114087a3e01527a0"
+}

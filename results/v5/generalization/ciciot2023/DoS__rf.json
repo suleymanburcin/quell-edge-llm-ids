@@ -1,0 +1,54 @@
+{
+ "unseen_recall": 1.0,
+ "benign_fpr": 0.1601,
+ "known_recall": 0.9986,
+ "n_unseen": 5000,
+ "n_benign": 1405,
+ "n_known": 5000,
+ "auroc_unseen": 1.0,
+ "auroc_known": 0.9991,
+ "recall_at_fpr_roc_point": {
+  "0.01": {
+   "threshold": 0.9366666666666666,
+   "unseen_recall": 0.9992,
+   "known_recall": 0.9902,
+   "achieved_benign_fpr": 0.01
+  },
+  "0.05": {
+   "threshold": 0.8833333333333333,
+   "unseen_recall": 1.0,
+   "known_recall": 0.995,
+   "achieved_benign_fpr": 0.0498
+  }
+ },
+ "recall_at_fpr_val_threshold": {
+  "0.01": {
+   "threshold": 0.95,
+   "unseen_recall": 0.9986,
+   "known_recall": 0.9896,
+   "test_benign_fpr": 0.0064,
+   "val_benign_fpr": 0.009,
+   "n_val_benign": 2000
+  },
+  "0.05": {
+   "threshold": 0.8866666666666667,
+   "unseen_recall": 1.0,
+   "known_recall": 0.9948,
+   "test_benign_fpr": 0.0477,
+   "val_benign_fpr": 0.0495,
+   "n_val_benign": 2000
+  }
+ },
+ "fold": "DoS",
+ "members": [
+  "DoS-HTTP_Flood",
+  "DoS-SYN_Flood",
+  "DoS-TCP_Flood",
+  "DoS-UDP_Flood"
+ ],
+ "det": "rf",
+ "n_train": 39899,
+ "K": 30,
+ "seed": 42,
+ "sec": 14
+}

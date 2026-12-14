@@ -1,0 +1,68 @@
+{
+ "unseen_recall": 1.0,
+ "benign_fpr": 0.0078,
+ "known_recall": 1.0,
+ "n_unseen": 243,
+ "n_benign": 4861,
+ "n_known": 5000,
+ "auroc_unseen": 0.9955,
+ "auroc_known": 1.0,
+ "recall_at_fpr_roc_point": {
+  "0.01": {
+   "threshold": 1.7881393432617188e-05,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "achieved_benign_fpr": 0.0091
+  },
+  "0.05": {
+   "threshold": 1.7881393432617188e-05,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "achieved_benign_fpr": 0.0091
+  }
+ },
+ "recall_at_fpr_val_threshold": {
+  "0.01": {
+   "threshold": 1.7881393432617188e-05,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "test_benign_fpr": 0.0091,
+   "val_benign_fpr": 0.0055,
+   "n_val_benign": 2000
+  },
+  "0.05": {
+   "threshold": 1.7881393432617188e-05,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "test_benign_fpr": 0.0091,
+   "val_benign_fpr": 0.0055,
+   "n_val_benign": 2000
+  }
+ },
+ "fold": "MITM",
+ "members": [
+  "MITM"
+ ],
+ "det": "modernbert",
+ "n_train": 26600,
+ "K": 14,
+ "seed": 42,
+ "sec": 892,
+ "model": "answerdotai/ModernBERT-base",
+ "max_len": 481,
+ "max_len_main_run": 481,
+ "len_stats": {
+  "p50": 460.0,
+  "p99": 465.0,
+  "max": 492,
+  "max_len": 481,
+  "trunc_rate": 0.0003333333333333333,
+  "n": 3000
+ },
+ "lr": 5e-05,
+ "bs": 8,
+ "ga": 2,
+ "train_s": 826,
+ "resumed_from": null,
+ "peak_gpu_mem_gb": 5.1
+}

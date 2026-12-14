@@ -1,0 +1,55 @@
+{
+ "unseen_recall": 0.7773,
+ "benign_fpr": 0.0961,
+ "known_recall": 0.999,
+ "n_unseen": 449,
+ "n_benign": 1405,
+ "n_known": 5000,
+ "auroc_unseen": 0.9255,
+ "auroc_known": 0.9997,
+ "recall_at_fpr_roc_point": {
+  "0.01": {
+   "threshold": 0.9066666666666666,
+   "unseen_recall": 0.4254,
+   "known_recall": 0.996,
+   "achieved_benign_fpr": 0.0093
+  },
+  "0.05": {
+   "threshold": 0.8166666666666667,
+   "unseen_recall": 0.706,
+   "known_recall": 0.9982,
+   "achieved_benign_fpr": 0.0484
+  }
+ },
+ "recall_at_fpr_val_threshold": {
+  "0.01": {
+   "threshold": 0.9033333333333333,
+   "unseen_recall": 0.4454,
+   "known_recall": 0.996,
+   "test_benign_fpr": 0.0114,
+   "val_benign_fpr": 0.0085,
+   "n_val_benign": 2000
+  },
+  "0.05": {
+   "threshold": 0.8066666666666666,
+   "unseen_recall": 0.7194,
+   "known_recall": 0.9982,
+   "test_benign_fpr": 0.0534,
+   "val_benign_fpr": 0.0475,
+   "n_val_benign": 2000
+  }
+ },
+ "fold": "Recon",
+ "members": [
+  "Recon-HostDiscovery",
+  "Recon-OSScan",
+  "Recon-PingSweep",
+  "Recon-PortScan",
+  "VulnerabilityScan"
+ ],
+ "det": "rf",
+ "n_train": 41125,
+ "K": 29,
+ "seed": 42,
+ "sec": 12
+}

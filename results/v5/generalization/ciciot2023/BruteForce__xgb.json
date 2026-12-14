@@ -1,0 +1,51 @@
+{
+ "unseen_recall": 0.4706,
+ "benign_fpr": 0.1495,
+ "known_recall": 0.9992,
+ "n_unseen": 17,
+ "n_benign": 1405,
+ "n_known": 5000,
+ "auroc_unseen": 0.7988,
+ "auroc_known": 0.9997,
+ "recall_at_fpr_roc_point": {
+  "0.01": {
+   "threshold": 0.9980461597442627,
+   "unseen_recall": 0.1765,
+   "known_recall": 0.9952,
+   "achieved_benign_fpr": 0.01
+  },
+  "0.05": {
+   "threshold": 0.9734283685684204,
+   "unseen_recall": 0.2941,
+   "known_recall": 0.9982,
+   "achieved_benign_fpr": 0.0498
+  }
+ },
+ "recall_at_fpr_val_threshold": {
+  "0.01": {
+   "threshold": 0.9987791776657104,
+   "unseen_recall": 0.1765,
+   "known_recall": 0.9952,
+   "test_benign_fpr": 0.0078,
+   "val_benign_fpr": 0.0095,
+   "n_val_benign": 2000
+  },
+  "0.05": {
+   "threshold": 0.9780201315879822,
+   "unseen_recall": 0.2941,
+   "known_recall": 0.9982,
+   "test_benign_fpr": 0.0484,
+   "val_benign_fpr": 0.0495,
+   "n_val_benign": 2000
+  }
+ },
+ "fold": "BruteForce",
+ "members": [
+  "DictionaryBruteForce"
+ ],
+ "det": "xgb",
+ "n_train": 47047,
+ "K": 33,
+ "seed": 42,
+ "sec": 32
+}

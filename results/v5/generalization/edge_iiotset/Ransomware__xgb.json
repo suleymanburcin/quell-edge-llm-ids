@@ -1,0 +1,51 @@
+{
+ "unseen_recall": 1.0,
+ "benign_fpr": 0.0,
+ "known_recall": 1.0,
+ "n_unseen": 2185,
+ "n_benign": 4861,
+ "n_known": 5000,
+ "auroc_unseen": 1.0,
+ "auroc_known": 1.0,
+ "recall_at_fpr_roc_point": {
+  "0.01": {
+   "threshold": 0.00045424699783325195,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "achieved_benign_fpr": 0.0095
+  },
+  "0.05": {
+   "threshold": 0.00045424699783325195,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "achieved_benign_fpr": 0.0095
+  }
+ },
+ "recall_at_fpr_val_threshold": {
+  "0.01": {
+   "threshold": 0.0013263225555419922,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "test_benign_fpr": 0.0095,
+   "val_benign_fpr": 0.0075,
+   "n_val_benign": 2000
+  },
+  "0.05": {
+   "threshold": 0.0006263852119445801,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "test_benign_fpr": 0.0095,
+   "val_benign_fpr": 0.044,
+   "n_val_benign": 2000
+  }
+ },
+ "fold": "Ransomware",
+ "members": [
+  "Ransomware"
+ ],
+ "det": "xgb",
+ "n_train": 25328,
+ "K": 14,
+ "seed": 42,
+ "sec": 7
+}

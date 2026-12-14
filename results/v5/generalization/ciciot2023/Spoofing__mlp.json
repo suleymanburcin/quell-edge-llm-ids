@@ -1,0 +1,52 @@
+{
+ "unseen_recall": 0.3756,
+ "benign_fpr": 0.2577,
+ "known_recall": 0.9988,
+ "n_unseen": 623,
+ "n_benign": 1405,
+ "n_known": 5000,
+ "auroc_unseen": 0.4919,
+ "auroc_known": 0.9991,
+ "recall_at_fpr_roc_point": {
+  "0.01": {
+   "threshold": 0.9975990056991577,
+   "unseen_recall": 0.0594,
+   "known_recall": 0.9934,
+   "achieved_benign_fpr": 0.01
+  },
+  "0.05": {
+   "threshold": 0.9483833909034729,
+   "unseen_recall": 0.191,
+   "known_recall": 0.996,
+   "achieved_benign_fpr": 0.0498
+  }
+ },
+ "recall_at_fpr_val_threshold": {
+  "0.01": {
+   "threshold": 0.9939666986465454,
+   "unseen_recall": 0.0867,
+   "known_recall": 0.994,
+   "test_benign_fpr": 0.0135,
+   "val_benign_fpr": 0.0095,
+   "n_val_benign": 2000
+  },
+  "0.05": {
+   "threshold": 0.9445174336433411,
+   "unseen_recall": 0.2006,
+   "known_recall": 0.996,
+   "test_benign_fpr": 0.0527,
+   "val_benign_fpr": 0.0495,
+   "n_val_benign": 2000
+  }
+ },
+ "fold": "Spoofing",
+ "members": [
+  "DNS_Spoofing",
+  "MITM-ArpSpoofing"
+ ],
+ "det": "mlp",
+ "n_train": 43297,
+ "K": 32,
+ "seed": 42,
+ "sec": 15
+}

@@ -1,0 +1,72 @@
+{
+ "unseen_recall": 0.6436,
+ "benign_fpr": 0.0024,
+ "known_recall": 0.9996,
+ "n_unseen": 5000,
+ "n_benign": 5000,
+ "n_known": 5000,
+ "auroc_unseen": 0.9756,
+ "auroc_known": 1.0,
+ "recall_at_fpr_roc_point": {
+  "0.01": {
+   "threshold": 0.040787339210510254,
+   "unseen_recall": 0.6456,
+   "known_recall": 0.9998,
+   "achieved_benign_fpr": 0.0098
+  },
+  "0.05": {
+   "threshold": 0.00058746337890625,
+   "unseen_recall": 0.75,
+   "known_recall": 1.0,
+   "achieved_benign_fpr": 0.0498
+  }
+ },
+ "recall_at_fpr_val_threshold": {
+  "0.01": {
+   "threshold": 0.999927282333374,
+   "unseen_recall": 0.6332,
+   "known_recall": 0.9986,
+   "test_benign_fpr": 0.0002,
+   "val_benign_fpr": 0.0095,
+   "n_val_benign": 2000
+  },
+  "0.05": {
+   "threshold": 0.001548171043395996,
+   "unseen_recall": 0.6728,
+   "known_recall": 1.0,
+   "test_benign_fpr": 0.0352,
+   "val_benign_fpr": 0.0495,
+   "n_val_benign": 2000
+  }
+ },
+ "fold": "gafgyt",
+ "members": [
+  "gafgyt_combo",
+  "gafgyt_junk",
+  "gafgyt_scan",
+  "gafgyt_tcp",
+  "gafgyt_udp"
+ ],
+ "det": "modernbert",
+ "n_train": 12000,
+ "K": 6,
+ "seed": 42,
+ "sec": 1890,
+ "model": "answerdotai/ModernBERT-base",
+ "max_len": 1680,
+ "max_len_main_run": 1680,
+ "len_stats": {
+  "p50": 1621.0,
+  "p99": 1664.0199999999995,
+  "max": 1701,
+  "max_len": 1680,
+  "trunc_rate": 0.005666666666666667,
+  "n": 3000
+ },
+ "lr": 5e-05,
+ "bs": 8,
+ "ga": 2,
+ "train_s": 1540,
+ "resumed_from": null,
+ "peak_gpu_mem_gb": 12.01
+}

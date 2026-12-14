@@ -1,0 +1,933 @@
+0.00.065.558 I srv  llama_server: initializing ...
+0.00.065.581 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.065.582 W srv  llama_server: embeddings enabled with n_batch (6144) > n_ubatch (1536)
+0.00.065.583 W srv  llama_server: setting n_batch = n_ubatch = 1536 to avoid assertion failure
+0.00.066.265 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.068.793 I srv    load_model: loading model '/home/bluefin/jetson_bundle_v5/edge_iiotset_s42/qwen15/model-q8_0.gguf'
+0.01.182.007 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.13.163.518 W llama_init_from_model: model default pooling_type is [-1], but [3] was specified
+0.13.450.351 I cmn          init: llama threadpool init, n_threads = 6
+0.13.450.608 W init: embeddings required but some input tokens were not marked as outputs -> overriding
+0.13.517.248 W init: embeddings required but some input tokens were not marked as outputs -> overriding
+0.13.553.913 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 1536, kv_unified = 'false'
+0.13.562.660 I srv  llama_server: model loaded
+0.13.562.675 I srv  llama_server: listening on http://127.0.0.1:8088
+0.15.022.430 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+0.15.022.455 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+0.15.384.993 I slot      release: id  3 | task 0 | stop processing: n_tokens = 353, truncated = 0
+0.15.388.249 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.15.388.262 I slot launch_slot_: id  3 | task 2 | processing task, is_child = 0
+0.15.633.172 I slot      release: id  3 | task 2 | stop processing: n_tokens = 353, truncated = 0
+0.15.636.240 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.15.636.253 I slot launch_slot_: id  3 | task 4 | processing task, is_child = 0
+0.15.873.482 I slot      release: id  3 | task 4 | stop processing: n_tokens = 353, truncated = 0
+0.15.876.517 I slot get_availabl: id  2 | task -1 | selected slot by LRU, t_last = -1
+0.15.876.527 I slot launch_slot_: id  2 | task 6 | processing task, is_child = 0
+0.16.280.615 I slot      release: id  2 | task 6 | stop processing: n_tokens = 359, truncated = 0
+0.16.283.597 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.208 (> 0.100 thold), f_keep = 0.210
+0.16.283.608 I slot launch_slot_: id  3 | task 8 | processing task, is_child = 0
+0.16.530.710 I slot      release: id  3 | task 8 | stop processing: n_tokens = 355, truncated = 0
+0.16.533.638 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.210 (> 0.100 thold), f_keep = 0.208
+0.16.533.648 I slot launch_slot_: id  3 | task 10 | processing task, is_child = 0
+0.16.773.371 I slot      release: id  3 | task 10 | stop processing: n_tokens = 353, truncated = 0
+0.17.079.233 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.17.079.246 I slot launch_slot_: id  3 | task 12 | processing task, is_child = 0
+0.17.320.858 I slot      release: id  3 | task 12 | stop processing: n_tokens = 353, truncated = 0
+0.17.320.944 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.17.320.954 I slot launch_slot_: id  3 | task 14 | processing task, is_child = 0
+0.17.321.002 I slot get_availabl: id  1 | task -1 | selected slot by LRU, t_last = -1
+0.17.321.008 I slot launch_slot_: id  1 | task 15 | processing task, is_child = 0
+0.17.321.041 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.17.321.045 I slot launch_slot_: id  2 | task 16 | processing task, is_child = 0
+0.18.466.297 I slot      release: id  1 | task 15 | stop processing: n_tokens = 353, truncated = 0
+0.18.466.355 I slot      release: id  2 | task 16 | stop processing: n_tokens = 359, truncated = 0
+0.18.466.387 I slot      release: id  3 | task 14 | stop processing: n_tokens = 353, truncated = 0
+0.18.466.416 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.208 (> 0.100 thold), f_keep = 0.210
+0.18.466.426 I slot launch_slot_: id  1 | task 18 | processing task, is_child = 0
+0.18.707.205 I slot      release: id  1 | task 18 | stop processing: n_tokens = 355, truncated = 0
+0.18.707.236 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.298 (> 0.100 thold), f_keep = 0.299
+0.18.707.244 I slot launch_slot_: id  1 | task 20 | processing task, is_child = 0
+0.18.707.331 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.208 (> 0.100 thold), f_keep = 0.210
+0.18.707.337 I slot launch_slot_: id  3 | task 21 | processing task, is_child = 0
+0.18.707.367 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+0.18.707.370 I slot launch_slot_: id  0 | task 22 | processing task, is_child = 0
+0.19.921.394 I slot      release: id  0 | task 22 | stop processing: n_tokens = 358, truncated = 0
+0.19.921.439 I slot      release: id  1 | task 20 | stop processing: n_tokens = 356, truncated = 0
+0.19.921.484 I slot      release: id  3 | task 21 | stop processing: n_tokens = 356, truncated = 0
+0.19.921.509 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.19.921.518 I slot launch_slot_: id  3 | task 24 | processing task, is_child = 0
+0.20.179.290 I slot      release: id  3 | task 24 | stop processing: n_tokens = 356, truncated = 0
+0.20.179.320 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.411 (> 0.100 thold), f_keep = 0.411
+0.20.179.328 I slot launch_slot_: id  0 | task 26 | processing task, is_child = 0
+0.20.186.569 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.363 (> 0.100 thold), f_keep = 0.365
+0.20.186.669 I slot launch_slot_: id  3 | task 27 | processing task, is_child = 0
+0.20.186.783 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.298 (> 0.100 thold), f_keep = 0.298
+0.20.186.812 I slot launch_slot_: id  1 | task 28 | processing task, is_child = 0
+0.20.186.862 I slot get_availabl: id  2 | task -1 | selected slot by LRU, t_last = 13110884914
+0.20.186.886 I slot launch_slot_: id  2 | task 29 | processing task, is_child = 0
+0.21.774.346 I slot      release: id  0 | task 26 | stop processing: n_tokens = 358, truncated = 0
+0.21.774.381 I slot      release: id  1 | task 28 | stop processing: n_tokens = 356, truncated = 0
+0.21.774.401 I slot      release: id  2 | task 29 | stop processing: n_tokens = 356, truncated = 0
+0.21.774.419 I slot      release: id  3 | task 27 | stop processing: n_tokens = 358, truncated = 0
+0.21.780.766 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.298 (> 0.100 thold), f_keep = 0.296
+0.21.780.783 I slot launch_slot_: id  0 | task 31 | processing task, is_child = 0
+0.21.785.841 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.21.785.861 I slot launch_slot_: id  3 | task 32 | processing task, is_child = 0
+0.21.785.953 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.363 (> 0.100 thold), f_keep = 0.365
+0.21.785.961 I slot launch_slot_: id  1 | task 33 | processing task, is_child = 0
+0.21.785.992 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.298 (> 0.100 thold), f_keep = 0.298
+0.21.785.994 I slot launch_slot_: id  2 | task 34 | processing task, is_child = 0
+0.22.747.673 I slot      release: id  0 | task 31 | stop processing: n_tokens = 356, truncated = 0
+0.22.747.709 I slot      release: id  1 | task 33 | stop processing: n_tokens = 358, truncated = 0
+0.22.747.764 I slot      release: id  2 | task 34 | stop processing: n_tokens = 356, truncated = 0
+0.22.747.790 I slot      release: id  3 | task 32 | stop processing: n_tokens = 358, truncated = 0
+0.22.755.163 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.366 (> 0.100 thold), f_keep = 0.363
+0.22.755.179 I slot launch_slot_: id  1 | task 36 | processing task, is_child = 0
+0.22.755.464 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.22.755.472 I slot launch_slot_: id  3 | task 37 | processing task, is_child = 0
+0.22.755.530 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.296 (> 0.100 thold), f_keep = 0.298
+0.22.755.536 I slot launch_slot_: id  0 | task 38 | processing task, is_child = 0
+0.23.477.333 I slot      release: id  0 | task 38 | stop processing: n_tokens = 358, truncated = 0
+0.23.477.366 I slot      release: id  1 | task 36 | stop processing: n_tokens = 355, truncated = 0
+0.23.477.388 I slot      release: id  3 | task 37 | stop processing: n_tokens = 358, truncated = 0
+0.23.477.404 I slot get_availabl: id  2 | task -1 | selected slot by LRU, t_last = 13115166325
+0.23.477.413 I slot launch_slot_: id  2 | task 39 | processing task, is_child = 0
+0.23.482.785 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.298 (> 0.100 thold), f_keep = 0.296
+0.23.482.806 I slot launch_slot_: id  0 | task 41 | processing task, is_child = 0
+0.23.482.876 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.298 (> 0.100 thold), f_keep = 0.299
+0.23.482.882 I slot launch_slot_: id  1 | task 42 | processing task, is_child = 0
+0.24.203.802 I slot      release: id  0 | task 41 | stop processing: n_tokens = 356, truncated = 0
+0.24.203.837 I slot      release: id  1 | task 42 | stop processing: n_tokens = 356, truncated = 0
+0.24.203.858 I slot      release: id  2 | task 39 | stop processing: n_tokens = 355, truncated = 0
+0.24.203.881 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.365 (> 0.100 thold), f_keep = 0.363
+0.24.203.890 I slot launch_slot_: id  3 | task 44 | processing task, is_child = 0
+0.24.210.609 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.298 (> 0.100 thold), f_keep = 0.298
+0.24.210.630 I slot launch_slot_: id  0 | task 45 | processing task, is_child = 0
+0.24.210.718 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.162 (> 0.100 thold), f_keep = 0.160
+0.24.210.726 I slot launch_slot_: id  1 | task 46 | processing task, is_child = 0
+0.24.210.758 I slot get_availabl: id  2 | task -1 | selected slot by LRU, t_last = 13116622417
+0.24.210.764 I slot launch_slot_: id  2 | task 47 | processing task, is_child = 0
+0.25.170.443 I slot      release: id  0 | task 45 | stop processing: n_tokens = 356, truncated = 0
+0.25.170.481 I slot      release: id  1 | task 46 | stop processing: n_tokens = 351, truncated = 0
+0.25.170.501 I slot      release: id  2 | task 47 | stop processing: n_tokens = 356, truncated = 0
+0.25.170.519 I slot      release: id  3 | task 44 | stop processing: n_tokens = 356, truncated = 0
+0.25.177.894 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.264 (> 0.100 thold), f_keep = 0.265
+0.25.177.913 I slot launch_slot_: id  1 | task 49 | processing task, is_child = 0
+0.25.178.300 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.161 (> 0.100 thold), f_keep = 0.160
+0.25.178.311 I slot launch_slot_: id  0 | task 50 | processing task, is_child = 0
+0.25.178.369 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.156 (> 0.100 thold), f_keep = 0.157
+0.25.178.375 I slot launch_slot_: id  2 | task 51 | processing task, is_child = 0
+0.25.178.406 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.162 (> 0.100 thold), f_keep = 0.160
+0.25.178.410 I slot launch_slot_: id  3 | task 52 | processing task, is_child = 0
+0.26.136.075 I slot      release: id  0 | task 50 | stop processing: n_tokens = 355, truncated = 0
+0.26.136.113 I slot      release: id  1 | task 49 | stop processing: n_tokens = 352, truncated = 0
+0.26.136.133 I slot      release: id  2 | task 51 | stop processing: n_tokens = 358, truncated = 0
+0.26.136.148 I slot      release: id  3 | task 52 | stop processing: n_tokens = 352, truncated = 0
+0.26.141.033 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.313 (> 0.100 thold), f_keep = 0.310
+0.26.141.048 I slot launch_slot_: id  0 | task 54 | processing task, is_child = 0
+0.26.161.034 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.26.161.060 I slot launch_slot_: id  3 | task 55 | processing task, is_child = 0
+0.26.161.153 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.264 (> 0.100 thold), f_keep = 0.264
+0.26.161.161 I slot launch_slot_: id  1 | task 56 | processing task, is_child = 0
+0.26.161.193 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.159 (> 0.100 thold), f_keep = 0.156
+0.26.161.198 I slot launch_slot_: id  2 | task 57 | processing task, is_child = 0
+0.27.115.508 I slot      release: id  0 | task 54 | stop processing: n_tokens = 351, truncated = 0
+0.27.115.547 I slot      release: id  1 | task 56 | stop processing: n_tokens = 352, truncated = 0
+0.27.116.110 I slot      release: id  2 | task 57 | stop processing: n_tokens = 352, truncated = 0
+0.27.116.134 I slot      release: id  3 | task 55 | stop processing: n_tokens = 352, truncated = 0
+0.27.120.458 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.338 (> 0.100 thold), f_keep = 0.338
+0.27.120.470 I slot launch_slot_: id  3 | task 59 | processing task, is_child = 0
+0.27.129.902 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.27.129.918 I slot launch_slot_: id  0 | task 60 | processing task, is_child = 0
+0.27.129.988 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.27.129.995 I slot launch_slot_: id  1 | task 61 | processing task, is_child = 0
+0.27.130.026 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.290 (> 0.100 thold), f_keep = 0.290
+0.27.130.032 I slot launch_slot_: id  2 | task 62 | processing task, is_child = 0
+0.28.083.502 I slot      release: id  0 | task 60 | stop processing: n_tokens = 351, truncated = 0
+0.28.083.538 I slot      release: id  1 | task 61 | stop processing: n_tokens = 352, truncated = 0
+0.28.083.556 I slot      release: id  2 | task 62 | stop processing: n_tokens = 352, truncated = 0
+0.28.083.576 I slot      release: id  3 | task 59 | stop processing: n_tokens = 352, truncated = 0
+0.28.089.258 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.28.089.270 I slot launch_slot_: id  0 | task 64 | processing task, is_child = 0
+0.28.093.984 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.338 (> 0.100 thold), f_keep = 0.338
+0.28.094.003 I slot launch_slot_: id  2 | task 65 | processing task, is_child = 0
+0.28.094.074 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.338 (> 0.100 thold), f_keep = 0.338
+0.28.094.080 I slot launch_slot_: id  3 | task 66 | processing task, is_child = 0
+0.28.094.111 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.264 (> 0.100 thold), f_keep = 0.264
+0.28.094.116 I slot launch_slot_: id  1 | task 67 | processing task, is_child = 0
+0.29.047.900 I slot      release: id  0 | task 64 | stop processing: n_tokens = 351, truncated = 0
+0.29.047.938 I slot      release: id  1 | task 67 | stop processing: n_tokens = 352, truncated = 0
+0.29.047.958 I slot      release: id  2 | task 65 | stop processing: n_tokens = 352, truncated = 0
+0.29.047.976 I slot      release: id  3 | task 66 | stop processing: n_tokens = 352, truncated = 0
+0.29.055.229 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.29.055.451 I slot launch_slot_: id  2 | task 69 | processing task, is_child = 0
+0.29.055.584 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.29.055.591 I slot launch_slot_: id  3 | task 70 | processing task, is_child = 0
+0.29.055.651 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.291 (> 0.100 thold), f_keep = 0.291
+0.29.055.656 I slot launch_slot_: id  0 | task 71 | processing task, is_child = 0
+0.29.770.986 I slot      release: id  0 | task 71 | stop processing: n_tokens = 351, truncated = 0
+0.29.771.023 I slot      release: id  2 | task 69 | stop processing: n_tokens = 352, truncated = 0
+0.29.771.045 I slot      release: id  3 | task 70 | stop processing: n_tokens = 352, truncated = 0
+0.29.771.070 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.29.771.079 I slot launch_slot_: id  0 | task 73 | processing task, is_child = 0
+0.30.010.723 I slot      release: id  0 | task 73 | stop processing: n_tokens = 351, truncated = 0
+0.30.010.756 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.30.010.762 I slot launch_slot_: id  2 | task 75 | processing task, is_child = 0
+0.30.016.883 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.30.016.902 I slot launch_slot_: id  3 | task 76 | processing task, is_child = 0
+0.30.016.969 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.290 (> 0.100 thold), f_keep = 0.291
+0.30.016.976 I slot launch_slot_: id  0 | task 77 | processing task, is_child = 0
+0.30.017.008 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.30.017.013 I slot launch_slot_: id  1 | task 78 | processing task, is_child = 0
+0.30.969.823 I slot      release: id  0 | task 77 | stop processing: n_tokens = 352, truncated = 0
+0.30.969.857 I slot      release: id  1 | task 78 | stop processing: n_tokens = 352, truncated = 0
+0.30.969.925 I slot      release: id  2 | task 75 | stop processing: n_tokens = 352, truncated = 0
+0.30.969.950 I slot      release: id  3 | task 76 | stop processing: n_tokens = 352, truncated = 0
+0.30.977.424 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.30.977.437 I slot launch_slot_: id  2 | task 80 | processing task, is_child = 0
+0.30.977.584 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.215 (> 0.100 thold), f_keep = 0.216
+0.30.977.591 I slot launch_slot_: id  0 | task 81 | processing task, is_child = 0
+0.31.456.439 I slot      release: id  0 | task 81 | stop processing: n_tokens = 354, truncated = 0
+0.31.456.472 I slot      release: id  2 | task 80 | stop processing: n_tokens = 352, truncated = 0
+0.31.456.494 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.31.456.503 I slot launch_slot_: id  2 | task 83 | processing task, is_child = 0
+0.31.463.165 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.31.463.184 I slot launch_slot_: id  3 | task 84 | processing task, is_child = 0
+0.31.463.252 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.264 (> 0.100 thold), f_keep = 0.264
+0.31.463.258 I slot launch_slot_: id  1 | task 85 | processing task, is_child = 0
+0.31.463.291 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.216 (> 0.100 thold), f_keep = 0.215
+0.31.463.296 I slot launch_slot_: id  0 | task 86 | processing task, is_child = 0
+0.32.416.341 I slot      release: id  0 | task 86 | stop processing: n_tokens = 352, truncated = 0
+0.32.416.377 I slot      release: id  1 | task 85 | stop processing: n_tokens = 352, truncated = 0
+0.32.416.396 I slot      release: id  2 | task 83 | stop processing: n_tokens = 352, truncated = 0
+0.32.416.944 I slot      release: id  3 | task 84 | stop processing: n_tokens = 352, truncated = 0
+0.32.421.254 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.338 (> 0.100 thold), f_keep = 0.338
+0.32.421.269 I slot launch_slot_: id  0 | task 88 | processing task, is_child = 0
+0.32.660.066 I slot      release: id  0 | task 88 | stop processing: n_tokens = 352, truncated = 0
+0.32.660.095 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.156 (> 0.100 thold), f_keep = 0.159
+0.32.660.102 I slot launch_slot_: id  0 | task 90 | processing task, is_child = 0
+0.32.660.217 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.32.660.222 I slot launch_slot_: id  1 | task 91 | processing task, is_child = 0
+0.32.660.279 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.291 (> 0.100 thold), f_keep = 0.290
+0.32.660.283 I slot launch_slot_: id  2 | task 92 | processing task, is_child = 0
+0.33.378.548 I slot      release: id  0 | task 90 | stop processing: n_tokens = 358, truncated = 0
+0.33.378.585 I slot      release: id  1 | task 91 | stop processing: n_tokens = 352, truncated = 0
+0.33.378.605 I slot      release: id  2 | task 92 | stop processing: n_tokens = 351, truncated = 0
+0.33.378.628 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.33.378.637 I slot launch_slot_: id  1 | task 94 | processing task, is_child = 0
+0.33.385.321 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.33.385.341 I slot launch_slot_: id  3 | task 95 | processing task, is_child = 0
+0.33.385.411 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.290 (> 0.100 thold), f_keep = 0.291
+0.33.385.417 I slot launch_slot_: id  2 | task 96 | processing task, is_child = 0
+0.33.385.468 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.159 (> 0.100 thold), f_keep = 0.156
+0.33.385.474 I slot launch_slot_: id  0 | task 97 | processing task, is_child = 0
+0.34.332.800 I slot      release: id  0 | task 97 | stop processing: n_tokens = 352, truncated = 0
+0.34.332.836 I slot      release: id  1 | task 94 | stop processing: n_tokens = 352, truncated = 0
+0.34.332.857 I slot      release: id  2 | task 96 | stop processing: n_tokens = 352, truncated = 0
+0.34.332.875 I slot      release: id  3 | task 95 | stop processing: n_tokens = 352, truncated = 0
+0.34.337.778 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.183 (> 0.100 thold), f_keep = 0.182
+0.34.337.791 I slot launch_slot_: id  0 | task 99 | processing task, is_child = 0
+0.34.580.189 I slot      release: id  0 | task 99 | stop processing: n_tokens = 350, truncated = 0
+0.34.580.217 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.34.580.227 I slot launch_slot_: id  0 | task 101 | processing task, is_child = 0
+0.34.580.346 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.182 (> 0.100 thold), f_keep = 0.182
+0.34.580.351 I slot launch_slot_: id  1 | task 102 | processing task, is_child = 0
+0.34.580.407 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.183 (> 0.100 thold), f_keep = 0.182
+0.34.580.410 I slot launch_slot_: id  2 | task 103 | processing task, is_child = 0
+0.35.295.574 I slot      release: id  0 | task 101 | stop processing: n_tokens = 350, truncated = 0
+0.35.295.629 I slot      release: id  1 | task 102 | stop processing: n_tokens = 351, truncated = 0
+0.35.295.674 I slot      release: id  2 | task 103 | stop processing: n_tokens = 350, truncated = 0
+0.35.295.698 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.309 (> 0.100 thold), f_keep = 0.309
+0.35.295.706 I slot launch_slot_: id  0 | task 105 | processing task, is_child = 0
+0.35.309.190 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.309 (> 0.100 thold), f_keep = 0.308
+0.35.309.211 I slot launch_slot_: id  1 | task 106 | processing task, is_child = 0
+0.35.309.282 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.309 (> 0.100 thold), f_keep = 0.309
+0.35.309.287 I slot launch_slot_: id  2 | task 107 | processing task, is_child = 0
+0.35.309.318 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.183 (> 0.100 thold), f_keep = 0.182
+0.35.309.322 I slot launch_slot_: id  3 | task 108 | processing task, is_child = 0
+0.36.257.482 I slot      release: id  0 | task 105 | stop processing: n_tokens = 349, truncated = 0
+0.36.257.519 I slot      release: id  1 | task 106 | stop processing: n_tokens = 349, truncated = 0
+0.36.257.534 I slot      release: id  2 | task 107 | stop processing: n_tokens = 349, truncated = 0
+0.36.257.552 I slot      release: id  3 | task 108 | stop processing: n_tokens = 349, truncated = 0
+0.36.263.726 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.36.263.740 I slot launch_slot_: id  0 | task 110 | processing task, is_child = 0
+0.36.270.864 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.308 (> 0.100 thold), f_keep = 0.309
+0.36.270.884 I slot launch_slot_: id  1 | task 111 | processing task, is_child = 0
+0.36.270.947 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.309 (> 0.100 thold), f_keep = 0.309
+0.36.270.952 I slot launch_slot_: id  2 | task 112 | processing task, is_child = 0
+0.36.270.985 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.308 (> 0.100 thold), f_keep = 0.309
+0.36.270.989 I slot launch_slot_: id  3 | task 113 | processing task, is_child = 0
+0.37.220.177 I slot      release: id  0 | task 110 | stop processing: n_tokens = 349, truncated = 0
+0.37.220.213 I slot      release: id  1 | task 111 | stop processing: n_tokens = 351, truncated = 0
+0.37.220.780 I slot      release: id  2 | task 112 | stop processing: n_tokens = 350, truncated = 0
+0.37.221.509 I slot      release: id  3 | task 113 | stop processing: n_tokens = 351, truncated = 0
+0.37.230.157 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.37.230.224 I slot launch_slot_: id  2 | task 115 | processing task, is_child = 0
+0.37.240.364 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.402 (> 0.100 thold), f_keep = 0.402
+0.37.240.385 I slot launch_slot_: id  1 | task 116 | processing task, is_child = 0
+0.37.240.477 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.405 (> 0.100 thold), f_keep = 0.405
+0.37.240.484 I slot launch_slot_: id  3 | task 117 | processing task, is_child = 0
+0.37.240.516 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.309 (> 0.100 thold), f_keep = 0.309
+0.37.240.521 I slot launch_slot_: id  0 | task 118 | processing task, is_child = 0
+0.38.190.018 I slot      release: id  0 | task 118 | stop processing: n_tokens = 350, truncated = 0
+0.38.190.106 I slot      release: id  1 | task 116 | stop processing: n_tokens = 351, truncated = 0
+0.38.190.154 I slot      release: id  2 | task 115 | stop processing: n_tokens = 350, truncated = 0
+0.38.190.199 I slot      release: id  3 | task 117 | stop processing: n_tokens = 351, truncated = 0
+0.38.195.051 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.405 (> 0.100 thold), f_keep = 0.405
+0.38.195.148 I slot launch_slot_: id  1 | task 120 | processing task, is_child = 0
+0.38.202.112 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.38.202.127 I slot launch_slot_: id  0 | task 121 | processing task, is_child = 0
+0.38.202.223 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.136 (> 0.100 thold), f_keep = 0.137
+0.38.202.230 I slot launch_slot_: id  2 | task 122 | processing task, is_child = 0
+0.38.202.265 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.259 (> 0.100 thold), f_keep = 0.259
+0.38.202.269 I slot launch_slot_: id  3 | task 123 | processing task, is_child = 0
+0.39.151.469 I slot      release: id  0 | task 121 | stop processing: n_tokens = 350, truncated = 0
+0.39.151.518 I slot      release: id  1 | task 120 | stop processing: n_tokens = 351, truncated = 0
+0.39.152.065 I slot      release: id  2 | task 122 | stop processing: n_tokens = 354, truncated = 0
+0.39.152.093 I slot      release: id  3 | task 123 | stop processing: n_tokens = 352, truncated = 0
+0.39.156.996 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.160 (> 0.100 thold), f_keep = 0.163
+0.39.157.010 I slot launch_slot_: id  0 | task 125 | processing task, is_child = 0
+0.39.176.367 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.160 (> 0.100 thold), f_keep = 0.162
+0.39.176.385 I slot launch_slot_: id  1 | task 126 | processing task, is_child = 0
+0.39.176.476 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.160 (> 0.100 thold), f_keep = 0.162
+0.39.176.482 I slot launch_slot_: id  3 | task 128 | processing task, is_child = 0
+0.39.176.515 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.134 (> 0.100 thold), f_keep = 0.136
+0.39.176.519 I slot launch_slot_: id  2 | task 127 | processing task, is_child = 0
+0.40.130.993 I slot      release: id  0 | task 125 | stop processing: n_tokens = 357, truncated = 0
+0.40.131.038 I slot      release: id  1 | task 126 | stop processing: n_tokens = 356, truncated = 0
+0.40.131.056 I slot      release: id  2 | task 127 | stop processing: n_tokens = 357, truncated = 0
+0.40.131.074 I slot      release: id  3 | task 128 | stop processing: n_tokens = 356, truncated = 0
+0.40.138.800 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.40.138.870 I slot launch_slot_: id  0 | task 130 | processing task, is_child = 0
+0.40.145.771 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.40.145.787 I slot launch_slot_: id  2 | task 131 | processing task, is_child = 0
+0.40.145.853 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.297 (> 0.100 thold), f_keep = 0.298
+0.40.145.859 I slot launch_slot_: id  1 | task 132 | processing task, is_child = 0
+0.40.145.890 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.297 (> 0.100 thold), f_keep = 0.298
+0.40.145.894 I slot launch_slot_: id  3 | task 133 | processing task, is_child = 0
+0.41.101.285 I slot      release: id  0 | task 130 | stop processing: n_tokens = 357, truncated = 0
+0.41.101.324 I slot      release: id  1 | task 132 | stop processing: n_tokens = 357, truncated = 0
+0.41.101.339 I slot      release: id  2 | task 131 | stop processing: n_tokens = 357, truncated = 0
+0.41.101.353 I slot      release: id  3 | task 133 | stop processing: n_tokens = 357, truncated = 0
+0.41.113.949 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.41.113.964 I slot launch_slot_: id  0 | task 135 | processing task, is_child = 0
+0.41.353.994 I slot      release: id  0 | task 135 | stop processing: n_tokens = 357, truncated = 0
+0.41.354.097 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.41.354.106 I slot launch_slot_: id  0 | task 137 | processing task, is_child = 0
+0.41.354.234 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.298 (> 0.100 thold), f_keep = 0.297
+0.41.354.239 I slot launch_slot_: id  1 | task 139 | processing task, is_child = 0
+0.41.354.299 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.298 (> 0.100 thold), f_keep = 0.297
+0.41.354.303 I slot launch_slot_: id  2 | task 138 | processing task, is_child = 0
+0.42.073.010 I slot      release: id  0 | task 137 | stop processing: n_tokens = 357, truncated = 0
+0.42.073.041 I slot      release: id  1 | task 139 | stop processing: n_tokens = 356, truncated = 0
+0.42.073.055 I slot      release: id  2 | task 138 | stop processing: n_tokens = 356, truncated = 0
+0.42.073.076 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.42.073.084 I slot launch_slot_: id  0 | task 141 | processing task, is_child = 0
+0.42.312.315 I slot      release: id  0 | task 141 | stop processing: n_tokens = 357, truncated = 0
+0.42.312.346 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.42.312.353 I slot launch_slot_: id  0 | task 143 | processing task, is_child = 0
+0.42.312.483 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.42.312.488 I slot launch_slot_: id  1 | task 144 | processing task, is_child = 0
+0.42.312.548 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.42.312.551 I slot launch_slot_: id  3 | task 145 | processing task, is_child = 0
+0.43.031.101 I slot      release: id  0 | task 143 | stop processing: n_tokens = 357, truncated = 0
+0.43.031.136 I slot      release: id  1 | task 144 | stop processing: n_tokens = 356, truncated = 0
+0.43.031.158 I slot      release: id  3 | task 145 | stop processing: n_tokens = 357, truncated = 0
+0.43.031.181 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.43.031.192 I slot launch_slot_: id  0 | task 147 | processing task, is_child = 0
+0.43.270.194 I slot      release: id  0 | task 147 | stop processing: n_tokens = 357, truncated = 0
+0.43.270.225 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.43.270.231 I slot launch_slot_: id  0 | task 149 | processing task, is_child = 0
+0.43.270.357 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.43.270.363 I slot launch_slot_: id  3 | task 150 | processing task, is_child = 0
+0.43.270.421 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.162 (> 0.100 thold), f_keep = 0.160
+0.43.270.425 I slot launch_slot_: id  1 | task 151 | processing task, is_child = 0
+0.43.986.616 I slot      release: id  0 | task 149 | stop processing: n_tokens = 357, truncated = 0
+0.43.986.654 I slot      release: id  1 | task 151 | stop processing: n_tokens = 352, truncated = 0
+0.43.986.674 I slot      release: id  3 | task 150 | stop processing: n_tokens = 357, truncated = 0
+0.43.986.697 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.43.986.708 I slot launch_slot_: id  1 | task 153 | processing task, is_child = 0
+0.44.223.381 I slot      release: id  1 | task 153 | stop processing: n_tokens = 352, truncated = 0
+0.44.223.411 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.338 (> 0.100 thold), f_keep = 0.338
+0.44.223.418 I slot launch_slot_: id  1 | task 155 | processing task, is_child = 0
+0.44.223.547 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.162 (> 0.100 thold), f_keep = 0.160
+0.44.223.555 I slot launch_slot_: id  0 | task 156 | processing task, is_child = 0
+0.44.223.613 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.157 (> 0.100 thold), f_keep = 0.157
+0.44.223.618 I slot launch_slot_: id  2 | task 157 | processing task, is_child = 0
+0.44.935.086 I slot      release: id  0 | task 156 | stop processing: n_tokens = 352, truncated = 0
+0.44.935.122 I slot      release: id  1 | task 155 | stop processing: n_tokens = 352, truncated = 0
+0.44.935.144 I slot      release: id  2 | task 157 | stop processing: n_tokens = 357, truncated = 0
+0.44.935.167 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.338 (> 0.100 thold), f_keep = 0.338
+0.44.935.178 I slot launch_slot_: id  0 | task 159 | processing task, is_child = 0
+0.44.942.298 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.44.942.316 I slot launch_slot_: id  1 | task 161 | processing task, is_child = 0
+0.44.942.392 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.162 (> 0.100 thold), f_keep = 0.160
+0.44.942.397 I slot launch_slot_: id  3 | task 160 | processing task, is_child = 0
+0.44.942.430 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.159 (> 0.100 thold), f_keep = 0.157
+0.44.942.435 I slot launch_slot_: id  2 | task 162 | processing task, is_child = 0
+0.45.888.038 I slot      release: id  0 | task 159 | stop processing: n_tokens = 352, truncated = 0
+0.45.888.073 I slot      release: id  1 | task 161 | stop processing: n_tokens = 352, truncated = 0
+0.45.888.096 I slot      release: id  2 | task 162 | stop processing: n_tokens = 352, truncated = 0
+0.45.888.641 I slot      release: id  3 | task 160 | stop processing: n_tokens = 352, truncated = 0
+0.45.893.099 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.313 (> 0.100 thold), f_keep = 0.312
+0.45.893.138 I slot launch_slot_: id  0 | task 164 | processing task, is_child = 0
+0.46.131.092 I slot      release: id  0 | task 164 | stop processing: n_tokens = 351, truncated = 0
+0.46.131.127 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.46.131.134 I slot launch_slot_: id  2 | task 166 | processing task, is_child = 0
+0.46.131.253 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.264 (> 0.100 thold), f_keep = 0.265
+0.46.131.259 I slot launch_slot_: id  0 | task 167 | processing task, is_child = 0
+0.46.131.316 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.313 (> 0.100 thold), f_keep = 0.312
+0.46.131.320 I slot launch_slot_: id  1 | task 168 | processing task, is_child = 0
+0.46.841.214 I slot      release: id  0 | task 167 | stop processing: n_tokens = 352, truncated = 0
+0.46.841.248 I slot      release: id  1 | task 168 | stop processing: n_tokens = 351, truncated = 0
+0.46.841.269 I slot      release: id  2 | task 166 | stop processing: n_tokens = 352, truncated = 0
+0.46.841.294 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.46.841.303 I slot launch_slot_: id  1 | task 170 | processing task, is_child = 0
+0.47.078.899 I slot      release: id  1 | task 170 | stop processing: n_tokens = 351, truncated = 0
+0.47.078.926 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.157 (> 0.100 thold), f_keep = 0.159
+0.47.078.934 I slot launch_slot_: id  0 | task 172 | processing task, is_child = 0
+0.47.079.049 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.157 (> 0.100 thold), f_keep = 0.160
+0.47.079.054 I slot launch_slot_: id  1 | task 173 | processing task, is_child = 0
+0.47.079.111 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.264 (> 0.100 thold), f_keep = 0.264
+0.47.079.115 I slot launch_slot_: id  2 | task 174 | processing task, is_child = 0
+0.47.792.676 I slot      release: id  0 | task 172 | stop processing: n_tokens = 357, truncated = 0
+0.47.792.708 I slot      release: id  1 | task 173 | stop processing: n_tokens = 357, truncated = 0
+0.47.792.726 I slot      release: id  2 | task 174 | stop processing: n_tokens = 352, truncated = 0
+0.47.792.749 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.47.792.758 I slot launch_slot_: id  3 | task 176 | processing task, is_child = 0
+0.48.029.413 I slot      release: id  3 | task 176 | stop processing: n_tokens = 352, truncated = 0
+0.48.029.439 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.134 (> 0.100 thold), f_keep = 0.134
+0.48.029.462 I slot launch_slot_: id  0 | task 178 | processing task, is_child = 0
+0.48.029.586 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.161 (> 0.100 thold), f_keep = 0.162
+0.48.029.592 I slot launch_slot_: id  2 | task 179 | processing task, is_child = 0
+0.48.029.652 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.161 (> 0.100 thold), f_keep = 0.162
+0.48.029.656 I slot launch_slot_: id  3 | task 180 | processing task, is_child = 0
+0.48.744.569 I slot      release: id  0 | task 178 | stop processing: n_tokens = 357, truncated = 0
+0.48.744.601 I slot      release: id  2 | task 179 | stop processing: n_tokens = 355, truncated = 0
+0.48.744.619 I slot      release: id  3 | task 180 | stop processing: n_tokens = 355, truncated = 0
+0.48.744.641 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.298 (> 0.100 thold), f_keep = 0.299
+0.48.744.653 I slot launch_slot_: id  2 | task 182 | processing task, is_child = 0
+0.48.750.016 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.321 (> 0.100 thold), f_keep = 0.321
+0.48.750.038 I slot launch_slot_: id  3 | task 183 | processing task, is_child = 0
+0.48.750.106 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.157 (> 0.100 thold), f_keep = 0.157
+0.48.750.113 I slot launch_slot_: id  1 | task 184 | processing task, is_child = 0
+0.49.465.276 I slot      release: id  1 | task 184 | stop processing: n_tokens = 356, truncated = 0
+0.49.465.308 I slot      release: id  2 | task 182 | stop processing: n_tokens = 356, truncated = 0
+0.49.465.329 I slot      release: id  3 | task 183 | stop processing: n_tokens = 355, truncated = 0
+0.49.465.353 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.49.465.361 I slot launch_slot_: id  3 | task 186 | processing task, is_child = 0
+0.49.707.201 I slot      release: id  3 | task 186 | stop processing: n_tokens = 355, truncated = 0
+0.49.707.231 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.49.707.239 I slot launch_slot_: id  3 | task 188 | processing task, is_child = 0
+0.49.707.367 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.49.707.372 I slot launch_slot_: id  1 | task 189 | processing task, is_child = 0
+0.49.707.432 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.299 (> 0.100 thold), f_keep = 0.298
+0.49.707.435 I slot launch_slot_: id  2 | task 190 | processing task, is_child = 0
+0.50.422.462 I slot      release: id  1 | task 189 | stop processing: n_tokens = 356, truncated = 0
+0.50.422.495 I slot      release: id  2 | task 190 | stop processing: n_tokens = 355, truncated = 0
+0.50.422.513 I slot      release: id  3 | task 188 | stop processing: n_tokens = 355, truncated = 0
+0.50.422.535 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.50.422.543 I slot launch_slot_: id  1 | task 192 | processing task, is_child = 0
+0.50.429.263 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.50.429.287 I slot launch_slot_: id  2 | task 193 | processing task, is_child = 0
+0.50.429.362 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.298 (> 0.100 thold), f_keep = 0.299
+0.50.429.369 I slot launch_slot_: id  3 | task 194 | processing task, is_child = 0
+0.50.429.403 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.135 (> 0.100 thold), f_keep = 0.134
+0.50.429.408 I slot launch_slot_: id  0 | task 195 | processing task, is_child = 0
+0.51.382.989 I slot      release: id  0 | task 195 | stop processing: n_tokens = 356, truncated = 0
+0.51.383.029 I slot      release: id  1 | task 192 | stop processing: n_tokens = 356, truncated = 0
+0.51.383.049 I slot      release: id  2 | task 193 | stop processing: n_tokens = 355, truncated = 0
+0.51.383.067 I slot      release: id  3 | task 194 | stop processing: n_tokens = 356, truncated = 0
+0.51.389.430 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.51.389.461 I slot launch_slot_: id  2 | task 197 | processing task, is_child = 0
+0.51.389.585 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.299 (> 0.100 thold), f_keep = 0.298
+0.51.389.593 I slot launch_slot_: id  0 | task 198 | processing task, is_child = 0
+0.51.866.785 I slot      release: id  0 | task 198 | stop processing: n_tokens = 355, truncated = 0
+0.51.866.819 I slot      release: id  2 | task 197 | stop processing: n_tokens = 355, truncated = 0
+0.51.866.833 I slot get_availabl: id  1 | task -1 | selected slot by LRU, t_last = 13143801588
+0.51.866.840 I slot launch_slot_: id  1 | task 200 | processing task, is_child = 0
+0.51.866.979 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.51.866.985 I slot launch_slot_: id  0 | task 201 | processing task, is_child = 0
+0.52.344.452 I slot      release: id  0 | task 201 | stop processing: n_tokens = 355, truncated = 0
+0.52.344.488 I slot      release: id  1 | task 200 | stop processing: n_tokens = 355, truncated = 0
+0.52.344.508 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.52.344.517 I slot launch_slot_: id  0 | task 203 | processing task, is_child = 0
+0.52.344.642 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.52.344.646 I slot launch_slot_: id  2 | task 204 | processing task, is_child = 0
+0.52.822.223 I slot      release: id  0 | task 203 | stop processing: n_tokens = 355, truncated = 0
+0.52.822.255 I slot      release: id  2 | task 204 | stop processing: n_tokens = 355, truncated = 0
+0.52.822.272 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.134 (> 0.100 thold), f_keep = 0.135
+0.52.822.281 I slot launch_slot_: id  0 | task 206 | processing task, is_child = 0
+0.52.822.407 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.134 (> 0.100 thold), f_keep = 0.135
+0.52.822.412 I slot launch_slot_: id  2 | task 207 | processing task, is_child = 0
+0.53.300.141 I slot      release: id  0 | task 206 | stop processing: n_tokens = 357, truncated = 0
+0.53.300.168 I slot      release: id  2 | task 207 | stop processing: n_tokens = 357, truncated = 0
+0.53.300.184 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.136 (> 0.100 thold), f_keep = 0.134
+0.53.300.196 I slot launch_slot_: id  0 | task 209 | processing task, is_child = 0
+0.53.306.949 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.162 (> 0.100 thold), f_keep = 0.160
+0.53.306.968 I slot launch_slot_: id  3 | task 210 | processing task, is_child = 0
+0.53.307.045 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.134 (> 0.100 thold), f_keep = 0.134
+0.53.307.051 I slot launch_slot_: id  2 | task 211 | processing task, is_child = 0
+0.53.307.082 I slot get_availabl: id  1 | task -1 | selected slot by LRU, t_last = 13144763046
+0.53.307.085 I slot launch_slot_: id  1 | task 212 | processing task, is_child = 0
+0.54.259.203 I slot      release: id  0 | task 209 | stop processing: n_tokens = 354, truncated = 0
+0.54.259.237 I slot      release: id  1 | task 212 | stop processing: n_tokens = 354, truncated = 0
+0.54.259.252 I slot      release: id  2 | task 211 | stop processing: n_tokens = 357, truncated = 0
+0.54.259.268 I slot      release: id  3 | task 210 | stop processing: n_tokens = 352, truncated = 0
+0.54.265.050 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.412 (> 0.100 thold), f_keep = 0.412
+0.54.265.067 I slot launch_slot_: id  2 | task 214 | processing task, is_child = 0
+0.54.278.442 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.54.278.460 I slot launch_slot_: id  0 | task 215 | processing task, is_child = 0
+0.54.278.558 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.134 (> 0.100 thold), f_keep = 0.136
+0.54.278.564 I slot launch_slot_: id  1 | task 216 | processing task, is_child = 0
+0.54.278.597 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.136 (> 0.100 thold), f_keep = 0.136
+0.54.278.602 I slot launch_slot_: id  3 | task 217 | processing task, is_child = 0
+0.55.233.015 I slot      release: id  0 | task 215 | stop processing: n_tokens = 354, truncated = 0
+0.55.233.103 I slot      release: id  1 | task 216 | stop processing: n_tokens = 357, truncated = 0
+0.55.233.162 I slot      release: id  2 | task 214 | stop processing: n_tokens = 357, truncated = 0
+0.55.233.841 I slot      release: id  3 | task 217 | stop processing: n_tokens = 354, truncated = 0
+0.55.240.080 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.55.240.094 I slot launch_slot_: id  0 | task 220 | processing task, is_child = 0
+0.55.253.793 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.135 (> 0.100 thold), f_keep = 0.134
+0.55.253.811 I slot launch_slot_: id  1 | task 219 | processing task, is_child = 0
+0.55.253.885 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.55.253.890 I slot launch_slot_: id  3 | task 221 | processing task, is_child = 0
+0.55.253.923 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.137 (> 0.100 thold), f_keep = 0.134
+0.55.253.928 I slot launch_slot_: id  2 | task 222 | processing task, is_child = 0
+0.56.207.081 I slot      release: id  0 | task 220 | stop processing: n_tokens = 354, truncated = 0
+0.56.207.122 I slot      release: id  1 | task 219 | stop processing: n_tokens = 356, truncated = 0
+0.56.207.144 I slot      release: id  2 | task 222 | stop processing: n_tokens = 350, truncated = 0
+0.56.207.161 I slot      release: id  3 | task 221 | stop processing: n_tokens = 354, truncated = 0
+0.56.217.498 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.136 (> 0.100 thold), f_keep = 0.136
+0.56.217.515 I slot launch_slot_: id  0 | task 224 | processing task, is_child = 0
+0.56.224.525 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.56.224.541 I slot launch_slot_: id  3 | task 225 | processing task, is_child = 0
+0.56.224.613 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.136 (> 0.100 thold), f_keep = 0.135
+0.56.224.620 I slot launch_slot_: id  1 | task 226 | processing task, is_child = 0
+0.56.224.652 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.134 (> 0.100 thold), f_keep = 0.137
+0.56.224.656 I slot launch_slot_: id  2 | task 227 | processing task, is_child = 0
+0.57.178.857 I slot      release: id  0 | task 224 | stop processing: n_tokens = 354, truncated = 0
+0.57.178.893 I slot      release: id  1 | task 226 | stop processing: n_tokens = 354, truncated = 0
+0.57.178.908 I slot      release: id  2 | task 227 | stop processing: n_tokens = 357, truncated = 0
+0.57.178.922 I slot      release: id  3 | task 225 | stop processing: n_tokens = 354, truncated = 0
+0.57.185.864 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.137 (> 0.100 thold), f_keep = 0.136
+0.57.185.891 I slot launch_slot_: id  0 | task 229 | processing task, is_child = 0
+0.57.192.835 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.134 (> 0.100 thold), f_keep = 0.136
+0.57.192.857 I slot launch_slot_: id  1 | task 230 | processing task, is_child = 0
+0.57.192.932 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.415 (> 0.100 thold), f_keep = 0.415
+0.57.192.935 I slot launch_slot_: id  2 | task 231 | processing task, is_child = 0
+0.57.192.966 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.135 (> 0.100 thold), f_keep = 0.136
+0.57.192.969 I slot launch_slot_: id  3 | task 232 | processing task, is_child = 0
+0.58.147.381 I slot      release: id  0 | task 229 | stop processing: n_tokens = 350, truncated = 0
+0.58.147.467 I slot      release: id  1 | task 230 | stop processing: n_tokens = 358, truncated = 0
+0.58.148.003 I slot      release: id  2 | task 231 | stop processing: n_tokens = 357, truncated = 0
+0.58.148.048 I slot      release: id  3 | task 232 | stop processing: n_tokens = 356, truncated = 0
+0.58.153.403 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.58.153.493 I slot launch_slot_: id  3 | task 234 | processing task, is_child = 0
+0.58.167.244 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.365 (> 0.100 thold), f_keep = 0.363
+0.58.167.264 I slot launch_slot_: id  1 | task 235 | processing task, is_child = 0
+0.58.167.361 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.161 (> 0.100 thold), f_keep = 0.163
+0.58.167.368 I slot launch_slot_: id  0 | task 236 | processing task, is_child = 0
+0.58.167.404 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.135 (> 0.100 thold), f_keep = 0.134
+0.58.167.409 I slot launch_slot_: id  2 | task 237 | processing task, is_child = 0
+0.59.121.544 I slot      release: id  0 | task 236 | stop processing: n_tokens = 355, truncated = 0
+0.59.122.254 I slot      release: id  1 | task 235 | stop processing: n_tokens = 356, truncated = 0
+0.59.122.314 I slot      release: id  2 | task 237 | stop processing: n_tokens = 356, truncated = 0
+0.59.122.338 I slot      release: id  3 | task 234 | stop processing: n_tokens = 356, truncated = 0
+0.59.129.070 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.363 (> 0.100 thold), f_keep = 0.365
+0.59.129.083 I slot launch_slot_: id  1 | task 239 | processing task, is_child = 0
+0.59.129.218 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.363 (> 0.100 thold), f_keep = 0.365
+0.59.129.227 I slot launch_slot_: id  2 | task 240 | processing task, is_child = 0
+0.59.129.290 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.59.129.295 I slot launch_slot_: id  3 | task 241 | processing task, is_child = 0
+0.59.846.338 I slot      release: id  1 | task 239 | stop processing: n_tokens = 358, truncated = 0
+0.59.846.374 I slot      release: id  2 | task 240 | stop processing: n_tokens = 358, truncated = 0
+0.59.846.389 I slot      release: id  3 | task 241 | stop processing: n_tokens = 356, truncated = 0
+0.59.846.415 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+0.59.846.496 I slot launch_slot_: id  3 | task 243 | processing task, is_child = 0
+0.59.860.059 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.411 (> 0.100 thold), f_keep = 0.411
+0.59.860.082 I slot launch_slot_: id  1 | task 244 | processing task, is_child = 0
+1.00.338.279 I slot      release: id  1 | task 244 | stop processing: n_tokens = 358, truncated = 0
+1.00.338.314 I slot      release: id  3 | task 243 | stop processing: n_tokens = 356, truncated = 0
+1.00.338.333 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.00.338.344 I slot launch_slot_: id  3 | task 246 | processing task, is_child = 0
+1.00.338.488 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.413 (> 0.100 thold), f_keep = 0.413
+1.00.338.493 I slot launch_slot_: id  1 | task 247 | processing task, is_child = 0
+1.00.817.007 I slot      release: id  1 | task 247 | stop processing: n_tokens = 358, truncated = 0
+1.00.817.121 I slot      release: id  3 | task 246 | stop processing: n_tokens = 356, truncated = 0
+1.00.817.151 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.298 (> 0.100 thold), f_keep = 0.299
+1.00.817.162 I slot launch_slot_: id  0 | task 249 | processing task, is_child = 0
+1.00.824.058 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.00.824.077 I slot launch_slot_: id  3 | task 250 | processing task, is_child = 0
+1.00.824.150 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.365 (> 0.100 thold), f_keep = 0.363
+1.00.824.156 I slot launch_slot_: id  1 | task 251 | processing task, is_child = 0
+1.00.824.190 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.298 (> 0.100 thold), f_keep = 0.296
+1.00.824.195 I slot launch_slot_: id  2 | task 252 | processing task, is_child = 0
+1.01.777.677 I slot      release: id  0 | task 249 | stop processing: n_tokens = 356, truncated = 0
+1.01.777.766 I slot      release: id  1 | task 251 | stop processing: n_tokens = 356, truncated = 0
+1.01.777.819 I slot      release: id  2 | task 252 | stop processing: n_tokens = 356, truncated = 0
+1.01.777.867 I slot      release: id  3 | task 250 | stop processing: n_tokens = 356, truncated = 0
+1.01.783.244 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.01.783.316 I slot launch_slot_: id  1 | task 254 | processing task, is_child = 0
+1.01.783.465 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.01.783.495 I slot launch_slot_: id  3 | task 255 | processing task, is_child = 0
+1.02.261.983 I slot      release: id  1 | task 254 | stop processing: n_tokens = 356, truncated = 0
+1.02.262.024 I slot      release: id  3 | task 255 | stop processing: n_tokens = 356, truncated = 0
+1.02.262.042 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.163 (> 0.100 thold), f_keep = 0.160
+1.02.262.055 I slot launch_slot_: id  0 | task 257 | processing task, is_child = 0
+1.02.262.168 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.163 (> 0.100 thold), f_keep = 0.160
+1.02.262.173 I slot launch_slot_: id  1 | task 258 | processing task, is_child = 0
+1.02.737.155 I slot      release: id  0 | task 257 | stop processing: n_tokens = 350, truncated = 0
+1.02.737.188 I slot      release: id  1 | task 258 | stop processing: n_tokens = 350, truncated = 0
+1.02.737.208 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.02.737.216 I slot launch_slot_: id  0 | task 260 | processing task, is_child = 0
+1.02.737.336 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.309 (> 0.100 thold), f_keep = 0.309
+1.02.737.341 I slot launch_slot_: id  1 | task 261 | processing task, is_child = 0
+1.03.212.788 I slot      release: id  0 | task 260 | stop processing: n_tokens = 350, truncated = 0
+1.03.212.818 I slot      release: id  1 | task 261 | stop processing: n_tokens = 349, truncated = 0
+1.03.212.837 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.03.212.844 I slot launch_slot_: id  0 | task 263 | processing task, is_child = 0
+1.03.212.965 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.309 (> 0.100 thold), f_keep = 0.309
+1.03.212.972 I slot launch_slot_: id  1 | task 264 | processing task, is_child = 0
+1.03.687.689 I slot      release: id  0 | task 263 | stop processing: n_tokens = 350, truncated = 0
+1.03.687.721 I slot      release: id  1 | task 264 | stop processing: n_tokens = 350, truncated = 0
+1.03.687.739 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.03.687.747 I slot launch_slot_: id  0 | task 266 | processing task, is_child = 0
+1.03.687.869 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.03.687.874 I slot launch_slot_: id  1 | task 267 | processing task, is_child = 0
+1.04.163.437 I slot      release: id  0 | task 266 | stop processing: n_tokens = 350, truncated = 0
+1.04.163.485 I slot      release: id  1 | task 267 | stop processing: n_tokens = 350, truncated = 0
+1.04.163.502 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.136 (> 0.100 thold), f_keep = 0.137
+1.04.163.510 I slot launch_slot_: id  0 | task 269 | processing task, is_child = 0
+1.04.163.631 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.136 (> 0.100 thold), f_keep = 0.137
+1.04.163.637 I slot launch_slot_: id  1 | task 270 | processing task, is_child = 0
+1.04.640.576 I slot      release: id  0 | task 269 | stop processing: n_tokens = 354, truncated = 0
+1.04.640.614 I slot      release: id  1 | task 270 | stop processing: n_tokens = 354, truncated = 0
+1.04.640.632 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.163 (> 0.100 thold), f_keep = 0.160
+1.04.640.640 I slot launch_slot_: id  2 | task 272 | processing task, is_child = 0
+1.04.653.892 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.163 (> 0.100 thold), f_keep = 0.160
+1.04.653.994 I slot launch_slot_: id  3 | task 273 | processing task, is_child = 0
+1.04.654.104 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.137 (> 0.100 thold), f_keep = 0.136
+1.04.654.132 I slot launch_slot_: id  0 | task 274 | processing task, is_child = 0
+1.04.654.185 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.137 (> 0.100 thold), f_keep = 0.136
+1.04.654.208 I slot launch_slot_: id  1 | task 275 | processing task, is_child = 0
+1.05.603.079 I slot      release: id  0 | task 274 | stop processing: n_tokens = 350, truncated = 0
+1.05.603.111 I slot      release: id  1 | task 275 | stop processing: n_tokens = 350, truncated = 0
+1.05.603.129 I slot      release: id  2 | task 272 | stop processing: n_tokens = 350, truncated = 0
+1.05.603.149 I slot      release: id  3 | task 273 | stop processing: n_tokens = 349, truncated = 0
+1.05.613.183 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.05.613.253 I slot launch_slot_: id  3 | task 278 | processing task, is_child = 0
+1.05.613.609 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.136 (> 0.100 thold), f_keep = 0.137
+1.05.613.648 I slot launch_slot_: id  0 | task 277 | processing task, is_child = 0
+1.05.613.727 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.136 (> 0.100 thold), f_keep = 0.137
+1.05.613.751 I slot launch_slot_: id  1 | task 279 | processing task, is_child = 0
+1.05.613.828 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.05.613.834 I slot launch_slot_: id  2 | task 280 | processing task, is_child = 0
+1.06.564.601 I slot      release: id  0 | task 277 | stop processing: n_tokens = 354, truncated = 0
+1.06.564.637 I slot      release: id  1 | task 279 | stop processing: n_tokens = 354, truncated = 0
+1.06.564.657 I slot      release: id  2 | task 280 | stop processing: n_tokens = 350, truncated = 0
+1.06.564.675 I slot      release: id  3 | task 278 | stop processing: n_tokens = 349, truncated = 0
+1.06.572.140 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.06.572.156 I slot launch_slot_: id  2 | task 282 | processing task, is_child = 0
+1.06.572.534 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.164 (> 0.100 thold), f_keep = 0.163
+1.06.572.545 I slot launch_slot_: id  3 | task 283 | processing task, is_child = 0
+1.06.572.614 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.138 (> 0.100 thold), f_keep = 0.136
+1.06.572.621 I slot launch_slot_: id  0 | task 284 | processing task, is_child = 0
+1.06.572.654 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.138 (> 0.100 thold), f_keep = 0.136
+1.06.572.659 I slot launch_slot_: id  1 | task 285 | processing task, is_child = 0
+1.07.519.937 I slot      release: id  0 | task 284 | stop processing: n_tokens = 348, truncated = 0
+1.07.519.971 I slot      release: id  1 | task 285 | stop processing: n_tokens = 347, truncated = 0
+1.07.519.991 I slot      release: id  2 | task 282 | stop processing: n_tokens = 350, truncated = 0
+1.07.520.007 I slot      release: id  3 | task 283 | stop processing: n_tokens = 348, truncated = 0
+1.07.526.173 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.07.526.186 I slot launch_slot_: id  1 | task 287 | processing task, is_child = 0
+1.07.533.348 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.07.533.367 I slot launch_slot_: id  0 | task 288 | processing task, is_child = 0
+1.07.533.434 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.07.533.440 I slot launch_slot_: id  3 | task 289 | processing task, is_child = 0
+1.07.533.492 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.164 (> 0.100 thold), f_keep = 0.163
+1.07.533.498 I slot launch_slot_: id  2 | task 290 | processing task, is_child = 0
+1.08.480.914 I slot      release: id  0 | task 288 | stop processing: n_tokens = 348, truncated = 0
+1.08.480.948 I slot      release: id  1 | task 287 | stop processing: n_tokens = 347, truncated = 0
+1.08.480.966 I slot      release: id  2 | task 290 | stop processing: n_tokens = 347, truncated = 0
+1.08.480.981 I slot      release: id  3 | task 289 | stop processing: n_tokens = 348, truncated = 0
+1.08.487.032 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.08.487.046 I slot launch_slot_: id  0 | task 292 | processing task, is_child = 0
+1.08.493.077 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.08.493.094 I slot launch_slot_: id  3 | task 293 | processing task, is_child = 0
+1.08.493.165 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.296 (> 0.100 thold), f_keep = 0.305
+1.08.493.171 I slot launch_slot_: id  1 | task 294 | processing task, is_child = 0
+1.08.493.206 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.08.493.210 I slot launch_slot_: id  2 | task 295 | processing task, is_child = 0
+1.09.442.444 I slot      release: id  0 | task 292 | stop processing: n_tokens = 348, truncated = 0
+1.09.442.480 I slot      release: id  1 | task 294 | stop processing: n_tokens = 358, truncated = 0
+1.09.442.499 I slot      release: id  2 | task 295 | stop processing: n_tokens = 347, truncated = 0
+1.09.443.043 I slot      release: id  3 | task 293 | stop processing: n_tokens = 348, truncated = 0
+1.09.448.909 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.276 (> 0.100 thold), f_keep = 0.279
+1.09.448.922 I slot launch_slot_: id  0 | task 297 | processing task, is_child = 0
+1.09.456.522 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.09.456.539 I slot launch_slot_: id  3 | task 298 | processing task, is_child = 0
+1.09.456.612 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.279 (> 0.100 thold), f_keep = 0.271
+1.09.456.618 I slot launch_slot_: id  1 | task 299 | processing task, is_child = 0
+1.09.456.653 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.305 (> 0.100 thold), f_keep = 0.305
+1.09.456.657 I slot launch_slot_: id  2 | task 300 | processing task, is_child = 0
+1.10.404.221 I slot      release: id  0 | task 297 | stop processing: n_tokens = 351, truncated = 0
+1.10.404.263 I slot      release: id  1 | task 299 | stop processing: n_tokens = 348, truncated = 0
+1.10.404.280 I slot      release: id  2 | task 300 | stop processing: n_tokens = 348, truncated = 0
+1.10.404.299 I slot      release: id  3 | task 298 | stop processing: n_tokens = 348, truncated = 0
+1.10.411.340 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 13162822789
+1.10.411.355 I slot launch_slot_: id  0 | task 303 | processing task, is_child = 0
+1.10.417.869 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.10.417.886 I slot launch_slot_: id  2 | task 302 | processing task, is_child = 0
+1.10.417.957 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.363 (> 0.100 thold), f_keep = 0.374
+1.10.417.963 I slot launch_slot_: id  3 | task 304 | processing task, is_child = 0
+1.10.417.998 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.10.418.003 I slot launch_slot_: id  1 | task 305 | processing task, is_child = 0
+1.11.367.155 I slot      release: id  0 | task 303 | stop processing: n_tokens = 347, truncated = 0
+1.11.367.914 I slot      release: id  1 | task 305 | stop processing: n_tokens = 348, truncated = 0
+1.11.367.960 I slot      release: id  2 | task 302 | stop processing: n_tokens = 348, truncated = 0
+1.11.367.980 I slot      release: id  3 | task 304 | stop processing: n_tokens = 358, truncated = 0
+1.11.374.317 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.329 (> 0.100 thold), f_keep = 0.328
+1.11.374.529 I slot launch_slot_: id  2 | task 307 | processing task, is_child = 0
+1.11.381.086 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.11.381.104 I slot launch_slot_: id  3 | task 308 | processing task, is_child = 0
+1.11.381.178 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.279 (> 0.100 thold), f_keep = 0.279
+1.11.381.184 I slot launch_slot_: id  1 | task 309 | processing task, is_child = 0
+1.11.381.217 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 13163785720
+1.11.381.221 I slot launch_slot_: id  0 | task 310 | processing task, is_child = 0
+1.12.330.595 I slot      release: id  0 | task 310 | stop processing: n_tokens = 348, truncated = 0
+1.12.330.638 I slot      release: id  1 | task 309 | stop processing: n_tokens = 348, truncated = 0
+1.12.330.665 I slot      release: id  2 | task 307 | stop processing: n_tokens = 347, truncated = 0
+1.12.330.683 I slot      release: id  3 | task 308 | stop processing: n_tokens = 358, truncated = 0
+1.12.336.329 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.12.336.345 I slot launch_slot_: id  0 | task 312 | processing task, is_child = 0
+1.12.343.284 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.305 (> 0.100 thold), f_keep = 0.305
+1.12.343.301 I slot launch_slot_: id  1 | task 313 | processing task, is_child = 0
+1.12.343.383 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.417 (> 0.100 thold), f_keep = 0.413
+1.12.343.389 I slot launch_slot_: id  3 | task 314 | processing task, is_child = 0
+1.12.343.425 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.328 (> 0.100 thold), f_keep = 0.329
+1.12.343.429 I slot launch_slot_: id  2 | task 315 | processing task, is_child = 0
+1.13.291.784 I slot      release: id  0 | task 312 | stop processing: n_tokens = 348, truncated = 0
+1.13.291.829 I slot      release: id  1 | task 313 | stop processing: n_tokens = 347, truncated = 0
+1.13.291.849 I slot      release: id  2 | task 315 | stop processing: n_tokens = 348, truncated = 0
+1.13.291.866 I slot      release: id  3 | task 314 | stop processing: n_tokens = 355, truncated = 0
+1.13.297.683 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.329 (> 0.100 thold), f_keep = 0.328
+1.13.297.699 I slot launch_slot_: id  0 | task 317 | processing task, is_child = 0
+1.13.304.999 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.13.305.017 I slot launch_slot_: id  1 | task 318 | processing task, is_child = 0
+1.13.305.119 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.353 (> 0.100 thold), f_keep = 0.353
+1.13.305.127 I slot launch_slot_: id  2 | task 319 | processing task, is_child = 0
+1.13.305.162 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.374 (> 0.100 thold), f_keep = 0.366
+1.13.305.166 I slot launch_slot_: id  3 | task 320 | processing task, is_child = 0
+1.14.253.089 I slot      release: id  0 | task 317 | stop processing: n_tokens = 347, truncated = 0
+1.14.253.121 I slot      release: id  1 | task 318 | stop processing: n_tokens = 347, truncated = 0
+1.14.253.138 I slot      release: id  2 | task 319 | stop processing: n_tokens = 348, truncated = 0
+1.14.253.152 I slot      release: id  3 | task 320 | stop processing: n_tokens = 348, truncated = 0
+1.14.264.658 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.14.264.729 I slot launch_slot_: id  1 | task 323 | processing task, is_child = 0
+1.14.271.966 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.305 (> 0.100 thold), f_keep = 0.305
+1.14.271.986 I slot launch_slot_: id  0 | task 322 | processing task, is_child = 0
+1.14.272.071 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.279 (> 0.100 thold), f_keep = 0.279
+1.14.272.077 I slot launch_slot_: id  2 | task 324 | processing task, is_child = 0
+1.14.272.111 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.305 (> 0.100 thold), f_keep = 0.305
+1.14.272.116 I slot launch_slot_: id  3 | task 325 | processing task, is_child = 0
+1.15.219.371 I slot      release: id  0 | task 322 | stop processing: n_tokens = 347, truncated = 0
+1.15.219.462 I slot      release: id  1 | task 323 | stop processing: n_tokens = 347, truncated = 0
+1.15.219.970 I slot      release: id  2 | task 324 | stop processing: n_tokens = 348, truncated = 0
+1.15.220.674 I slot      release: id  3 | task 325 | stop processing: n_tokens = 347, truncated = 0
+1.15.227.620 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.305 (> 0.100 thold), f_keep = 0.305
+1.15.227.635 I slot launch_slot_: id  0 | task 327 | processing task, is_child = 0
+1.15.227.785 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.296 (> 0.100 thold), f_keep = 0.305
+1.15.227.791 I slot launch_slot_: id  1 | task 328 | processing task, is_child = 0
+1.15.227.857 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.305 (> 0.100 thold), f_keep = 0.305
+1.15.227.862 I slot launch_slot_: id  3 | task 329 | processing task, is_child = 0
+1.15.227.896 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.279 (> 0.100 thold), f_keep = 0.279
+1.15.227.900 I slot launch_slot_: id  2 | task 330 | processing task, is_child = 0
+1.16.177.256 I slot      release: id  0 | task 327 | stop processing: n_tokens = 348, truncated = 0
+1.16.177.302 I slot      release: id  1 | task 328 | stop processing: n_tokens = 358, truncated = 0
+1.16.177.323 I slot      release: id  2 | task 330 | stop processing: n_tokens = 348, truncated = 0
+1.16.177.341 I slot      release: id  3 | task 329 | stop processing: n_tokens = 348, truncated = 0
+1.16.183.387 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.276 (> 0.100 thold), f_keep = 0.279
+1.16.183.402 I slot launch_slot_: id  0 | task 332 | processing task, is_child = 0
+1.16.183.563 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.16.183.572 I slot launch_slot_: id  2 | task 333 | processing task, is_child = 0
+1.16.658.025 I slot      release: id  0 | task 332 | stop processing: n_tokens = 351, truncated = 0
+1.16.658.060 I slot      release: id  2 | task 333 | stop processing: n_tokens = 348, truncated = 0
+1.16.658.080 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.374 (> 0.100 thold), f_keep = 0.370
+1.16.658.088 I slot launch_slot_: id  0 | task 335 | processing task, is_child = 0
+1.16.658.233 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.305 (> 0.100 thold), f_keep = 0.296
+1.16.658.238 I slot launch_slot_: id  1 | task 336 | processing task, is_child = 0
+1.17.131.763 I slot      release: id  0 | task 335 | stop processing: n_tokens = 348, truncated = 0
+1.17.131.795 I slot      release: id  1 | task 336 | stop processing: n_tokens = 347, truncated = 0
+1.17.131.816 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.363 (> 0.100 thold), f_keep = 0.374
+1.17.131.823 I slot launch_slot_: id  2 | task 338 | processing task, is_child = 0
+1.17.131.974 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.17.131.980 I slot launch_slot_: id  3 | task 339 | processing task, is_child = 0
+1.17.607.894 I slot      release: id  2 | task 338 | stop processing: n_tokens = 358, truncated = 0
+1.17.607.926 I slot      release: id  3 | task 339 | stop processing: n_tokens = 348, truncated = 0
+1.17.607.946 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.366 (> 0.100 thold), f_keep = 0.363
+1.17.607.952 I slot launch_slot_: id  2 | task 341 | processing task, is_child = 0
+1.17.608.098 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.353 (> 0.100 thold), f_keep = 0.353
+1.17.608.104 I slot launch_slot_: id  3 | task 342 | processing task, is_child = 0
+1.18.083.009 I slot      release: id  2 | task 341 | stop processing: n_tokens = 355, truncated = 0
+1.18.083.044 I slot      release: id  3 | task 342 | stop processing: n_tokens = 348, truncated = 0
+1.18.083.068 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.18.083.078 I slot launch_slot_: id  2 | task 344 | processing task, is_child = 0
+1.18.083.227 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.346 (> 0.100 thold), f_keep = 0.353
+1.18.083.233 I slot launch_slot_: id  3 | task 345 | processing task, is_child = 0
+1.18.559.695 I slot      release: id  2 | task 344 | stop processing: n_tokens = 355, truncated = 0
+1.18.559.727 I slot      release: id  3 | task 345 | stop processing: n_tokens = 355, truncated = 0
+1.18.559.748 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.18.559.754 I slot launch_slot_: id  2 | task 347 | processing task, is_child = 0
+1.18.559.887 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.18.559.893 I slot launch_slot_: id  3 | task 348 | processing task, is_child = 0
+1.19.036.535 I slot      release: id  2 | task 347 | stop processing: n_tokens = 355, truncated = 0
+1.19.036.570 I slot      release: id  3 | task 348 | stop processing: n_tokens = 355, truncated = 0
+1.19.036.593 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.19.036.601 I slot launch_slot_: id  2 | task 350 | processing task, is_child = 0
+1.19.036.745 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.19.036.750 I slot launch_slot_: id  3 | task 351 | processing task, is_child = 0
+1.19.513.240 I slot      release: id  2 | task 350 | stop processing: n_tokens = 355, truncated = 0
+1.19.513.276 I slot      release: id  3 | task 351 | stop processing: n_tokens = 355, truncated = 0
+1.19.513.298 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.19.513.307 I slot launch_slot_: id  2 | task 353 | processing task, is_child = 0
+1.19.513.458 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.19.513.464 I slot launch_slot_: id  3 | task 354 | processing task, is_child = 0
+1.19.990.360 I slot      release: id  2 | task 353 | stop processing: n_tokens = 355, truncated = 0
+1.19.990.394 I slot      release: id  3 | task 354 | stop processing: n_tokens = 355, truncated = 0
+1.19.990.416 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.19.990.424 I slot launch_slot_: id  2 | task 356 | processing task, is_child = 0
+1.19.990.571 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.19.990.576 I slot launch_slot_: id  3 | task 357 | processing task, is_child = 0
+1.20.467.018 I slot      release: id  2 | task 356 | stop processing: n_tokens = 355, truncated = 0
+1.20.467.048 I slot      release: id  3 | task 357 | stop processing: n_tokens = 355, truncated = 0
+1.20.467.070 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.20.467.079 I slot launch_slot_: id  2 | task 360 | processing task, is_child = 0
+1.20.467.215 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.20.467.222 I slot launch_slot_: id  3 | task 359 | processing task, is_child = 0
+1.20.943.706 I slot      release: id  2 | task 360 | stop processing: n_tokens = 355, truncated = 0
+1.20.943.742 I slot      release: id  3 | task 359 | stop processing: n_tokens = 355, truncated = 0
+1.20.943.763 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.20.943.770 I slot launch_slot_: id  2 | task 362 | processing task, is_child = 0
+1.20.943.908 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.20.943.914 I slot launch_slot_: id  3 | task 363 | processing task, is_child = 0
+1.21.420.395 I slot      release: id  2 | task 362 | stop processing: n_tokens = 355, truncated = 0
+1.21.420.432 I slot      release: id  3 | task 363 | stop processing: n_tokens = 355, truncated = 0
+1.21.420.455 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.21.420.461 I slot launch_slot_: id  2 | task 365 | processing task, is_child = 0
+1.21.420.600 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.21.420.606 I slot launch_slot_: id  3 | task 366 | processing task, is_child = 0
+1.21.897.062 I slot      release: id  2 | task 365 | stop processing: n_tokens = 355, truncated = 0
+1.21.897.094 I slot      release: id  3 | task 366 | stop processing: n_tokens = 355, truncated = 0
+1.21.897.117 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.21.897.126 I slot launch_slot_: id  2 | task 369 | processing task, is_child = 0
+1.21.897.272 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.21.897.277 I slot launch_slot_: id  3 | task 368 | processing task, is_child = 0
+1.22.373.719 I slot      release: id  2 | task 369 | stop processing: n_tokens = 355, truncated = 0
+1.22.373.751 I slot      release: id  3 | task 368 | stop processing: n_tokens = 355, truncated = 0
+1.22.373.772 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.22.373.780 I slot launch_slot_: id  2 | task 371 | processing task, is_child = 0
+1.22.373.920 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.22.373.926 I slot launch_slot_: id  3 | task 372 | processing task, is_child = 0
+1.22.850.368 I slot      release: id  2 | task 371 | stop processing: n_tokens = 355, truncated = 0
+1.22.850.396 I slot      release: id  3 | task 372 | stop processing: n_tokens = 355, truncated = 0
+1.22.850.421 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.22.850.428 I slot launch_slot_: id  2 | task 374 | processing task, is_child = 0
+1.22.850.566 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.22.850.571 I slot launch_slot_: id  3 | task 375 | processing task, is_child = 0
+1.23.327.076 I slot      release: id  2 | task 374 | stop processing: n_tokens = 355, truncated = 0
+1.23.327.115 I slot      release: id  3 | task 375 | stop processing: n_tokens = 355, truncated = 0
+1.23.327.138 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.23.327.146 I slot launch_slot_: id  2 | task 377 | processing task, is_child = 0
+1.23.327.281 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.23.327.287 I slot launch_slot_: id  3 | task 378 | processing task, is_child = 0
+1.23.803.626 I slot      release: id  2 | task 377 | stop processing: n_tokens = 355, truncated = 0
+1.23.803.663 I slot      release: id  3 | task 378 | stop processing: n_tokens = 355, truncated = 0
+1.23.803.686 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.23.803.694 I slot launch_slot_: id  2 | task 380 | processing task, is_child = 0
+1.23.803.833 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.23.803.839 I slot launch_slot_: id  3 | task 381 | processing task, is_child = 0
+1.24.280.522 I slot      release: id  2 | task 380 | stop processing: n_tokens = 355, truncated = 0
+1.24.280.558 I slot      release: id  3 | task 381 | stop processing: n_tokens = 355, truncated = 0
+1.24.280.575 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 13169550326
+1.24.280.582 I slot launch_slot_: id  0 | task 383 | processing task, is_child = 0
+1.24.280.719 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 1.000
+1.24.280.725 I slot launch_slot_: id  2 | task 384 | processing task, is_child = 0
+1.24.759.043 I slot      release: id  0 | task 383 | stop processing: n_tokens = 362, truncated = 0
+1.24.759.074 I slot      release: id  2 | task 384 | stop processing: n_tokens = 355, truncated = 0
+1.24.759.090 I slot get_availabl: id  1 | task -1 | selected slot by LRU, t_last = 13169550354
+1.24.759.097 I slot launch_slot_: id  1 | task 386 | processing task, is_child = 0
+1.24.766.050 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = 13176699117
+1.24.766.071 I slot launch_slot_: id  3 | task 387 | processing task, is_child = 0
+1.24.766.144 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 13177177606
+1.24.766.151 I slot launch_slot_: id  0 | task 388 | processing task, is_child = 0
+1.24.766.182 I slot get_availabl: id  2 | task -1 | selected slot by LRU, t_last = 13177177633
+1.24.766.187 I slot launch_slot_: id  2 | task 389 | processing task, is_child = 0
+1.26.378.425 I slot      release: id  0 | task 388 | stop processing: n_tokens = 363, truncated = 0
+1.26.378.460 I slot      release: id  1 | task 386 | stop processing: n_tokens = 361, truncated = 0
+1.26.378.478 I slot      release: id  2 | task 389 | stop processing: n_tokens = 363, truncated = 0
+1.26.378.496 I slot      release: id  3 | task 387 | stop processing: n_tokens = 362, truncated = 0
+1.26.385.984 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 13178796989
+1.26.385.997 I slot launch_slot_: id  0 | task 391 | processing task, is_child = 0
+1.26.407.231 I slot get_availabl: id  1 | task -1 | selected slot by LRU, t_last = 13178797019
+1.26.407.256 I slot launch_slot_: id  1 | task 392 | processing task, is_child = 0
+1.26.407.354 I slot get_availabl: id  2 | task -1 | selected slot by LRU, t_last = 13178797037
+1.26.407.361 I slot launch_slot_: id  2 | task 393 | processing task, is_child = 0
+1.26.407.395 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = 13178797055
+1.26.407.401 I slot launch_slot_: id  3 | task 394 | processing task, is_child = 0
+1.28.018.288 I slot      release: id  0 | task 391 | stop processing: n_tokens = 363, truncated = 0
+1.28.018.325 I slot      release: id  1 | task 392 | stop processing: n_tokens = 363, truncated = 0
+1.28.018.902 I slot      release: id  2 | task 393 | stop processing: n_tokens = 363, truncated = 0
+1.28.018.929 I slot      release: id  3 | task 394 | stop processing: n_tokens = 363, truncated = 0
+1.28.024.128 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 13180436852
+1.28.024.140 I slot launch_slot_: id  0 | task 396 | processing task, is_child = 0
+1.28.045.249 I slot get_availabl: id  1 | task -1 | selected slot by LRU, t_last = 13180436884
+1.28.045.274 I slot launch_slot_: id  1 | task 397 | processing task, is_child = 0
+1.28.045.374 I slot get_availabl: id  2 | task -1 | selected slot by LRU, t_last = 13180437463
+1.28.045.382 I slot launch_slot_: id  2 | task 398 | processing task, is_child = 0
+1.28.045.416 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = 13180437491
+1.28.045.421 I slot launch_slot_: id  3 | task 399 | processing task, is_child = 0
+1.29.004.712 I slot      release: id  0 | task 396 | stop processing: n_tokens = 363, truncated = 0
+1.29.004.752 I slot      release: id  1 | task 397 | stop processing: n_tokens = 362, truncated = 0
+1.29.004.774 I slot      release: id  2 | task 398 | stop processing: n_tokens = 362, truncated = 0
+1.29.004.792 I slot      release: id  3 | task 399 | stop processing: n_tokens = 363, truncated = 0
+1.29.012.318 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 13181423276
+1.29.012.334 I slot launch_slot_: id  0 | task 401 | processing task, is_child = 0
+1.29.031.964 I slot get_availabl: id  1 | task -1 | selected slot by LRU, t_last = 13181423311
+1.29.031.987 I slot launch_slot_: id  1 | task 402 | processing task, is_child = 0
+1.29.032.081 I slot get_availabl: id  2 | task -1 | selected slot by LRU, t_last = 13181423335
+1.29.032.089 I slot launch_slot_: id  2 | task 403 | processing task, is_child = 0
+1.29.032.122 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = 13181423351
+1.29.032.127 I slot launch_slot_: id  3 | task 404 | processing task, is_child = 0
+1.29.991.174 I slot      release: id  0 | task 401 | stop processing: n_tokens = 362, truncated = 0
+1.29.991.209 I slot      release: id  1 | task 402 | stop processing: n_tokens = 363, truncated = 0
+1.29.991.228 I slot      release: id  2 | task 403 | stop processing: n_tokens = 363, truncated = 0
+1.29.991.246 I slot      release: id  3 | task 404 | stop processing: n_tokens = 363, truncated = 0
+1.29.997.662 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 13182409737
+1.29.997.680 I slot launch_slot_: id  0 | task 407 | processing task, is_child = 0
+1.30.019.643 I slot get_availabl: id  1 | task -1 | selected slot by LRU, t_last = 13182409768
+1.30.019.667 I slot launch_slot_: id  1 | task 406 | processing task, is_child = 0
+1.30.019.767 I slot get_availabl: id  2 | task -1 | selected slot by LRU, t_last = 13182409787
+1.30.019.776 I slot launch_slot_: id  2 | task 408 | processing task, is_child = 0
+1.30.019.810 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = 13182409807
+1.30.019.816 I slot launch_slot_: id  3 | task 409 | processing task, is_child = 0
+1.30.979.488 I slot      release: id  0 | task 407 | stop processing: n_tokens = 363, truncated = 0
+1.30.979.524 I slot      release: id  1 | task 406 | stop processing: n_tokens = 363, truncated = 0
+1.30.979.546 I slot      release: id  2 | task 408 | stop processing: n_tokens = 362, truncated = 0
+1.30.979.564 I slot      release: id  3 | task 409 | stop processing: n_tokens = 363, truncated = 0
+1.30.987.007 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 13183398052
+1.30.987.022 I slot launch_slot_: id  0 | task 411 | processing task, is_child = 0
+1.31.003.161 I slot get_availabl: id  1 | task -1 | selected slot by LRU, t_last = 13183398083
+1.31.003.179 I slot launch_slot_: id  1 | task 412 | processing task, is_child = 0
+1.31.003.279 I slot get_availabl: id  2 | task -1 | selected slot by LRU, t_last = 13183398105
+1.31.003.287 I slot launch_slot_: id  2 | task 413 | processing task, is_child = 0
+1.31.003.321 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = 13183398125
+1.31.003.329 I slot launch_slot_: id  3 | task 414 | processing task, is_child = 0
+1.31.961.824 I slot      release: id  0 | task 411 | stop processing: n_tokens = 362, truncated = 0
+1.31.961.863 I slot      release: id  1 | task 412 | stop processing: n_tokens = 362, truncated = 0
+1.31.962.423 I slot      release: id  2 | task 413 | stop processing: n_tokens = 363, truncated = 0
+1.31.962.450 I slot      release: id  3 | task 414 | stop processing: n_tokens = 363, truncated = 0
+1.31.968.444 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 13184380388
+1.31.968.460 I slot launch_slot_: id  0 | task 416 | processing task, is_child = 0
+1.32.226.441 I slot      release: id  0 | task 416 | stop processing: n_tokens = 363, truncated = 0
+1.36.727.495 I srv    operator(): operator(): cleaning up before exit...

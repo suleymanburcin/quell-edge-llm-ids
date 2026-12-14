@@ -1,0 +1,68 @@
+{
+ "unseen_recall": 1.0,
+ "benign_fpr": 0.0,
+ "known_recall": 1.0,
+ "n_unseen": 201,
+ "n_benign": 4861,
+ "n_known": 5000,
+ "auroc_unseen": 1.0,
+ "auroc_known": 1.0,
+ "recall_at_fpr_roc_point": {
+  "0.01": {
+   "threshold": 4.565715789794922e-05,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "achieved_benign_fpr": 0.0
+  },
+  "0.05": {
+   "threshold": 4.565715789794922e-05,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "achieved_benign_fpr": 0.0
+  }
+ },
+ "recall_at_fpr_val_threshold": {
+  "0.01": {
+   "threshold": 0.0003548860549926758,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "test_benign_fpr": 0.0,
+   "val_benign_fpr": 0.0095,
+   "n_val_benign": 2000
+  },
+  "0.05": {
+   "threshold": 4.565715789794922e-05,
+   "unseen_recall": 1.0,
+   "known_recall": 1.0,
+   "test_benign_fpr": 0.0,
+   "val_benign_fpr": 0.0255,
+   "n_val_benign": 2000
+  }
+ },
+ "fold": "Fingerprinting",
+ "members": [
+  "Fingerprinting"
+ ],
+ "det": "qwen15",
+ "n_train": 26728,
+ "K": 14,
+ "seed": 42,
+ "sec": 5500,
+ "model": "Qwen/Qwen2.5-1.5B",
+ "max_len": 380,
+ "max_len_main_run": 380,
+ "len_stats": {
+  "p50": 355.0,
+  "p99": 364.00999999999976,
+  "max": 394,
+  "max_len": 380,
+  "trunc_rate": 0.0003333333333333333,
+  "n": 3000
+ },
+ "lr": 0.0002,
+ "bs": 2,
+ "ga": 8,
+ "train_s": 5226,
+ "resumed_from": null,
+ "peak_gpu_mem_gb": 2.1
+}

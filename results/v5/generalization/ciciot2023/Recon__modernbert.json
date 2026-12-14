@@ -1,0 +1,72 @@
+{
+ "unseen_recall": 0.9109,
+ "benign_fpr": 0.1046,
+ "known_recall": 0.9994,
+ "n_unseen": 449,
+ "n_benign": 1405,
+ "n_known": 5000,
+ "auroc_unseen": 0.9638,
+ "auroc_known": 0.9998,
+ "recall_at_fpr_roc_point": {
+  "0.01": {
+   "threshold": 0.9946542978286743,
+   "unseen_recall": 0.4699,
+   "known_recall": 0.9968,
+   "achieved_benign_fpr": 0.01
+  },
+  "0.05": {
+   "threshold": 0.8754543662071228,
+   "unseen_recall": 0.804,
+   "known_recall": 0.9988,
+   "achieved_benign_fpr": 0.0498
+  }
+ },
+ "recall_at_fpr_val_threshold": {
+  "0.01": {
+   "threshold": 0.9946536421775818,
+   "unseen_recall": 0.4699,
+   "known_recall": 0.9968,
+   "test_benign_fpr": 0.0107,
+   "val_benign_fpr": 0.0095,
+   "n_val_benign": 2000
+  },
+  "0.05": {
+   "threshold": 0.8911700248718262,
+   "unseen_recall": 0.7706,
+   "known_recall": 0.9986,
+   "test_benign_fpr": 0.0456,
+   "val_benign_fpr": 0.0495,
+   "n_val_benign": 2000
+  }
+ },
+ "fold": "Recon",
+ "members": [
+  "Recon-HostDiscovery",
+  "Recon-OSScan",
+  "Recon-PingSweep",
+  "Recon-PortScan",
+  "VulnerabilityScan"
+ ],
+ "det": "modernbert",
+ "n_train": 41125,
+ "K": 29,
+ "seed": 42,
+ "sec": 1020,
+ "model": "answerdotai/ModernBERT-base",
+ "max_len": 383,
+ "max_len_main_run": 383,
+ "len_stats": {
+  "p50": 355.0,
+  "p99": 367.0,
+  "max": 372,
+  "max_len": 383,
+  "trunc_rate": 0.0,
+  "n": 3000
+ },
+ "lr": 5e-05,
+ "bs": 8,
+ "ga": 2,
+ "train_s": 981,
+ "resumed_from": null,
+ "peak_gpu_mem_gb": 4.58
+}

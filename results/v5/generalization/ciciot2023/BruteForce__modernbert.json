@@ -1,0 +1,68 @@
+{
+ "unseen_recall": 0.8824,
+ "benign_fpr": 0.1673,
+ "known_recall": 0.999,
+ "n_unseen": 17,
+ "n_benign": 1405,
+ "n_known": 5000,
+ "auroc_unseen": 0.9094,
+ "auroc_known": 0.9995,
+ "recall_at_fpr_roc_point": {
+  "0.01": {
+   "threshold": 0.984767496585846,
+   "unseen_recall": 0.3529,
+   "known_recall": 0.9954,
+   "achieved_benign_fpr": 0.01
+  },
+  "0.05": {
+   "threshold": 0.9127367734909058,
+   "unseen_recall": 0.4706,
+   "known_recall": 0.9972,
+   "achieved_benign_fpr": 0.0498
+  }
+ },
+ "recall_at_fpr_val_threshold": {
+  "0.01": {
+   "threshold": 0.9913332462310791,
+   "unseen_recall": 0.3529,
+   "known_recall": 0.995,
+   "test_benign_fpr": 0.0093,
+   "val_benign_fpr": 0.0095,
+   "n_val_benign": 2000
+  },
+  "0.05": {
+   "threshold": 0.9279972314834595,
+   "unseen_recall": 0.4706,
+   "known_recall": 0.997,
+   "test_benign_fpr": 0.0413,
+   "val_benign_fpr": 0.0495,
+   "n_val_benign": 2000
+  }
+ },
+ "fold": "BruteForce",
+ "members": [
+  "DictionaryBruteForce"
+ ],
+ "det": "modernbert",
+ "n_train": 47047,
+ "K": 33,
+ "seed": 42,
+ "sec": 1163,
+ "model": "answerdotai/ModernBERT-base",
+ "max_len": 383,
+ "max_len_main_run": 383,
+ "len_stats": {
+  "p50": 355.0,
+  "p99": 367.0,
+  "max": 372,
+  "max_len": 383,
+  "trunc_rate": 0.0,
+  "n": 3000
+ },
+ "lr": 5e-05,
+ "bs": 8,
+ "ga": 2,
+ "train_s": 1126,
+ "resumed_from": null,
+ "peak_gpu_mem_gb": 4.58
+}
