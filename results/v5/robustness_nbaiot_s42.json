@@ -1,0 +1,535 @@
+{
+ "dataset": "nbaiot",
+ "seed": 42,
+ "benign": "benign",
+ "n_features": 115,
+ "numeric_features": [
+  "MI_dir_L5_weight",
+  "MI_dir_L5_mean",
+  "MI_dir_L5_variance",
+  "MI_dir_L3_weight",
+  "MI_dir_L3_mean",
+  "MI_dir_L3_variance",
+  "MI_dir_L1_weight",
+  "MI_dir_L1_mean",
+  "MI_dir_L1_variance",
+  "MI_dir_L0.1_weight",
+  "MI_dir_L0.1_mean",
+  "MI_dir_L0.1_variance",
+  "MI_dir_L0.01_weight",
+  "MI_dir_L0.01_mean",
+  "MI_dir_L0.01_variance",
+  "H_L5_weight",
+  "H_L5_mean",
+  "H_L5_variance",
+  "H_L3_weight",
+  "H_L3_mean",
+  "H_L3_variance",
+  "H_L1_weight",
+  "H_L1_mean",
+  "H_L1_variance",
+  "H_L0.1_weight",
+  "H_L0.1_mean",
+  "H_L0.1_variance",
+  "H_L0.01_weight",
+  "H_L0.01_mean",
+  "H_L0.01_variance",
+  "HH_L5_weight",
+  "HH_L5_mean",
+  "HH_L5_std",
+  "HH_L5_magnitude",
+  "HH_L5_radius",
+  "HH_L5_covariance",
+  "HH_L5_pcc",
+  "HH_L3_weight",
+  "HH_L3_mean",
+  "HH_L3_std",
+  "HH_L3_magnitude",
+  "HH_L3_radius",
+  "HH_L3_covariance",
+  "HH_L3_pcc",
+  "HH_L1_weight",
+  "HH_L1_mean",
+  "HH_L1_std",
+  "HH_L1_magnitude",
+  "HH_L1_radius",
+  "HH_L1_covariance",
+  "HH_L1_pcc",
+  "HH_L0.1_weight",
+  "HH_L0.1_mean",
+  "HH_L0.1_std",
+  "HH_L0.1_magnitude",
+  "HH_L0.1_radius",
+  "HH_L0.1_covariance",
+  "HH_L0.1_pcc",
+  "HH_L0.01_weight",
+  "HH_L0.01_mean",
+  "HH_L0.01_std",
+  "HH_L0.01_magnitude",
+  "HH_L0.01_radius",
+  "HH_L0.01_covariance",
+  "HH_L0.01_pcc",
+  "HH_jit_L5_weight",
+  "HH_jit_L5_mean",
+  "HH_jit_L5_variance",
+  "HH_jit_L3_weight",
+  "HH_jit_L3_mean",
+  "HH_jit_L3_variance",
+  "HH_jit_L1_weight",
+  "HH_jit_L1_mean",
+  "HH_jit_L1_variance",
+  "HH_jit_L0.1_weight",
+  "HH_jit_L0.1_mean",
+  "HH_jit_L0.1_variance",
+  "HH_jit_L0.01_weight",
+  "HH_jit_L0.01_mean",
+  "HH_jit_L0.01_variance",
+  "HpHp_L5_weight",
+  "HpHp_L5_mean",
+  "HpHp_L5_std",
+  "HpHp_L5_magnitude",
+  "HpHp_L5_radius",
+  "HpHp_L5_covariance",
+  "HpHp_L5_pcc",
+  "HpHp_L3_weight",
+  "HpHp_L3_mean",
+  "HpHp_L3_std",
+  "HpHp_L3_magnitude",
+  "HpHp_L3_radius",
+  "HpHp_L3_covariance",
+  "HpHp_L3_pcc",
+  "HpHp_L1_weight",
+  "HpHp_L1_mean",
+  "HpHp_L1_std",
+  "HpHp_L1_magnitude",
+  "HpHp_L1_radius",
+  "HpHp_L1_covariance",
+  "HpHp_L1_pcc",
+  "HpHp_L0.1_weight",
+  "HpHp_L0.1_mean",
+  "HpHp_L0.1_std",
+  "HpHp_L0.1_magnitude",
+  "HpHp_L0.1_radius",
+  "HpHp_L0.1_covariance",
+  "HpHp_L0.1_pcc",
+  "HpHp_L0.01_weight",
+  "HpHp_L0.01_mean",
+  "HpHp_L0.01_std",
+  "HpHp_L0.01_magnitude",
+  "HpHp_L0.01_radius",
+  "HpHp_L0.01_covariance",
+  "HpHp_L0.01_pcc"
+ ],
+ "noise_spec": {
+  "kind": "gaussian",
+  "formula": "x + eps*sigma*N(0,1)",
+  "eps_grid": [
+   0.0,
+   0.1,
+   0.25,
+   0.5,
+   1.0
+  ],
+  "rows": "device (3003 records, fixed, seed-independent)",
+  "rng": "default_rng(100+int(1000*eps))",
+  "sigma": "std of each numeric feature over train_s42 (22000 rows)",
+  "variants": {
+   "unconstrained": "perturbed values serialized as-is (floats, template rounding)",
+   "format": "clip to training range widened to the record's clean value, integer-valued features rounded, identical formatter as clean data"
+  }
+ },
+ "evasion_spec": {
+  "equation": "Eq. 7 (audit-corrected)",
+  "noise": "uniform",
+  "formula": "x + eps*sigma*U(-1,1)",
+  "eps": 0.3,
+  "tries": 20,
+  "n_attack_records": 800,
+  "rows": "attack records of the v5 eval subset, rng seed 2",
+  "rng": "default_rng(500+t) per try t",
+  "exclusion": "records predicted benign before perturbation are excluded",
+  "rate": "evaded / (n_attack_records - n_excluded); evaded = >=1 try predicted benign"
+ },
+ "detectors": {
+  "rf": {
+   "clean_agreement_with_saved_preds": 1.0,
+   "noise_unconstrained": {
+    "eps": [
+     0.0,
+     0.1,
+     0.25,
+     0.5,
+     1.0
+    ],
+    "macro_f1": [
+     0.9944,
+     0.4879,
+     0.3455,
+     0.2773,
+     0.2213
+    ],
+    "acc": [
+     0.9927,
+     0.5191,
+     0.4136,
+     0.3683,
+     0.32
+    ]
+   },
+   "noise_format": {
+    "eps": [
+     0.0,
+     0.1,
+     0.25,
+     0.5,
+     1.0
+    ],
+    "macro_f1": [
+     0.9944,
+     0.4879,
+     0.3455,
+     0.2773,
+     0.2213
+    ],
+    "acc": [
+     0.9927,
+     0.5191,
+     0.4136,
+     0.3683,
+     0.32
+    ]
+   },
+   "evasion_unconstrained": {
+    "n_attack_records": 800,
+    "n_excluded_clean_benign": 2,
+    "n_evaluated": 798,
+    "n_evaded": 292,
+    "evasion_rate": 0.3659,
+    "wilson95": [
+     0.3332,
+     0.3999
+    ],
+    "mean_tries_to_evade": 2.1,
+    "v4_definition_rate_incl_already_benign": 0.3675
+   },
+   "evasion_format": {
+    "n_attack_records": 800,
+    "n_excluded_clean_benign": 2,
+    "n_evaluated": 798,
+    "n_evaded": 292,
+    "evasion_rate": 0.3659,
+    "wilson95": [
+     0.3332,
+     0.3999
+    ],
+    "mean_tries_to_evade": 2.1,
+    "v4_definition_rate_incl_already_benign": 0.3675
+   },
+   "sec": 1
+  },
+  "xgb": {
+   "clean_agreement_with_saved_preds": 1.0,
+   "noise_unconstrained": {
+    "eps": [
+     0.0,
+     0.1,
+     0.25,
+     0.5,
+     1.0
+    ],
+    "macro_f1": [
+     0.995,
+     0.3879,
+     0.3198,
+     0.2938,
+     0.244
+    ],
+    "acc": [
+     0.9933,
+     0.4286,
+     0.3673,
+     0.3417,
+     0.2927
+    ]
+   },
+   "noise_format": {
+    "eps": [
+     0.0,
+     0.1,
+     0.25,
+     0.5,
+     1.0
+    ],
+    "macro_f1": [
+     0.995,
+     0.3879,
+     0.3198,
+     0.2938,
+     0.244
+    ],
+    "acc": [
+     0.9933,
+     0.4286,
+     0.3673,
+     0.3417,
+     0.2927
+    ]
+   },
+   "evasion_unconstrained": {
+    "n_attack_records": 800,
+    "n_excluded_clean_benign": 1,
+    "n_evaluated": 799,
+    "n_evaded": 535,
+    "evasion_rate": 0.6696,
+    "wilson95": [
+     0.6362,
+     0.7013
+    ],
+    "mean_tries_to_evade": 4.04,
+    "v4_definition_rate_incl_already_benign": 0.67
+   },
+   "evasion_format": {
+    "n_attack_records": 800,
+    "n_excluded_clean_benign": 1,
+    "n_evaluated": 799,
+    "n_evaded": 535,
+    "evasion_rate": 0.6696,
+    "wilson95": [
+     0.6362,
+     0.7013
+    ],
+    "mean_tries_to_evade": 4.04,
+    "v4_definition_rate_incl_already_benign": 0.67
+   },
+   "sec": 1
+  },
+  "mlp": {
+   "clean_agreement_with_saved_preds": 1.0,
+   "noise_unconstrained": {
+    "eps": [
+     0.0,
+     0.1,
+     0.25,
+     0.5,
+     1.0
+    ],
+    "macro_f1": [
+     0.8524,
+     0.7964,
+     0.6466,
+     0.5185,
+     0.3787
+    ],
+    "acc": [
+     0.8412,
+     0.7945,
+     0.6767,
+     0.5478,
+     0.3956
+    ]
+   },
+   "noise_format": {
+    "eps": [
+     0.0,
+     0.1,
+     0.25,
+     0.5,
+     1.0
+    ],
+    "macro_f1": [
+     0.8524,
+     0.7557,
+     0.6638,
+     0.5458,
+     0.3246
+    ],
+    "acc": [
+     0.8412,
+     0.7536,
+     0.69,
+     0.5871,
+     0.3906
+    ]
+   },
+   "evasion_unconstrained": {
+    "n_attack_records": 800,
+    "n_excluded_clean_benign": 1,
+    "n_evaluated": 799,
+    "n_evaded": 0,
+    "evasion_rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.0048
+    ],
+    "mean_tries_to_evade": null,
+    "v4_definition_rate_incl_already_benign": 0.0013
+   },
+   "evasion_format": {
+    "n_attack_records": 800,
+    "n_excluded_clean_benign": 1,
+    "n_evaluated": 799,
+    "n_evaded": 3,
+    "evasion_rate": 0.0038,
+    "wilson95": [
+     0.0013,
+     0.011
+    ],
+    "mean_tries_to_evade": 2.33,
+    "v4_definition_rate_incl_already_benign": 0.005
+   },
+   "sec": 0
+  },
+  "modernbert": {
+   "clean_agreement_with_saved_preds": 1.0,
+   "noise_unconstrained": {
+    "eps": [
+     0.0,
+     0.1,
+     0.25,
+     0.5,
+     1.0
+    ],
+    "macro_f1": [
+     0.9922,
+     0.055,
+     0.0286,
+     0.0277,
+     0.0313
+    ],
+    "acc": [
+     0.9933,
+     0.1682,
+     0.1582,
+     0.1572,
+     0.1582
+    ]
+   },
+   "noise_format": {
+    "eps": [
+     0.0,
+     0.1,
+     0.25,
+     0.5,
+     1.0
+    ],
+    "macro_f1": [
+     0.9922,
+     0.0435,
+     0.0324,
+     0.034,
+     0.034
+    ],
+    "acc": [
+     0.9933,
+     0.1648,
+     0.1602,
+     0.1608,
+     0.1612
+    ]
+   },
+   "evasion_unconstrained": {
+    "n_attack_records": 800,
+    "n_excluded_clean_benign": 2,
+    "n_evaluated": 798,
+    "n_evaded": 798,
+    "evasion_rate": 1.0,
+    "wilson95": [
+     0.9952,
+     1.0
+    ],
+    "mean_tries_to_evade": 1.02,
+    "v4_definition_rate_incl_already_benign": 1.0
+   },
+   "evasion_format": {
+    "n_attack_records": 800,
+    "n_excluded_clean_benign": 2,
+    "n_evaluated": 798,
+    "n_evaded": 798,
+    "evasion_rate": 1.0,
+    "wilson95": [
+     0.9952,
+     1.0
+    ],
+    "mean_tries_to_evade": 1.0,
+    "v4_definition_rate_incl_already_benign": 1.0
+   },
+   "sec": 1168
+  },
+  "qwen15": {
+   "clean_agreement_with_saved_preds": 0.9997,
+   "noise_unconstrained": {
+    "eps": [
+     0.0,
+     0.1,
+     0.25,
+     0.5,
+     1.0
+    ],
+    "macro_f1": [
+     0.994,
+     0.0247,
+     0.0313,
+     0.0265,
+     0.0247
+    ],
+    "acc": [
+     0.9957,
+     0.1562,
+     0.1552,
+     0.1532,
+     0.1572
+    ]
+   },
+   "noise_format": {
+    "eps": [
+     0.0,
+     0.1,
+     0.25,
+     0.5,
+     1.0
+    ],
+    "macro_f1": [
+     0.994,
+     0.074,
+     0.0534,
+     0.0414,
+     0.0401
+    ],
+    "acc": [
+     0.9957,
+     0.1841,
+     0.1715,
+     0.1628,
+     0.1618
+    ]
+   },
+   "evasion_unconstrained": {
+    "n_attack_records": 800,
+    "n_excluded_clean_benign": 1,
+    "n_evaluated": 799,
+    "n_evaded": 799,
+    "evasion_rate": 1.0,
+    "wilson95": [
+     0.9952,
+     1.0
+    ],
+    "mean_tries_to_evade": 1.01,
+    "v4_definition_rate_incl_already_benign": 1.0
+   },
+   "evasion_format": {
+    "n_attack_records": 800,
+    "n_excluded_clean_benign": 1,
+    "n_evaluated": 799,
+    "n_evaded": 799,
+    "evasion_rate": 1.0,
+    "wilson95": [
+     0.9952,
+     1.0
+    ],
+    "mean_tries_to_evade": 1.05,
+    "v4_definition_rate_incl_already_benign": 1.0
+   },
+   "sec": 4731
+  }
+ }
+}

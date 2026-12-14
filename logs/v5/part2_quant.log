@@ -1,0 +1,16 @@
+nohup: ignoring input
+[2026-12-11 15:37:38] waiting for '42_v5_noid.sh' to finish
+[2026-12-12 05:50:55] waiting for '42_v5_noid.sh' to finish
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  torch._check_is_size(blocksize)
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] The modules are dequantized in torch.bfloat16 and casted to torch.bfloat16.
+[2026-12-12 17:54:24] [edge_iiotset/Qwen2.5-1.5B_s42] fp16: macroF1=0.7352 acc=0.7699 (502s)
+[2026-12-12 18:07:36] [edge_iiotset/Qwen2.5-1.5B_s42] int8: macroF1=0.7527 acc=0.7752 (790s)
+[2026-12-12 18:07:36] -> /home/workspace/quell-edge-llm-ids/results/v5/quant_edge_iiotset_qwen15_s42.json

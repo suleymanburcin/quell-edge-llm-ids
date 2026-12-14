@@ -1,0 +1,979 @@
+=== 2026-12-11 15:11:27 [0] export:edge
+[2026-12-11 15:11:27] plan: {
+ "out": "/home/workspace/quell-edge-llm-ids/models/v5/jetson/edge_iiotset_s42",
+ "dataset": "edge_iiotset",
+ "seed": 42,
+ "llms": {
+  "qwen15": 42,
+  "qwen05": 1
+ },
+ "classic": {
+  "rf": true,
+  "xgb": true,
+  "mlp": true
+ },
+ "encoder": {
+  "modernbert": 42
+ },
+ "llama_cpp": {
+  "dir": "/home/workspace/llama.cpp",
+  "convert": "/home/workspace/llama.cpp/convert_hf_to_gguf.py",
+  "quantize": "/home/workspace/llama.cpp/build/bin/llama-quantize"
+ },
+ "skip_gguf": false,
+ "parity_n": "device subset"
+}
+[2026-12-11 15:11:32] classic rf: {'source': 'models/v5/classic/edge_iiotset_v5_rf_s42.joblib', 'python_macro_f1_device': 0.7292, 'onnx': 'rf.onnx', 'onnx_macro_f1_device': 0.7292, 'identical_argmax_fraction': 1.0, 'n': 3002, 'n_disagree': 0, 'max_abs_proba_diff': 1e-06}
+[2026-12-11 15:11:33] classic xgb: {'source': 'models/v5/classic/edge_iiotset_v5_xgb_s42.joblib', 'python_macro_f1_device': 0.7464, 'onnx': 'xgb.onnx', 'onnx_macro_f1_device': 0.7464, 'identical_argmax_fraction': 1.0, 'n': 3002, 'n_disagree': 0, 'max_abs_proba_diff': 1e-06}
+[2026-12-11 15:11:33] classic mlp: {'source': 'models/v5/classic/edge_iiotset_v5_mlp_s42.joblib', 'python_macro_f1_device': 0.7247, 'onnx': 'mlp.onnx', 'onnx_macro_f1_device': 0.7247, 'identical_argmax_fraction': 1.0, 'n': 3002, 'n_disagree': 0, 'max_abs_proba_diff': 1e-06}
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+/home/workspace/quell-edge-llm-ids/scripts/39_v5_export.py:175: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(mdl, (ex["input_ids"], ex["attention_mask"]), str(p), dynamo=False, **kw_exp)
+/opt/conda/lib/python3.13/site-packages/transformers/masking_utils.py:212: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if (padding_length := kv_length + kv_offset - attention_mask.shape[-1]) > 0:
+/opt/conda/lib/python3.13/site-packages/transformers/masking_utils.py:610: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  mask = torch.where(mask, torch.tensor(0.0, device=mask.device, dtype=dtype), min_dtype)
+/opt/conda/lib/python3.13/site-packages/torch/onnx/_internal/torchscript_exporter/symbolic_opset11.py:954: UserWarning: Exporting aten::index operator of advanced indexing in opset 17 is achieved by combination of multiple ONNX operators, including Reshape, Transpose, Concat, and Gather. If indices include negative values, the exported graph will produce incorrect results.
+  return opset9.index(g, self, index)
+[2026-12-11 15:51:54] modernbert: {'seed_used': 42, 'seed_requested': 42, 'source': 'models/v5/llm/edge_iiotset_ModernBERT-base_s42', 'max_len': 481, 'opset': 17, 'onnx': 'model.onnx', 'torch_fp32_macro_f1': 0.7326, 'onnx_macro_f1': 0.7326, 'identical_argmax_onnx_vs_torch': 1.0, 'max_abs_logit_diff': 2e-05, 'n': 3002, 'saved_preds_macro_f1': 0.7326, 'identical_argmax_onnx_vs_saved_bf16': 1.0}
+Traceback (most recent call last):
+  File "/home/workspace/quell-edge-llm-ids/scripts/39_v5_export.py", line 214, in <module>
+    from qlora_merge import dequantized_merge
+ModuleNotFoundError: No module named 'qlora_merge'
+!!! FAILED: export:edge
+=== 2026-12-11 15:51:55 [0] rob:edge
+[2026-12-11 15:51:55] edge_iiotset s42: 41 features (34 numeric perturbed) | noise rows=3,002 (device) | evasion: 800 attack records x 20 tries @ eps=0.3 | variants=['unconstrained', 'format']
+[2026-12-11 15:51:55] detectors available: {'rf': True, 'xgb': True, 'mlp': True, 'modernbert': True, 'qwen15': True}
+[2026-12-11 15:51:55] inferences per detector: 59,818
+[2026-12-11 15:51:56] == rf
+[2026-12-11 15:51:56]   rf noise[unconstrained] macroF1=[0.7292, 0.5153, 0.4543, 0.4341, 0.3609]
+[2026-12-11 15:51:57]   rf noise[format] macroF1=[0.7292, 0.5139, 0.4537, 0.4399, 0.3589]
+[2026-12-11 15:51:57]   rf evasion[unconstrained] {'n_attack_records': 800, 'n_excluded_clean_benign': 0, 'n_evaluated': 800, 'n_evaded': 0, 'evasion_rate': 0.0, 'wilson95': [0.0, 0.0048], 'mean_tries_to_evade': None, 'v4_definition_rate_incl_already_benign': 0.0}
+[2026-12-11 15:51:57]   rf evasion[format] {'n_attack_records': 800, 'n_excluded_clean_benign': 0, 'n_evaluated': 800, 'n_evaded': 0, 'evasion_rate': 0.0, 'wilson95': [0.0, 0.0048], 'mean_tries_to_evade': None, 'v4_definition_rate_incl_already_benign': 0.0}
+[2026-12-11 15:51:57] == xgb
+[2026-12-11 15:51:58]   xgb noise[unconstrained] macroF1=[0.7464, 0.4292, 0.3802, 0.3539, 0.2903]
+[2026-12-11 15:51:59]   xgb noise[format] macroF1=[0.7464, 0.4601, 0.3997, 0.3822, 0.3027]
+[2026-12-11 15:51:59]   xgb evasion[unconstrained] {'n_attack_records': 800, 'n_excluded_clean_benign': 0, 'n_evaluated': 800, 'n_evaded': 0, 'evasion_rate': 0.0, 'wilson95': [0.0, 0.0048], 'mean_tries_to_evade': None, 'v4_definition_rate_incl_already_benign': 0.0}
+[2026-12-11 15:52:00]   xgb evasion[format] {'n_attack_records': 800, 'n_excluded_clean_benign': 0, 'n_evaluated': 800, 'n_evaded': 0, 'evasion_rate': 0.0, 'wilson95': [0.0, 0.0048], 'mean_tries_to_evade': None, 'v4_definition_rate_incl_already_benign': 0.0}
+[2026-12-11 15:52:00] == mlp
+[2026-12-11 15:52:00]   mlp noise[unconstrained] macroF1=[0.7247, 0.5448, 0.4156, 0.325, 0.2095]
+[2026-12-11 15:52:00]   mlp noise[format] macroF1=[0.7247, 0.5926, 0.5115, 0.4343, 0.3294]
+[2026-12-11 15:52:00]   mlp evasion[unconstrained] {'n_attack_records': 800, 'n_excluded_clean_benign': 0, 'n_evaluated': 800, 'n_evaded': 0, 'evasion_rate': 0.0, 'wilson95': [0.0, 0.0048], 'mean_tries_to_evade': None, 'v4_definition_rate_incl_already_benign': 0.0}
+[2026-12-11 15:52:00]   mlp evasion[format] {'n_attack_records': 800, 'n_excluded_clean_benign': 0, 'n_evaluated': 800, 'n_evaded': 0, 'evasion_rate': 0.0, 'wilson95': [0.0, 0.0048], 'mean_tries_to_evade': None, 'v4_definition_rate_incl_already_benign': 0.0}
+[2026-12-11 15:52:00] == modernbert
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[2026-12-11 15:53:10]   modernbert noise[unconstrained] macroF1=[0.7326, 0.2142, 0.2085, 0.2084, 0.1977]
+[2026-12-11 15:54:02]   modernbert noise[format] macroF1=[0.7326, 0.3541, 0.3175, 0.3074, 0.2997]
+[2026-12-11 15:55:19]   modernbert evasion[unconstrained] {'n_attack_records': 800, 'n_excluded_clean_benign': 0, 'n_evaluated': 800, 'n_evaded': 0, 'evasion_rate': 0.0, 'wilson95': [0.0, 0.0048], 'mean_tries_to_evade': None, 'v4_definition_rate_incl_already_benign': 0.0}
+[2026-12-11 15:56:29]   modernbert evasion[format] {'n_attack_records': 800, 'n_excluded_clean_benign': 0, 'n_evaluated': 800, 'n_evaded': 0, 'evasion_rate': 0.0, 'wilson95': [0.0, 0.0048], 'mean_tries_to_evade': None, 'v4_definition_rate_incl_already_benign': 0.0}
+[2026-12-11 15:56:29] == qwen15
+Traceback (most recent call last):
+  File "/home/workspace/quell-edge-llm-ids/scripts/35_v5_robustness.py", line 163, in <module>
+    L.log(f"== {det}"); run(det)
+                        ~~~^^^^^
+  File "/home/workspace/quell-edge-llm-ids/scripts/35_v5_robustness.py", line 108, in run
+    m = L.LLMDet(DS, det, SEED); kind = "llm"
+  File "/home/workspace/quell-edge-llm-ids/scripts/quell_v5_lib.py", line 159, in __init__
+    from qlora_merge import load_nf4_base
+ModuleNotFoundError: No module named 'qlora_merge'
+!!! FAILED: rob:edge
+=== 2026-12-11 15:56:30 [0] hsj:edge-qwen
+[2026-12-11 15:56:31] edge_iiotset s42: controllable=9 ['tcp.len', 'icmp.checksum', 'icmp.seq_le', 'http.content_length', 'udp.time_delta', 'mqtt.len', 'mqtt.topic_len', 'mbtcp.len', 'mbtcp.trans_id'] | zero-sigma (fixed): ['mbtcp.len', 'mbtcp.trans_id']
+[2026-12-11 15:56:31] attack records: 300 (classical) / 100 (LLM, encoder) | budgets [0.1, 0.3, 1.0] sigma (L-inf) | HSJ {'max_iter': 20, 'max_eval': 300, 'init_eval': 100, 'init_size': 200} | timeout 300s | benign training records for the start: 2,000
+[2026-12-11 15:56:31] approx. gradient-estimation queries per record: 5,227 (+ binary/step searches, start search 200)
+[2026-12-11 15:56:32] == qwen15|n100_it20_ev300_ie100_is200: 100 records, 0 already in edge_iiotset_s42_qwen15_n100_it20_ev300_ie100_is200.jsonl
+Traceback (most recent call last):
+  File "/home/workspace/quell-edge-llm-ids/scripts/36_v5_hsj.py", line 238, in <module>
+    decide, close, mdl = make_oracle(det)
+                         ~~~~~~~~~~~^^^^^
+  File "/home/workspace/quell-edge-llm-ids/scripts/36_v5_hsj.py", line 128, in make_oracle
+    m = L.LLMDet(DS, det, SEED)
+  File "/home/workspace/quell-edge-llm-ids/scripts/quell_v5_lib.py", line 159, in __init__
+    from qlora_merge import load_nf4_base
+ModuleNotFoundError: No module named 'qlora_merge'
+!!! FAILED: hsj:edge-qwen
+=== 2026-12-11 15:56:35 [0] gen:edge-qwen-a
+[2026-12-11 15:56:36] edge_iiotset: 41 features | holdout=class | 14 folds, selected 7 | dets=['qwen15'] | train_s42=27,328 eval=31,567 val-benign=2,000
+  [ 0] * Backdoor                   train=25,328 K=14 H=2,039 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=['qwen15']
+  [ 1] * DDoS_HTTP                  train=25,328 K=14 H=2,113 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=['qwen15']
+  [ 2] * DDoS_ICMP                  train=25,328 K=14 H=2,818 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=['qwen15']
+  [ 3] * DDoS_TCP                   train=25,328 K=14 H=2,050 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=['qwen15']
+  [ 4] * DDoS_UDP                   train=25,328 K=14 H=2,900 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=['qwen15']
+  [ 5] * Fingerprinting             train=26,728 K=14 H=  201 ben=4,861 known=5,000 steps/LLM-run=3,342 pending=['qwen15']
+  [ 6] * MITM                       train=26,600 K=14 H=  243 ben=4,861 known=5,000 steps/LLM-run=3,326 pending=['qwen15']
+  [ 7]   Password                   train=25,328 K=14 H=1,998 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=['qwen15']
+  [ 8]   Port_Scanning              train=25,328 K=14 H=2,015 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=['qwen15']
+  [ 9]   Ransomware                 train=25,328 K=14 H=2,185 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=['qwen15']
+  [10]   SQL_injection              train=25,328 K=14 H=2,063 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=['qwen15']
+  [11]   Uploading                  train=25,328 K=14 H=2,054 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=['qwen15']
+  [12]   Vulnerability_scanner      train=25,328 K=14 H=2,016 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=['qwen15']
+  [13]   XSS                        train=25,328 K=14 H=2,011 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=['qwen15']
+[2026-12-11 15:56:39] == fold Backdoor (1 class(es)) | qwen15 | train=25,328 K=14 | H=2,039 ben=4,861 known=5,000
+[2026-12-11 15:56:39] serializing 60,895 records
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  torch._check_is_size(blocksize)
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'loss': '23.52', 'grad_norm': '263.3', 'learning_rate': '0.0001969', 'epoch': '0.03159'}
+{'loss': '18.81', 'grad_norm': '328.2', 'learning_rate': '0.0001937', 'epoch': '0.06317'}
+{'loss': '9.085', 'grad_norm': '312.2', 'learning_rate': '0.0001906', 'epoch': '0.09476'}
+{'loss': '6.643', 'grad_norm': '186.1', 'learning_rate': '0.0001874', 'epoch': '0.1263'}
+{'loss': '6.4', 'grad_norm': '227.1', 'learning_rate': '0.0001843', 'epoch': '0.1579'}
+{'loss': '5.462', 'grad_norm': '169.9', 'learning_rate': '0.0001811', 'epoch': '0.1895'}
+{'loss': '5.455', 'grad_norm': '152.7', 'learning_rate': '0.000178', 'epoch': '0.2211'}
+{'loss': '5.286', 'grad_norm': '137.3', 'learning_rate': '0.0001748', 'epoch': '0.2527'}
+{'loss': '5.271', 'grad_norm': '177.4', 'learning_rate': '0.0001716', 'epoch': '0.2843'}
+{'loss': '5.189', 'grad_norm': '195.6', 'learning_rate': '0.0001685', 'epoch': '0.3159'}
+{'loss': '4.603', 'grad_norm': '148.7', 'learning_rate': '0.0001653', 'epoch': '0.3474'}
+{'loss': '4.804', 'grad_norm': '166.7', 'learning_rate': '0.0001622', 'epoch': '0.379'}
+{'loss': '4.647', 'grad_norm': '158.6', 'learning_rate': '0.000159', 'epoch': '0.4106'}
+{'loss': '4.459', 'grad_norm': '130.1', 'learning_rate': '0.0001558', 'epoch': '0.4422'}
+{'loss': '4.401', 'grad_norm': '159.6', 'learning_rate': '0.0001527', 'epoch': '0.4738'}
+{'loss': '4.786', 'grad_norm': '151.8', 'learning_rate': '0.0001495', 'epoch': '0.5054'}
+{'loss': '4.663', 'grad_norm': '214.4', 'learning_rate': '0.0001464', 'epoch': '0.537'}
+{'loss': '4.275', 'grad_norm': '128.1', 'learning_rate': '0.0001432', 'epoch': '0.5685'}
+{'loss': '4.127', 'grad_norm': '102', 'learning_rate': '0.0001401', 'epoch': '0.6001'}
+{'loss': '3.897', 'grad_norm': '114.4', 'learning_rate': '0.0001369', 'epoch': '0.6317'}
+{'loss': '4.02', 'grad_norm': '153.2', 'learning_rate': '0.0001337', 'epoch': '0.6633'}
+{'loss': '3.871', 'grad_norm': '176.5', 'learning_rate': '0.0001306', 'epoch': '0.6949'}
+{'loss': '4.342', 'grad_norm': '118.7', 'learning_rate': '0.0001274', 'epoch': '0.7265'}
+{'loss': '4.123', 'grad_norm': '100', 'learning_rate': '0.0001243', 'epoch': '0.7581'}
+{'loss': '3.931', 'grad_norm': '136.7', 'learning_rate': '0.0001211', 'epoch': '0.7896'}
+{'loss': '4.186', 'grad_norm': '92.59', 'learning_rate': '0.0001179', 'epoch': '0.8212'}
+{'loss': '4.211', 'grad_norm': '139.7', 'learning_rate': '0.0001148', 'epoch': '0.8528'}
+{'loss': '3.739', 'grad_norm': '90.41', 'learning_rate': '0.0001116', 'epoch': '0.8844'}
+{'loss': '3.925', 'grad_norm': '93.04', 'learning_rate': '0.0001085', 'epoch': '0.916'}
+{'loss': '4.072', 'grad_norm': '120.5', 'learning_rate': '0.0001053', 'epoch': '0.9476'}
+{'loss': '3.936', 'grad_norm': '78.39', 'learning_rate': '0.0001021', 'epoch': '0.9792'}
+{'loss': '4.273', 'grad_norm': '108.2', 'learning_rate': '9.899e-05', 'epoch': '1.011'}
+{'loss': '4.084', 'grad_norm': '113.2', 'learning_rate': '9.583e-05', 'epoch': '1.042'}
+{'loss': '3.704', 'grad_norm': '35.14', 'learning_rate': '9.267e-05', 'epoch': '1.074'}
+{'loss': '3.971', 'grad_norm': '62.39', 'learning_rate': '8.951e-05', 'epoch': '1.105'}
+{'loss': '3.6', 'grad_norm': '97.93', 'learning_rate': '8.636e-05', 'epoch': '1.137'}
+{'loss': '3.7', 'grad_norm': '133.5', 'learning_rate': '8.32e-05', 'epoch': '1.169'}
+{'loss': '4.083', 'grad_norm': '88.03', 'learning_rate': '8.004e-05', 'epoch': '1.2'}
+{'loss': '3.774', 'grad_norm': '80.56', 'learning_rate': '7.688e-05', 'epoch': '1.232'}
+{'loss': '3.547', 'grad_norm': '77.51', 'learning_rate': '7.372e-05', 'epoch': '1.263'}
+{'loss': '4.094', 'grad_norm': '151.4', 'learning_rate': '7.056e-05', 'epoch': '1.295'}
+{'loss': '3.931', 'grad_norm': '96.58', 'learning_rate': '6.74e-05', 'epoch': '1.327'}
+{'loss': '3.841', 'grad_norm': '81.35', 'learning_rate': '6.425e-05', 'epoch': '1.358'}
+{'loss': '4.095', 'grad_norm': '105.5', 'learning_rate': '6.109e-05', 'epoch': '1.39'}
+{'loss': '3.952', 'grad_norm': '145.6', 'learning_rate': '5.793e-05', 'epoch': '1.421'}
+{'loss': '4.11', 'grad_norm': '99.65', 'learning_rate': '5.477e-05', 'epoch': '1.453'}
+{'loss': '3.8', 'grad_norm': '147.5', 'learning_rate': '5.161e-05', 'epoch': '1.485'}
+{'loss': '4.009', 'grad_norm': '105.5', 'learning_rate': '4.845e-05', 'epoch': '1.516'}
+{'loss': '3.483', 'grad_norm': '150.8', 'learning_rate': '4.529e-05', 'epoch': '1.548'}
+{'loss': '4.178', 'grad_norm': '84.27', 'learning_rate': '4.214e-05', 'epoch': '1.579'}
+{'loss': '3.54', 'grad_norm': '33.11', 'learning_rate': '3.898e-05', 'epoch': '1.611'}
+{'loss': '3.678', 'grad_norm': '79.41', 'learning_rate': '3.582e-05', 'epoch': '1.642'}
+{'loss': '3.676', 'grad_norm': '113.4', 'learning_rate': '3.266e-05', 'epoch': '1.674'}
+{'loss': '3.762', 'grad_norm': '73.48', 'learning_rate': '2.95e-05', 'epoch': '1.706'}
+{'loss': '3.86', 'grad_norm': '100.9', 'learning_rate': '2.634e-05', 'epoch': '1.737'}
+{'loss': '3.433', 'grad_norm': '76.42', 'learning_rate': '2.318e-05', 'epoch': '1.769'}
+{'loss': '3.57', 'grad_norm': '147.4', 'learning_rate': '2.003e-05', 'epoch': '1.8'}
+{'loss': '3.337', 'grad_norm': '66.84', 'learning_rate': '1.687e-05', 'epoch': '1.832'}
+{'loss': '3.751', 'grad_norm': '103.5', 'learning_rate': '1.371e-05', 'epoch': '1.864'}
+{'loss': '3.664', 'grad_norm': '124.4', 'learning_rate': '1.055e-05', 'epoch': '1.895'}
+{'loss': '3.809', 'grad_norm': '119.4', 'learning_rate': '7.391e-06', 'epoch': '1.927'}
+{'loss': '3.498', 'grad_norm': '97.27', 'learning_rate': '4.232e-06', 'epoch': '1.958'}
+{'loss': '3.842', 'grad_norm': '111.9', 'learning_rate': '1.074e-06', 'epoch': '1.99'}
+{'train_runtime': '4946', 'train_samples_per_second': '10.24', 'train_steps_per_second': '0.64', 'train_loss': '4.787', 'epoch': '2'}
+[2026-12-11 17:19:14]    trained 4947s
+[2026-12-11 17:24:21]    qwen15: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 17:24:21] == fold DDoS_HTTP (1 class(es)) | qwen15 | train=25,328 K=14 | H=2,113 ben=4,861 known=5,000
+  torch._check_is_size(blocksize)
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'loss': '23.75', 'grad_norm': '226.9', 'learning_rate': '0.0001969', 'epoch': '0.03159'}
+{'loss': '17.98', 'grad_norm': '256', 'learning_rate': '0.0001937', 'epoch': '0.06317'}
+{'loss': '10.17', 'grad_norm': '252.4', 'learning_rate': '0.0001906', 'epoch': '0.09476'}
+{'loss': '7.126', 'grad_norm': '210.1', 'learning_rate': '0.0001874', 'epoch': '0.1263'}
+{'loss': '5.95', 'grad_norm': '199.2', 'learning_rate': '0.0001843', 'epoch': '0.1579'}
+{'loss': '5.896', 'grad_norm': '94.91', 'learning_rate': '0.0001811', 'epoch': '0.1895'}
+{'loss': '5.736', 'grad_norm': '197.6', 'learning_rate': '0.000178', 'epoch': '0.2211'}
+{'loss': '5.805', 'grad_norm': '133.4', 'learning_rate': '0.0001748', 'epoch': '0.2527'}
+{'loss': '4.842', 'grad_norm': '195.5', 'learning_rate': '0.0001716', 'epoch': '0.2843'}
+{'loss': '5.134', 'grad_norm': '131.5', 'learning_rate': '0.0001685', 'epoch': '0.3159'}
+{'loss': '5.134', 'grad_norm': '114.5', 'learning_rate': '0.0001653', 'epoch': '0.3474'}
+{'loss': '4.648', 'grad_norm': '272.6', 'learning_rate': '0.0001622', 'epoch': '0.379'}
+{'loss': '4.612', 'grad_norm': '136.1', 'learning_rate': '0.000159', 'epoch': '0.4106'}
+{'loss': '4.592', 'grad_norm': '319.4', 'learning_rate': '0.0001558', 'epoch': '0.4422'}
+{'loss': '4.674', 'grad_norm': '199.1', 'learning_rate': '0.0001527', 'epoch': '0.4738'}
+{'loss': '4.752', 'grad_norm': '97.69', 'learning_rate': '0.0001495', 'epoch': '0.5054'}
+{'loss': '4.845', 'grad_norm': '92.51', 'learning_rate': '0.0001464', 'epoch': '0.537'}
+{'loss': '4.773', 'grad_norm': '137.2', 'learning_rate': '0.0001432', 'epoch': '0.5685'}
+{'loss': '4.493', 'grad_norm': '93.83', 'learning_rate': '0.0001401', 'epoch': '0.6001'}
+{'loss': '4.046', 'grad_norm': '118.5', 'learning_rate': '0.0001369', 'epoch': '0.6317'}
+{'loss': '4.548', 'grad_norm': '139.5', 'learning_rate': '0.0001337', 'epoch': '0.6633'}
+{'loss': '4.223', 'grad_norm': '112.7', 'learning_rate': '0.0001306', 'epoch': '0.6949'}
+{'loss': '4.454', 'grad_norm': '137.2', 'learning_rate': '0.0001274', 'epoch': '0.7265'}
+{'loss': '4.265', 'grad_norm': '102.6', 'learning_rate': '0.0001243', 'epoch': '0.7581'}
+{'loss': '4.242', 'grad_norm': '189.7', 'learning_rate': '0.0001211', 'epoch': '0.7896'}
+{'loss': '4.114', 'grad_norm': '79.7', 'learning_rate': '0.0001179', 'epoch': '0.8212'}
+{'loss': '4.035', 'grad_norm': '109.2', 'learning_rate': '0.0001148', 'epoch': '0.8528'}
+{'loss': '3.805', 'grad_norm': '138.4', 'learning_rate': '0.0001116', 'epoch': '0.8844'}
+{'loss': '4.323', 'grad_norm': '121.4', 'learning_rate': '0.0001085', 'epoch': '0.916'}
+{'loss': '4.179', 'grad_norm': '76.54', 'learning_rate': '0.0001053', 'epoch': '0.9476'}
+{'loss': '4.085', 'grad_norm': '122', 'learning_rate': '0.0001021', 'epoch': '0.9792'}
+{'loss': '4.354', 'grad_norm': '46.75', 'learning_rate': '9.899e-05', 'epoch': '1.011'}
+{'loss': '4.148', 'grad_norm': '122.2', 'learning_rate': '9.583e-05', 'epoch': '1.042'}
+{'loss': '3.605', 'grad_norm': '58.81', 'learning_rate': '9.267e-05', 'epoch': '1.074'}
+{'loss': '4.218', 'grad_norm': '95.45', 'learning_rate': '8.951e-05', 'epoch': '1.105'}
+{'loss': '4.11', 'grad_norm': '57.85', 'learning_rate': '8.636e-05', 'epoch': '1.137'}
+{'loss': '3.797', 'grad_norm': '122', 'learning_rate': '8.32e-05', 'epoch': '1.169'}
+{'loss': '4.019', 'grad_norm': '101.7', 'learning_rate': '8.004e-05', 'epoch': '1.2'}
+{'loss': '3.975', 'grad_norm': '89.9', 'learning_rate': '7.688e-05', 'epoch': '1.232'}
+{'loss': '3.806', 'grad_norm': '94.86', 'learning_rate': '7.372e-05', 'epoch': '1.263'}
+{'loss': '4.098', 'grad_norm': '112.3', 'learning_rate': '7.056e-05', 'epoch': '1.295'}
+{'loss': '3.885', 'grad_norm': '67.19', 'learning_rate': '6.74e-05', 'epoch': '1.327'}
+{'loss': '3.677', 'grad_norm': '103.9', 'learning_rate': '6.425e-05', 'epoch': '1.358'}
+{'loss': '3.743', 'grad_norm': '65.58', 'learning_rate': '6.109e-05', 'epoch': '1.39'}
+{'loss': '3.788', 'grad_norm': '69.73', 'learning_rate': '5.793e-05', 'epoch': '1.421'}
+{'loss': '4.06', 'grad_norm': '82.24', 'learning_rate': '5.477e-05', 'epoch': '1.453'}
+{'loss': '3.799', 'grad_norm': '140.2', 'learning_rate': '5.161e-05', 'epoch': '1.485'}
+{'loss': '4.045', 'grad_norm': '99.23', 'learning_rate': '4.845e-05', 'epoch': '1.516'}
+{'loss': '3.771', 'grad_norm': '163.7', 'learning_rate': '4.529e-05', 'epoch': '1.548'}
+{'loss': '4.385', 'grad_norm': '92.88', 'learning_rate': '4.214e-05', 'epoch': '1.579'}
+{'loss': '3.969', 'grad_norm': '25.81', 'learning_rate': '3.898e-05', 'epoch': '1.611'}
+{'loss': '3.439', 'grad_norm': '81.2', 'learning_rate': '3.582e-05', 'epoch': '1.642'}
+{'loss': '3.972', 'grad_norm': '98.42', 'learning_rate': '3.266e-05', 'epoch': '1.674'}
+{'loss': '4.153', 'grad_norm': '50.11', 'learning_rate': '2.95e-05', 'epoch': '1.706'}
+{'loss': '3.979', 'grad_norm': '60.26', 'learning_rate': '2.634e-05', 'epoch': '1.737'}
+{'loss': '3.646', 'grad_norm': '119.3', 'learning_rate': '2.318e-05', 'epoch': '1.769'}
+{'loss': '3.781', 'grad_norm': '186.7', 'learning_rate': '2.003e-05', 'epoch': '1.8'}
+{'loss': '3.748', 'grad_norm': '33.15', 'learning_rate': '1.687e-05', 'epoch': '1.832'}
+{'loss': '3.856', 'grad_norm': '100.4', 'learning_rate': '1.371e-05', 'epoch': '1.864'}
+{'loss': '3.815', 'grad_norm': '146.9', 'learning_rate': '1.055e-05', 'epoch': '1.895'}
+{'loss': '3.806', 'grad_norm': '92.52', 'learning_rate': '7.391e-06', 'epoch': '1.927'}
+{'loss': '3.625', 'grad_norm': '175.3', 'learning_rate': '4.232e-06', 'epoch': '1.958'}
+{'loss': '3.956', 'grad_norm': '98', 'learning_rate': '1.074e-06', 'epoch': '1.99'}
+{'train_runtime': '4945', 'train_samples_per_second': '10.24', 'train_steps_per_second': '0.64', 'train_loss': '4.92', 'epoch': '2'}
+[2026-12-11 18:46:50]    trained 4946s
+[2026-12-11 18:51:58]    qwen15: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 18:51:58] == fold DDoS_ICMP (1 class(es)) | qwen15 | train=25,328 K=14 | H=2,818 ben=4,861 known=5,000
+  torch._check_is_size(blocksize)
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'loss': '23.5', 'grad_norm': '232.3', 'learning_rate': '0.0001969', 'epoch': '0.03159'}
+{'loss': '18.6', 'grad_norm': '270.6', 'learning_rate': '0.0001937', 'epoch': '0.06317'}
+{'loss': '10.79', 'grad_norm': '331.4', 'learning_rate': '0.0001906', 'epoch': '0.09476'}
+{'loss': '7.77', 'grad_norm': '146.7', 'learning_rate': '0.0001874', 'epoch': '0.1263'}
+{'loss': '7.501', 'grad_norm': '249', 'learning_rate': '0.0001843', 'epoch': '0.1579'}
+{'loss': '6.741', 'grad_norm': '262.8', 'learning_rate': '0.0001811', 'epoch': '0.1895'}
+{'loss': '6.322', 'grad_norm': '202.9', 'learning_rate': '0.000178', 'epoch': '0.2211'}
+{'loss': '6.256', 'grad_norm': '125.2', 'learning_rate': '0.0001748', 'epoch': '0.2527'}
+{'loss': '6.039', 'grad_norm': '179.6', 'learning_rate': '0.0001716', 'epoch': '0.2843'}
+{'loss': '6.164', 'grad_norm': '186.4', 'learning_rate': '0.0001685', 'epoch': '0.3159'}
+{'loss': '5.783', 'grad_norm': '122.9', 'learning_rate': '0.0001653', 'epoch': '0.3474'}
+{'loss': '5.59', 'grad_norm': '177.3', 'learning_rate': '0.0001622', 'epoch': '0.379'}
+{'loss': '5.723', 'grad_norm': '153.2', 'learning_rate': '0.000159', 'epoch': '0.4106'}
+{'loss': '5.615', 'grad_norm': '177.9', 'learning_rate': '0.0001558', 'epoch': '0.4422'}
+{'loss': '5.239', 'grad_norm': '121.4', 'learning_rate': '0.0001527', 'epoch': '0.4738'}
+{'loss': '5.645', 'grad_norm': '85.51', 'learning_rate': '0.0001495', 'epoch': '0.5054'}
+{'loss': '5.718', 'grad_norm': '119.1', 'learning_rate': '0.0001464', 'epoch': '0.537'}
+{'loss': '5.305', 'grad_norm': '165.5', 'learning_rate': '0.0001432', 'epoch': '0.5685'}
+{'loss': '5.182', 'grad_norm': '100.6', 'learning_rate': '0.0001401', 'epoch': '0.6001'}
+{'loss': '4.863', 'grad_norm': '100.2', 'learning_rate': '0.0001369', 'epoch': '0.6317'}
+{'loss': '4.961', 'grad_norm': '120', 'learning_rate': '0.0001337', 'epoch': '0.6633'}
+{'loss': '5.07', 'grad_norm': '169.1', 'learning_rate': '0.0001306', 'epoch': '0.6949'}
+{'loss': '5.218', 'grad_norm': '63.75', 'learning_rate': '0.0001274', 'epoch': '0.7265'}
+{'loss': '5.027', 'grad_norm': '102.8', 'learning_rate': '0.0001243', 'epoch': '0.7581'}
+{'loss': '4.647', 'grad_norm': '134', 'learning_rate': '0.0001211', 'epoch': '0.7896'}
+{'loss': '5.14', 'grad_norm': '118.6', 'learning_rate': '0.0001179', 'epoch': '0.8212'}
+{'loss': '5.037', 'grad_norm': '147.2', 'learning_rate': '0.0001148', 'epoch': '0.8528'}
+{'loss': '4.581', 'grad_norm': '102.1', 'learning_rate': '0.0001116', 'epoch': '0.8844'}
+{'loss': '4.812', 'grad_norm': '97.35', 'learning_rate': '0.0001085', 'epoch': '0.916'}
+{'loss': '5.113', 'grad_norm': '103', 'learning_rate': '0.0001053', 'epoch': '0.9476'}
+{'loss': '4.969', 'grad_norm': '122.5', 'learning_rate': '0.0001021', 'epoch': '0.9792'}
+{'loss': '5.055', 'grad_norm': '134.3', 'learning_rate': '9.899e-05', 'epoch': '1.011'}
+{'loss': '4.838', 'grad_norm': '79.9', 'learning_rate': '9.583e-05', 'epoch': '1.042'}
+{'loss': '4.456', 'grad_norm': '81.62', 'learning_rate': '9.267e-05', 'epoch': '1.074'}
+{'loss': '4.501', 'grad_norm': '106', 'learning_rate': '8.951e-05', 'epoch': '1.105'}
+{'loss': '4.591', 'grad_norm': '176.4', 'learning_rate': '8.636e-05', 'epoch': '1.137'}
+{'loss': '4.551', 'grad_norm': '193.4', 'learning_rate': '8.32e-05', 'epoch': '1.169'}
+{'loss': '4.97', 'grad_norm': '87.42', 'learning_rate': '8.004e-05', 'epoch': '1.2'}
+{'loss': '4.491', 'grad_norm': '95.19', 'learning_rate': '7.688e-05', 'epoch': '1.232'}
+{'loss': '4.225', 'grad_norm': '121.6', 'learning_rate': '7.372e-05', 'epoch': '1.263'}
+{'loss': '4.823', 'grad_norm': '188.1', 'learning_rate': '7.056e-05', 'epoch': '1.295'}
+{'loss': '4.683', 'grad_norm': '100.9', 'learning_rate': '6.74e-05', 'epoch': '1.327'}
+{'loss': '4.63', 'grad_norm': '73.64', 'learning_rate': '6.425e-05', 'epoch': '1.358'}
+{'loss': '4.674', 'grad_norm': '94.41', 'learning_rate': '6.109e-05', 'epoch': '1.39'}
+{'loss': '4.691', 'grad_norm': '149.5', 'learning_rate': '5.793e-05', 'epoch': '1.421'}
+{'loss': '4.832', 'grad_norm': '144.5', 'learning_rate': '5.477e-05', 'epoch': '1.453'}
+{'loss': '4.647', 'grad_norm': '106.6', 'learning_rate': '5.161e-05', 'epoch': '1.485'}
+{'loss': '4.675', 'grad_norm': '91.24', 'learning_rate': '4.845e-05', 'epoch': '1.516'}
+{'loss': '4.305', 'grad_norm': '126.9', 'learning_rate': '4.529e-05', 'epoch': '1.548'}
+{'loss': '4.921', 'grad_norm': '126.5', 'learning_rate': '4.214e-05', 'epoch': '1.579'}
+{'loss': '4.156', 'grad_norm': '55.47', 'learning_rate': '3.898e-05', 'epoch': '1.611'}
+{'loss': '4.374', 'grad_norm': '95.25', 'learning_rate': '3.582e-05', 'epoch': '1.642'}
+{'loss': '4.606', 'grad_norm': '138.8', 'learning_rate': '3.266e-05', 'epoch': '1.674'}
+{'loss': '4.426', 'grad_norm': '71.09', 'learning_rate': '2.95e-05', 'epoch': '1.706'}
+{'loss': '4.524', 'grad_norm': '154.4', 'learning_rate': '2.634e-05', 'epoch': '1.737'}
+{'loss': '4.229', 'grad_norm': '94.51', 'learning_rate': '2.318e-05', 'epoch': '1.769'}
+{'loss': '4.317', 'grad_norm': '143.2', 'learning_rate': '2.003e-05', 'epoch': '1.8'}
+{'loss': '3.935', 'grad_norm': '114.9', 'learning_rate': '1.687e-05', 'epoch': '1.832'}
+{'loss': '4.527', 'grad_norm': '99.22', 'learning_rate': '1.371e-05', 'epoch': '1.864'}
+{'loss': '4.306', 'grad_norm': '137.6', 'learning_rate': '1.055e-05', 'epoch': '1.895'}
+{'loss': '4.389', 'grad_norm': '138.9', 'learning_rate': '7.391e-06', 'epoch': '1.927'}
+{'loss': '4.064', 'grad_norm': '168.2', 'learning_rate': '4.232e-06', 'epoch': '1.958'}
+{'loss': '4.474', 'grad_norm': '121.3', 'learning_rate': '1.074e-06', 'epoch': '1.99'}
+{'train_runtime': '4942', 'train_samples_per_second': '10.25', 'train_steps_per_second': '0.641', 'train_loss': '5.611', 'epoch': '2'}
+[2026-12-11 20:14:24]    trained 4942s
+[2026-12-11 20:19:49]    qwen15: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 20:19:49] == fold DDoS_TCP (1 class(es)) | qwen15 | train=25,328 K=14 | H=2,050 ben=4,861 known=5,000
+  torch._check_is_size(blocksize)
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'loss': '23.11', 'grad_norm': '259.3', 'learning_rate': '0.0001969', 'epoch': '0.03159'}
+{'loss': '16.32', 'grad_norm': '268', 'learning_rate': '0.0001937', 'epoch': '0.06317'}
+{'loss': '8.064', 'grad_norm': '260.6', 'learning_rate': '0.0001906', 'epoch': '0.09476'}
+{'loss': '6.854', 'grad_norm': '196.7', 'learning_rate': '0.0001874', 'epoch': '0.1263'}
+{'loss': '5.84', 'grad_norm': '212.5', 'learning_rate': '0.0001843', 'epoch': '0.1579'}
+{'loss': '5.98', 'grad_norm': '94.23', 'learning_rate': '0.0001811', 'epoch': '0.1895'}
+{'loss': '5.588', 'grad_norm': '253.2', 'learning_rate': '0.000178', 'epoch': '0.2211'}
+{'loss': '5.775', 'grad_norm': '148', 'learning_rate': '0.0001748', 'epoch': '0.2527'}
+{'loss': '4.988', 'grad_norm': '167.9', 'learning_rate': '0.0001716', 'epoch': '0.2843'}
+{'loss': '5.025', 'grad_norm': '165.8', 'learning_rate': '0.0001685', 'epoch': '0.3159'}
+{'loss': '5.21', 'grad_norm': '107.9', 'learning_rate': '0.0001653', 'epoch': '0.3474'}
+{'loss': '5.063', 'grad_norm': '186', 'learning_rate': '0.0001622', 'epoch': '0.379'}
+{'loss': '5.099', 'grad_norm': '153', 'learning_rate': '0.000159', 'epoch': '0.4106'}
+{'loss': '5.179', 'grad_norm': '328.8', 'learning_rate': '0.0001558', 'epoch': '0.4422'}
+{'loss': '5.051', 'grad_norm': '225.9', 'learning_rate': '0.0001527', 'epoch': '0.4738'}
+{'loss': '4.948', 'grad_norm': '150.9', 'learning_rate': '0.0001495', 'epoch': '0.5054'}
+{'loss': '5.19', 'grad_norm': '213.3', 'learning_rate': '0.0001464', 'epoch': '0.537'}
+{'loss': '5.109', 'grad_norm': '168.8', 'learning_rate': '0.0001432', 'epoch': '0.5685'}
+{'loss': '5.021', 'grad_norm': '59.46', 'learning_rate': '0.0001401', 'epoch': '0.6001'}
+{'loss': '4.377', 'grad_norm': '140', 'learning_rate': '0.0001369', 'epoch': '0.6317'}
+{'loss': '4.705', 'grad_norm': '162.5', 'learning_rate': '0.0001337', 'epoch': '0.6633'}
+{'loss': '4.752', 'grad_norm': '126.3', 'learning_rate': '0.0001306', 'epoch': '0.6949'}
+{'loss': '4.708', 'grad_norm': '159.8', 'learning_rate': '0.0001274', 'epoch': '0.7265'}
+{'loss': '4.587', 'grad_norm': '115.3', 'learning_rate': '0.0001243', 'epoch': '0.7581'}
+{'loss': '4.53', 'grad_norm': '147.8', 'learning_rate': '0.0001211', 'epoch': '0.7896'}
+{'loss': '4.111', 'grad_norm': '83.9', 'learning_rate': '0.0001179', 'epoch': '0.8212'}
+{'loss': '4.121', 'grad_norm': '103', 'learning_rate': '0.0001148', 'epoch': '0.8528'}
+{'loss': '4.127', 'grad_norm': '165.4', 'learning_rate': '0.0001116', 'epoch': '0.8844'}
+{'loss': '4.558', 'grad_norm': '110.3', 'learning_rate': '0.0001085', 'epoch': '0.916'}
+{'loss': '4.35', 'grad_norm': '90.76', 'learning_rate': '0.0001053', 'epoch': '0.9476'}
+{'loss': '4.41', 'grad_norm': '143.7', 'learning_rate': '0.0001021', 'epoch': '0.9792'}
+{'loss': '4.566', 'grad_norm': '47.85', 'learning_rate': '9.899e-05', 'epoch': '1.011'}
+{'loss': '4.526', 'grad_norm': '93.39', 'learning_rate': '9.583e-05', 'epoch': '1.042'}
+{'loss': '3.72', 'grad_norm': '55.65', 'learning_rate': '9.267e-05', 'epoch': '1.074'}
+{'loss': '4.422', 'grad_norm': '85.43', 'learning_rate': '8.951e-05', 'epoch': '1.105'}
+{'loss': '4.313', 'grad_norm': '81.22', 'learning_rate': '8.636e-05', 'epoch': '1.137'}
+{'loss': '4.037', 'grad_norm': '144.2', 'learning_rate': '8.32e-05', 'epoch': '1.169'}
+{'loss': '4.123', 'grad_norm': '84.05', 'learning_rate': '8.004e-05', 'epoch': '1.2'}
+{'loss': '4.039', 'grad_norm': '111', 'learning_rate': '7.688e-05', 'epoch': '1.232'}
+{'loss': '3.881', 'grad_norm': '83.77', 'learning_rate': '7.372e-05', 'epoch': '1.263'}
+{'loss': '4.13', 'grad_norm': '108.1', 'learning_rate': '7.056e-05', 'epoch': '1.295'}
+{'loss': '4.177', 'grad_norm': '39.44', 'learning_rate': '6.74e-05', 'epoch': '1.327'}
+{'loss': '3.9', 'grad_norm': '70.63', 'learning_rate': '6.425e-05', 'epoch': '1.358'}
+{'loss': '4.04', 'grad_norm': '100.2', 'learning_rate': '6.109e-05', 'epoch': '1.39'}
+{'loss': '4.125', 'grad_norm': '71.82', 'learning_rate': '5.793e-05', 'epoch': '1.421'}
+{'loss': '4.281', 'grad_norm': '73.61', 'learning_rate': '5.477e-05', 'epoch': '1.453'}
+{'loss': '4.041', 'grad_norm': '144.6', 'learning_rate': '5.161e-05', 'epoch': '1.485'}
+{'loss': '4.127', 'grad_norm': '79.68', 'learning_rate': '4.845e-05', 'epoch': '1.516'}
+{'loss': '3.892', 'grad_norm': '163', 'learning_rate': '4.529e-05', 'epoch': '1.548'}
+{'loss': '4.419', 'grad_norm': '86.6', 'learning_rate': '4.214e-05', 'epoch': '1.579'}
+{'loss': '4.023', 'grad_norm': '20.71', 'learning_rate': '3.898e-05', 'epoch': '1.611'}
+{'loss': '3.635', 'grad_norm': '76.92', 'learning_rate': '3.582e-05', 'epoch': '1.642'}
+{'loss': '4.093', 'grad_norm': '76.14', 'learning_rate': '3.266e-05', 'epoch': '1.674'}
+{'loss': '4.365', 'grad_norm': '63.64', 'learning_rate': '2.95e-05', 'epoch': '1.706'}
+{'loss': '4.096', 'grad_norm': '58.88', 'learning_rate': '2.634e-05', 'epoch': '1.737'}
+{'loss': '3.797', 'grad_norm': '88.67', 'learning_rate': '2.318e-05', 'epoch': '1.769'}
+{'loss': '4.012', 'grad_norm': '149.8', 'learning_rate': '2.003e-05', 'epoch': '1.8'}
+{'loss': '3.863', 'grad_norm': '51.85', 'learning_rate': '1.687e-05', 'epoch': '1.832'}
+{'loss': '4.017', 'grad_norm': '75.94', 'learning_rate': '1.371e-05', 'epoch': '1.864'}
+{'loss': '3.945', 'grad_norm': '125.2', 'learning_rate': '1.055e-05', 'epoch': '1.895'}
+{'loss': '4.092', 'grad_norm': '84.65', 'learning_rate': '7.391e-06', 'epoch': '1.927'}
+{'loss': '3.696', 'grad_norm': '133.3', 'learning_rate': '4.232e-06', 'epoch': '1.958'}
+{'loss': '4.2', 'grad_norm': '93.6', 'learning_rate': '1.074e-06', 'epoch': '1.99'}
+{'train_runtime': '4928', 'train_samples_per_second': '10.28', 'train_steps_per_second': '0.643', 'train_loss': '5.032', 'epoch': '2'}
+[2026-12-11 21:42:01]    trained 4928s
+[2026-12-11 21:47:08]    qwen15: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 21:47:08] == fold DDoS_UDP (1 class(es)) | qwen15 | train=25,328 K=14 | H=2,900 ben=4,861 known=5,000
+  torch._check_is_size(blocksize)
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'loss': '22.83', 'grad_norm': '227.7', 'learning_rate': '0.0001969', 'epoch': '0.03159'}
+{'loss': '15.41', 'grad_norm': '227.5', 'learning_rate': '0.0001937', 'epoch': '0.06317'}
+{'loss': '9.821', 'grad_norm': '286.9', 'learning_rate': '0.0001906', 'epoch': '0.09476'}
+{'loss': '7.295', 'grad_norm': '156.7', 'learning_rate': '0.0001874', 'epoch': '0.1263'}
+{'loss': '6.894', 'grad_norm': '223.4', 'learning_rate': '0.0001843', 'epoch': '0.1579'}
+{'loss': '6.457', 'grad_norm': '230.1', 'learning_rate': '0.0001811', 'epoch': '0.1895'}
+{'loss': '5.791', 'grad_norm': '157.5', 'learning_rate': '0.000178', 'epoch': '0.2211'}
+{'loss': '5.627', 'grad_norm': '93.46', 'learning_rate': '0.0001748', 'epoch': '0.2527'}
+{'loss': '5.373', 'grad_norm': '159.8', 'learning_rate': '0.0001716', 'epoch': '0.2843'}
+{'loss': '5.696', 'grad_norm': '167', 'learning_rate': '0.0001685', 'epoch': '0.3159'}
+{'loss': '5.38', 'grad_norm': '95.79', 'learning_rate': '0.0001653', 'epoch': '0.3474'}
+{'loss': '5.169', 'grad_norm': '150.3', 'learning_rate': '0.0001622', 'epoch': '0.379'}
+{'loss': '5.152', 'grad_norm': '115.6', 'learning_rate': '0.000159', 'epoch': '0.4106'}
+{'loss': '4.975', 'grad_norm': '134.3', 'learning_rate': '0.0001558', 'epoch': '0.4422'}
+{'loss': '4.712', 'grad_norm': '97.17', 'learning_rate': '0.0001527', 'epoch': '0.4738'}
+{'loss': '5.199', 'grad_norm': '123.6', 'learning_rate': '0.0001495', 'epoch': '0.5054'}
+{'loss': '5.052', 'grad_norm': '117.4', 'learning_rate': '0.0001464', 'epoch': '0.537'}
+{'loss': '4.832', 'grad_norm': '123.2', 'learning_rate': '0.0001432', 'epoch': '0.5685'}
+{'loss': '4.687', 'grad_norm': '91.7', 'learning_rate': '0.0001401', 'epoch': '0.6001'}
+{'loss': '4.249', 'grad_norm': '87.37', 'learning_rate': '0.0001369', 'epoch': '0.6317'}
+{'loss': '4.52', 'grad_norm': '126.8', 'learning_rate': '0.0001337', 'epoch': '0.6633'}
+{'loss': '4.632', 'grad_norm': '150.8', 'learning_rate': '0.0001306', 'epoch': '0.6949'}
+{'loss': '4.578', 'grad_norm': '57.03', 'learning_rate': '0.0001274', 'epoch': '0.7265'}
+{'loss': '4.617', 'grad_norm': '73.89', 'learning_rate': '0.0001243', 'epoch': '0.7581'}
+{'loss': '4.377', 'grad_norm': '96.47', 'learning_rate': '0.0001211', 'epoch': '0.7896'}
+{'loss': '4.565', 'grad_norm': '89.04', 'learning_rate': '0.0001179', 'epoch': '0.8212'}
+{'loss': '4.636', 'grad_norm': '117.2', 'learning_rate': '0.0001148', 'epoch': '0.8528'}
+{'loss': '4.356', 'grad_norm': '78.08', 'learning_rate': '0.0001116', 'epoch': '0.8844'}
+{'loss': '4.363', 'grad_norm': '77.55', 'learning_rate': '0.0001085', 'epoch': '0.916'}
+{'loss': '4.661', 'grad_norm': '102.4', 'learning_rate': '0.0001053', 'epoch': '0.9476'}
+{'loss': '4.687', 'grad_norm': '77.94', 'learning_rate': '0.0001021', 'epoch': '0.9792'}
+{'loss': '4.523', 'grad_norm': '114.4', 'learning_rate': '9.899e-05', 'epoch': '1.011'}
+{'loss': '4.316', 'grad_norm': '59.82', 'learning_rate': '9.583e-05', 'epoch': '1.042'}
+{'loss': '4.088', 'grad_norm': '79.51', 'learning_rate': '9.267e-05', 'epoch': '1.074'}
+{'loss': '4.169', 'grad_norm': '61.24', 'learning_rate': '8.951e-05', 'epoch': '1.105'}
+{'loss': '4.217', 'grad_norm': '142.3', 'learning_rate': '8.636e-05', 'epoch': '1.137'}
+{'loss': '4.286', 'grad_norm': '185.2', 'learning_rate': '8.32e-05', 'epoch': '1.169'}
+{'loss': '4.457', 'grad_norm': '73.82', 'learning_rate': '8.004e-05', 'epoch': '1.2'}
+{'loss': '4.185', 'grad_norm': '79.75', 'learning_rate': '7.688e-05', 'epoch': '1.232'}
+{'loss': '4.045', 'grad_norm': '101.4', 'learning_rate': '7.372e-05', 'epoch': '1.263'}
+{'loss': '4.345', 'grad_norm': '153.3', 'learning_rate': '7.056e-05', 'epoch': '1.295'}
+{'loss': '4.477', 'grad_norm': '91.37', 'learning_rate': '6.74e-05', 'epoch': '1.327'}
+{'loss': '4.377', 'grad_norm': '67.26', 'learning_rate': '6.425e-05', 'epoch': '1.358'}
+{'loss': '4.351', 'grad_norm': '84.62', 'learning_rate': '6.109e-05', 'epoch': '1.39'}
+{'loss': '4.348', 'grad_norm': '124.2', 'learning_rate': '5.793e-05', 'epoch': '1.421'}
+{'loss': '4.488', 'grad_norm': '108.9', 'learning_rate': '5.477e-05', 'epoch': '1.453'}
+{'loss': '4.341', 'grad_norm': '100.3', 'learning_rate': '5.161e-05', 'epoch': '1.485'}
+{'loss': '4.303', 'grad_norm': '81.17', 'learning_rate': '4.845e-05', 'epoch': '1.516'}
+{'loss': '4.017', 'grad_norm': '117.7', 'learning_rate': '4.529e-05', 'epoch': '1.548'}
+{'loss': '4.512', 'grad_norm': '100.8', 'learning_rate': '4.214e-05', 'epoch': '1.579'}
+{'loss': '3.952', 'grad_norm': '51.63', 'learning_rate': '3.898e-05', 'epoch': '1.611'}
+{'loss': '4.143', 'grad_norm': '87.06', 'learning_rate': '3.582e-05', 'epoch': '1.642'}
+{'loss': '4.341', 'grad_norm': '122.7', 'learning_rate': '3.266e-05', 'epoch': '1.674'}
+{'loss': '4.158', 'grad_norm': '68.19', 'learning_rate': '2.95e-05', 'epoch': '1.706'}
+{'loss': '4.13', 'grad_norm': '110.3', 'learning_rate': '2.634e-05', 'epoch': '1.737'}
+{'loss': '3.918', 'grad_norm': '86.45', 'learning_rate': '2.318e-05', 'epoch': '1.769'}
+{'loss': '4.065', 'grad_norm': '126.6', 'learning_rate': '2.003e-05', 'epoch': '1.8'}
+{'loss': '3.725', 'grad_norm': '106.7', 'learning_rate': '1.687e-05', 'epoch': '1.832'}
+{'loss': '4.286', 'grad_norm': '90.15', 'learning_rate': '1.371e-05', 'epoch': '1.864'}
+{'loss': '4.036', 'grad_norm': '113.4', 'learning_rate': '1.055e-05', 'epoch': '1.895'}
+{'loss': '4.117', 'grad_norm': '98.99', 'learning_rate': '7.391e-06', 'epoch': '1.927'}
+{'loss': '3.796', 'grad_norm': '107.8', 'learning_rate': '4.232e-06', 'epoch': '1.958'}
+{'loss': '4.285', 'grad_norm': '85.17', 'learning_rate': '1.074e-06', 'epoch': '1.99'}
+{'train_runtime': '4955', 'train_samples_per_second': '10.22', 'train_steps_per_second': '0.639', 'train_loss': '5.161', 'epoch': '2'}
+[2026-12-11 23:09:47]    trained 4955s
+[2026-12-11 23:15:13]    qwen15: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 23:15:13] == fold Fingerprinting (1 class(es)) | qwen15 | train=26,728 K=14 | H=201 ben=4,861 known=5,000
+  torch._check_is_size(blocksize)
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'loss': '23.03', 'grad_norm': '290.1', 'learning_rate': '0.0001971', 'epoch': '0.02993'}
+{'loss': '16.14', 'grad_norm': '215', 'learning_rate': '0.0001941', 'epoch': '0.05986'}
+{'loss': '9.558', 'grad_norm': '203', 'learning_rate': '0.0001911', 'epoch': '0.08979'}
+{'loss': '6.613', 'grad_norm': '221.9', 'learning_rate': '0.0001881', 'epoch': '0.1197'}
+{'loss': '5.929', 'grad_norm': '311', 'learning_rate': '0.0001851', 'epoch': '0.1497'}
+{'loss': '5.624', 'grad_norm': '158.7', 'learning_rate': '0.0001821', 'epoch': '0.1796'}
+{'loss': '5.189', 'grad_norm': '139.7', 'learning_rate': '0.0001791', 'epoch': '0.2095'}
+{'loss': '4.982', 'grad_norm': '141.9', 'learning_rate': '0.0001761', 'epoch': '0.2394'}
+{'loss': '5.764', 'grad_norm': '184.9', 'learning_rate': '0.0001731', 'epoch': '0.2694'}
+{'loss': '5.199', 'grad_norm': '185.6', 'learning_rate': '0.0001701', 'epoch': '0.2993'}
+{'loss': '5.449', 'grad_norm': '157.9', 'learning_rate': '0.0001671', 'epoch': '0.3292'}
+{'loss': '5.02', 'grad_norm': '71.23', 'learning_rate': '0.0001642', 'epoch': '0.3592'}
+{'loss': '5.084', 'grad_norm': '178.4', 'learning_rate': '0.0001612', 'epoch': '0.3891'}
+{'loss': '4.901', 'grad_norm': '138.3', 'learning_rate': '0.0001582', 'epoch': '0.419'}
+{'loss': '4.577', 'grad_norm': '155', 'learning_rate': '0.0001552', 'epoch': '0.449'}
+{'loss': '4.666', 'grad_norm': '183', 'learning_rate': '0.0001522', 'epoch': '0.4789'}
+{'loss': '4.614', 'grad_norm': '148.3', 'learning_rate': '0.0001492', 'epoch': '0.5088'}
+{'loss': '4.896', 'grad_norm': '140.1', 'learning_rate': '0.0001462', 'epoch': '0.5388'}
+{'loss': '4.382', 'grad_norm': '101', 'learning_rate': '0.0001432', 'epoch': '0.5687'}
+{'loss': '4.358', 'grad_norm': '126.1', 'learning_rate': '0.0001402', 'epoch': '0.5986'}
+{'loss': '4.275', 'grad_norm': '105.4', 'learning_rate': '0.0001372', 'epoch': '0.6286'}
+{'loss': '4.523', 'grad_norm': '112.9', 'learning_rate': '0.0001342', 'epoch': '0.6585'}
+{'loss': '4.782', 'grad_norm': '134.2', 'learning_rate': '0.0001312', 'epoch': '0.6884'}
+{'loss': '4.279', 'grad_norm': '183.8', 'learning_rate': '0.0001282', 'epoch': '0.7183'}
+{'loss': '4.764', 'grad_norm': '124.9', 'learning_rate': '0.0001253', 'epoch': '0.7483'}
+{'loss': '4.698', 'grad_norm': '180.3', 'learning_rate': '0.0001223', 'epoch': '0.7782'}
+{'loss': '4.442', 'grad_norm': '119.6', 'learning_rate': '0.0001193', 'epoch': '0.8081'}
+{'loss': '4.76', 'grad_norm': '153.6', 'learning_rate': '0.0001163', 'epoch': '0.8381'}
+{'loss': '4.076', 'grad_norm': '97.38', 'learning_rate': '0.0001133', 'epoch': '0.868'}
+{'loss': '4.1', 'grad_norm': '106.8', 'learning_rate': '0.0001103', 'epoch': '0.8979'}
+{'loss': '3.913', 'grad_norm': '57.09', 'learning_rate': '0.0001073', 'epoch': '0.9279'}
+{'loss': '4.144', 'grad_norm': '196.6', 'learning_rate': '0.0001043', 'epoch': '0.9578'}
+{'loss': '4.62', 'grad_norm': '126.6', 'learning_rate': '0.0001013', 'epoch': '0.9877'}
+{'loss': '4.246', 'grad_norm': '119.5', 'learning_rate': '9.832e-05', 'epoch': '1.017'}
+{'loss': '3.873', 'grad_norm': '83.83', 'learning_rate': '9.533e-05', 'epoch': '1.047'}
+{'loss': '4.281', 'grad_norm': '50.05', 'learning_rate': '9.234e-05', 'epoch': '1.077'}
+{'loss': '4.365', 'grad_norm': '120.3', 'learning_rate': '8.935e-05', 'epoch': '1.107'}
+{'loss': '4.308', 'grad_norm': '115.4', 'learning_rate': '8.636e-05', 'epoch': '1.137'}
+{'loss': '4.304', 'grad_norm': '39.36', 'learning_rate': '8.336e-05', 'epoch': '1.167'}
+{'loss': '4.269', 'grad_norm': '202.3', 'learning_rate': '8.037e-05', 'epoch': '1.197'}
+{'loss': '3.949', 'grad_norm': '134', 'learning_rate': '7.738e-05', 'epoch': '1.227'}
+{'loss': '3.91', 'grad_norm': '87.86', 'learning_rate': '7.439e-05', 'epoch': '1.257'}
+{'loss': '4.248', 'grad_norm': '91.68', 'learning_rate': '7.139e-05', 'epoch': '1.287'}
+{'loss': '3.921', 'grad_norm': '128.2', 'learning_rate': '6.84e-05', 'epoch': '1.317'}
+{'loss': '3.876', 'grad_norm': '147.4', 'learning_rate': '6.541e-05', 'epoch': '1.347'}
+{'loss': '3.811', 'grad_norm': '76.23', 'learning_rate': '6.242e-05', 'epoch': '1.377'}
+{'loss': '4.215', 'grad_norm': '142.1', 'learning_rate': '5.943e-05', 'epoch': '1.406'}
+{'loss': '3.987', 'grad_norm': '88.8', 'learning_rate': '5.643e-05', 'epoch': '1.436'}
+{'loss': '4.044', 'grad_norm': '108', 'learning_rate': '5.344e-05', 'epoch': '1.466'}
+{'loss': '3.893', 'grad_norm': '90.68', 'learning_rate': '5.045e-05', 'epoch': '1.496'}
+{'loss': '3.795', 'grad_norm': '172.5', 'learning_rate': '4.746e-05', 'epoch': '1.526'}
+{'loss': '3.713', 'grad_norm': '157.3', 'learning_rate': '4.446e-05', 'epoch': '1.556'}
+{'loss': '3.929', 'grad_norm': '119.8', 'learning_rate': '4.147e-05', 'epoch': '1.586'}
+{'loss': '3.747', 'grad_norm': '107', 'learning_rate': '3.848e-05', 'epoch': '1.616'}
+{'loss': '4.025', 'grad_norm': '98.09', 'learning_rate': '3.549e-05', 'epoch': '1.646'}
+{'loss': '4.102', 'grad_norm': '106.2', 'learning_rate': '3.25e-05', 'epoch': '1.676'}
+{'loss': '4.013', 'grad_norm': '42.24', 'learning_rate': '2.95e-05', 'epoch': '1.706'}
+{'loss': '3.608', 'grad_norm': '82.83', 'learning_rate': '2.651e-05', 'epoch': '1.736'}
+{'loss': '3.647', 'grad_norm': '105', 'learning_rate': '2.352e-05', 'epoch': '1.766'}
+{'loss': '4.055', 'grad_norm': '174.4', 'learning_rate': '2.053e-05', 'epoch': '1.796'}
+{'loss': '3.821', 'grad_norm': '121.2', 'learning_rate': '1.753e-05', 'epoch': '1.826'}
+{'loss': '3.587', 'grad_norm': '122.6', 'learning_rate': '1.454e-05', 'epoch': '1.855'}
+{'loss': '4.048', 'grad_norm': '117.3', 'learning_rate': '1.155e-05', 'epoch': '1.885'}
+{'loss': '3.932', 'grad_norm': '138', 'learning_rate': '8.558e-06', 'epoch': '1.915'}
+{'loss': '3.72', 'grad_norm': '125', 'learning_rate': '5.566e-06', 'epoch': '1.945'}
+{'loss': '3.723', 'grad_norm': '119.6', 'learning_rate': '2.573e-06', 'epoch': '1.975'}
+{'train_runtime': '5226', 'train_samples_per_second': '10.23', 'train_steps_per_second': '0.64', 'train_loss': '4.902', 'epoch': '2'}
+[2026-12-12 00:42:26]    trained 5226s
+[2026-12-12 00:46:53]    qwen15: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-12 00:46:53] == fold MITM (1 class(es)) | qwen15 | train=26,600 K=14 | H=243 ben=4,861 known=5,000
+  torch._check_is_size(blocksize)
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'loss': '23.58', 'grad_norm': '213.4', 'learning_rate': '0.0001971', 'epoch': '0.03008'}
+{'loss': '17.1', 'grad_norm': '295.8', 'learning_rate': '0.000194', 'epoch': '0.06015'}
+{'loss': '11.82', 'grad_norm': '184.9', 'learning_rate': '0.000191', 'epoch': '0.09023'}
+{'loss': '8.036', 'grad_norm': '123.7', 'learning_rate': '0.000188', 'epoch': '0.1203'}
+{'loss': '6.89', 'grad_norm': '161.7', 'learning_rate': '0.000185', 'epoch': '0.1504'}
+{'loss': '6.819', 'grad_norm': '143.4', 'learning_rate': '0.000182', 'epoch': '0.1805'}
+{'loss': '6.114', 'grad_norm': '138.8', 'learning_rate': '0.000179', 'epoch': '0.2105'}
+{'loss': '5.865', 'grad_norm': '180', 'learning_rate': '0.000176', 'epoch': '0.2406'}
+{'loss': '5.83', 'grad_norm': '129.5', 'learning_rate': '0.000173', 'epoch': '0.2707'}
+{'loss': '5.702', 'grad_norm': '137.6', 'learning_rate': '0.00017', 'epoch': '0.3008'}
+{'loss': '5.185', 'grad_norm': '144.6', 'learning_rate': '0.000167', 'epoch': '0.3308'}
+{'loss': '5.231', 'grad_norm': '294.5', 'learning_rate': '0.000164', 'epoch': '0.3609'}
+{'loss': '5.371', 'grad_norm': '100.1', 'learning_rate': '0.000161', 'epoch': '0.391'}
+{'loss': '5.358', 'grad_norm': '153.8', 'learning_rate': '0.000158', 'epoch': '0.4211'}
+{'loss': '5.283', 'grad_norm': '99.31', 'learning_rate': '0.000155', 'epoch': '0.4511'}
+{'loss': '4.721', 'grad_norm': '198.5', 'learning_rate': '0.000152', 'epoch': '0.4812'}
+{'loss': '4.992', 'grad_norm': '177.1', 'learning_rate': '0.0001489', 'epoch': '0.5113'}
+{'loss': '4.959', 'grad_norm': '158.4', 'learning_rate': '0.0001459', 'epoch': '0.5414'}
+{'loss': '4.664', 'grad_norm': '104.9', 'learning_rate': '0.0001429', 'epoch': '0.5714'}
+{'loss': '5.035', 'grad_norm': '132.1', 'learning_rate': '0.0001399', 'epoch': '0.6015'}
+{'loss': '4.74', 'grad_norm': '123.8', 'learning_rate': '0.0001369', 'epoch': '0.6316'}
+{'loss': '4.814', 'grad_norm': '112.3', 'learning_rate': '0.0001339', 'epoch': '0.6617'}
+{'loss': '4.841', 'grad_norm': '165.4', 'learning_rate': '0.0001309', 'epoch': '0.6917'}
+{'loss': '4.409', 'grad_norm': '134.9', 'learning_rate': '0.0001279', 'epoch': '0.7218'}
+{'loss': '4.609', 'grad_norm': '133.5', 'learning_rate': '0.0001249', 'epoch': '0.7519'}
+{'loss': '4.533', 'grad_norm': '118.5', 'learning_rate': '0.0001219', 'epoch': '0.782'}
+{'loss': '4.239', 'grad_norm': '189.1', 'learning_rate': '0.0001189', 'epoch': '0.812'}
+{'loss': '4.725', 'grad_norm': '126.2', 'learning_rate': '0.0001159', 'epoch': '0.8421'}
+{'loss': '4.535', 'grad_norm': '170.6', 'learning_rate': '0.0001129', 'epoch': '0.8722'}
+{'loss': '4.535', 'grad_norm': '73.8', 'learning_rate': '0.0001099', 'epoch': '0.9023'}
+{'loss': '4.51', 'grad_norm': '88.95', 'learning_rate': '0.0001069', 'epoch': '0.9323'}
+{'loss': '4.808', 'grad_norm': '61.12', 'learning_rate': '0.0001038', 'epoch': '0.9624'}
+{'loss': '4.111', 'grad_norm': '110.4', 'learning_rate': '0.0001008', 'epoch': '0.9925'}
+{'loss': '4.526', 'grad_norm': '102.1', 'learning_rate': '9.784e-05', 'epoch': '1.022'}
+{'loss': '4.393', 'grad_norm': '99.31', 'learning_rate': '9.483e-05', 'epoch': '1.052'}
+{'loss': '4.685', 'grad_norm': '123.3', 'learning_rate': '9.182e-05', 'epoch': '1.082'}
+{'loss': '4.166', 'grad_norm': '100.8', 'learning_rate': '8.882e-05', 'epoch': '1.112'}
+{'loss': '4.431', 'grad_norm': '98.8', 'learning_rate': '8.581e-05', 'epoch': '1.143'}
+{'loss': '4.293', 'grad_norm': '98.38', 'learning_rate': '8.28e-05', 'epoch': '1.173'}
+{'loss': '4.488', 'grad_norm': '54.68', 'learning_rate': '7.98e-05', 'epoch': '1.203'}
+{'loss': '4.524', 'grad_norm': '85.61', 'learning_rate': '7.679e-05', 'epoch': '1.233'}
+{'loss': '4.457', 'grad_norm': '94.67', 'learning_rate': '7.378e-05', 'epoch': '1.263'}
+{'loss': '4.438', 'grad_norm': '90.5', 'learning_rate': '7.078e-05', 'epoch': '1.293'}
+{'loss': '4.255', 'grad_norm': '103.1', 'learning_rate': '6.777e-05', 'epoch': '1.323'}
+{'loss': '4.79', 'grad_norm': '169.4', 'learning_rate': '6.476e-05', 'epoch': '1.353'}
+{'loss': '4.58', 'grad_norm': '95.19', 'learning_rate': '6.176e-05', 'epoch': '1.383'}
+{'loss': '4.034', 'grad_norm': '124.1', 'learning_rate': '5.875e-05', 'epoch': '1.413'}
+{'loss': '4.356', 'grad_norm': '66.35', 'learning_rate': '5.574e-05', 'epoch': '1.443'}
+{'loss': '4.105', 'grad_norm': '145.5', 'learning_rate': '5.274e-05', 'epoch': '1.473'}
+{'loss': '4.451', 'grad_norm': '117.2', 'learning_rate': '4.973e-05', 'epoch': '1.503'}
+{'loss': '4.233', 'grad_norm': '48.53', 'learning_rate': '4.672e-05', 'epoch': '1.534'}
+{'loss': '4.029', 'grad_norm': '110.5', 'learning_rate': '4.372e-05', 'epoch': '1.564'}
+{'loss': '4.336', 'grad_norm': '110.7', 'learning_rate': '4.071e-05', 'epoch': '1.594'}
+{'loss': '4.435', 'grad_norm': '88.35', 'learning_rate': '3.77e-05', 'epoch': '1.624'}
+{'loss': '4.013', 'grad_norm': '68.79', 'learning_rate': '3.47e-05', 'epoch': '1.654'}
+{'loss': '4.323', 'grad_norm': '119.9', 'learning_rate': '3.169e-05', 'epoch': '1.684'}
+{'loss': '4.043', 'grad_norm': '123', 'learning_rate': '2.868e-05', 'epoch': '1.714'}
+{'loss': '4.414', 'grad_norm': '104.5', 'learning_rate': '2.568e-05', 'epoch': '1.744'}
+{'loss': '4.35', 'grad_norm': '76.15', 'learning_rate': '2.267e-05', 'epoch': '1.774'}
+{'loss': '4.316', 'grad_norm': '123', 'learning_rate': '1.966e-05', 'epoch': '1.804'}
+{'loss': '4.026', 'grad_norm': '127.8', 'learning_rate': '1.666e-05', 'epoch': '1.834'}
+{'loss': '4.025', 'grad_norm': '166.5', 'learning_rate': '1.365e-05', 'epoch': '1.864'}
+{'loss': '4.14', 'grad_norm': '66.44', 'learning_rate': '1.064e-05', 'epoch': '1.894'}
+{'loss': '3.819', 'grad_norm': '84.38', 'learning_rate': '7.637e-06', 'epoch': '1.925'}
+{'loss': '4.376', 'grad_norm': '96.84', 'learning_rate': '4.63e-06', 'epoch': '1.955'}
+{'loss': '4.181', 'grad_norm': '94.45', 'learning_rate': '1.624e-06', 'epoch': '1.985'}
+{'train_runtime': '5205', 'train_samples_per_second': '10.22', 'train_steps_per_second': '0.639', 'train_loss': '5.296', 'epoch': '2'}
+[2026-12-12 02:13:42]    trained 5205s
+[2026-12-12 02:18:10]    qwen15: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-12 02:18:11] SUMMARY {"mlp": {"n_folds": 14, "unseen_recall": {"mean": 1.0, "min": 1.0, "n": 14}, "benign_fpr": {"mean": 0.0001, "min": 0.0, "n": 14}, "known_recall": {"mean": 1.0, "min": 1.0, "n": 14}, "auroc_unseen": {"mean": 1.0, "min": 0.9998, "n": 14}, "unseen_recall_at_fpr0.01_roc": {"mean": 1.0, "min": 1.0, "n": 14}, "unseen_recall_at_fpr0.05_roc": {"mean": 1.0, "min": 1.0, "n": 14}, "unseen_recall_at_fpr0.01_val": {"mean": 1.0, "min": 1.0, "n": 14}, "unseen_recall_at_fpr0.05_val": {"mean": 1.0, "min": 1.0, "n": 14}}, "modernbert": {"n_folds": 14, "unseen_recall": {"mean": 1.0, "min": 1.0, "n": 14}, "benign_fpr": {"mean": 0.0006, "min": 0.0, "n": 14}, "known_recall": {"mean": 1.0, "min": 1.0, "n": 14}, "auroc_unseen": {"mean": 0.9997, "min": 0.9955, "n": 14}, "unseen_recall_at_fpr0.01_roc": {"mean": 1.0, "min": 1.0, "n": 14}, "unseen_recall_at_fpr0.05_roc": {"mean": 1.0, "min": 1.0, "n": 14}, "unseen_recall_at_fpr0.01_val": {"mean": 1.0, "min": 1.0, "n": 14}, "unseen_recall_at_fpr0.05_val": {"mean": 1.0, "min": 1.0, "n": 14}}, "qwen15": {"n_folds": 11, "unseen_recall": {"mean": 1.0, "min": 1.0, "n": 11}, "benign_fpr": {"mean": 0.0, "min": 0.0, "n": 11}, "known_recall": {"mean": 1.0, "min": 1.0, "n": 11}, "auroc_unseen": {"mean": 1.0, "min": 1.0, "n": 11}, "unseen_recall_at_fpr0.01_roc": {"mean": 1.0, "min": 1.0, "n": 11}, "unseen_recall_at_fpr0.05_roc": {"mean": 1.0, "min": 1.0, "n": 11}, "unseen_recall_at_fpr0.01_val": {"mean": 1.0, "min": 1.0, "n": 11}, "unseen_recall_at_fpr0.05_val": {"
+-> /home/workspace/quell-edge-llm-ids/results/v5/generalization_edge_iiotset.json | DONE
+=== 2026-12-12 02:18:12 [0] rob:ciciot
+[2026-12-12 02:18:14] ciciot2023 s42: 45 features (45 numeric perturbed) | noise rows=3,173 (device) | evasion: 800 attack records x 20 tries @ eps=0.3 | variants=['unconstrained', 'format']
+[2026-12-12 02:18:14] detectors available: {'rf': True, 'xgb': True, 'mlp': True, 'modernbert': True, 'qwen15': True}
+[2026-12-12 02:18:14] inferences per detector: 61,357
+[2026-12-12 02:18:14] == rf
+[2026-12-12 02:18:17]   rf noise[unconstrained] macroF1=[0.8092, 0.3325, 0.2991, 0.2158, 0.1349]
+[2026-12-12 02:18:17]   rf noise[format] macroF1=[0.8092, 0.3325, 0.2991, 0.2158, 0.1349]
+[2026-12-12 02:18:18]   rf evasion[unconstrained] {'n_attack_records': 800, 'n_excluded_clean_benign': 0, 'n_evaluated': 800, 'n_evaded': 1, 'evasion_rate': 0.0013, 'wilson95': [0.0002, 0.007], 'mean_tries_to_evade': 6.0, 'v4_definition_rate_incl_already_benign': 0.0013}
+[2026-12-12 02:18:19]   rf evasion[format] {'n_attack_records': 800, 'n_excluded_clean_benign': 0, 'n_evaluated': 800, 'n_evaded': 1, 'evasion_rate': 0.0013, 'wilson95': [0.0002, 0.007], 'mean_tries_to_evade': 6.0, 'v4_definition_rate_incl_already_benign': 0.0013}
+[2026-12-12 02:18:19] == xgb
+[2026-12-12 02:18:20]   xgb noise[unconstrained] macroF1=[0.7903, 0.194, 0.181, 0.1346, 0.0928]
+[2026-12-12 02:18:21]   xgb noise[format] macroF1=[0.7903, 0.2473, 0.2334, 0.1801, 0.1206]
+[2026-12-12 02:18:22]   xgb evasion[unconstrained] {'n_attack_records': 800, 'n_excluded_clean_benign': 0, 'n_evaluated': 800, 'n_evaded': 13, 'evasion_rate': 0.0163, 'wilson95': [0.0095, 0.0276], 'mean_tries_to_evade': 8.0, 'v4_definition_rate_incl_already_benign': 0.0163}
+[2026-12-12 02:18:23]   xgb evasion[format] {'n_attack_records': 800, 'n_excluded_clean_benign': 0, 'n_evaluated': 800, 'n_evaded': 7, 'evasion_rate': 0.0088, 'wilson95': [0.0042, 0.018], 'mean_tries_to_evade': 8.0, 'v4_definition_rate_incl_already_benign': 0.0088}
+[2026-12-12 02:18:23] == mlp
+[2026-12-12 02:18:23]   mlp noise[unconstrained] macroF1=[0.6013, 0.5477, 0.4731, 0.3488, 0.1722]
+[2026-12-12 02:18:23]   mlp noise[format] macroF1=[0.6013, 0.5449, 0.486, 0.3857, 0.1784]
+[2026-12-12 02:18:23]   mlp evasion[unconstrained] {'n_attack_records': 800, 'n_excluded_clean_benign': 0, 'n_evaluated': 800, 'n_evaded': 7, 'evasion_rate': 0.0088, 'wilson95': [0.0042, 0.018], 'mean_tries_to_evade': 6.14, 'v4_definition_rate_incl_already_benign': 0.0088}
+[2026-12-12 02:18:23]   mlp evasion[format] {'n_attack_records': 800, 'n_excluded_clean_benign': 0, 'n_evaluated': 800, 'n_evaded': 4, 'evasion_rate': 0.005, 'wilson95': [0.0019, 0.0128], 'mean_tries_to_evade': 5.75, 'v4_definition_rate_incl_already_benign': 0.005}
+[2026-12-12 02:18:23] == modernbert
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[2026-12-12 02:19:21]   modernbert noise[unconstrained] macroF1=[0.8231, 0.0356, 0.0163, 0.0175, 0.0087]
+[2026-12-12 02:20:05]   modernbert noise[format] macroF1=[0.8231, 0.113, 0.104, 0.0953, 0.0696]
+[2026-12-12 02:21:05]   modernbert evasion[unconstrained] {'n_attack_records': 800, 'n_excluded_clean_benign': 1, 'n_evaluated': 799, 'n_evaded': 3, 'evasion_rate': 0.0038, 'wilson95': [0.0013, 0.011], 'mean_tries_to_evade': 11.33, 'v4_definition_rate_incl_already_benign': 0.005}
+[2026-12-12 02:22:00]   modernbert evasion[format] {'n_attack_records': 800, 'n_excluded_clean_benign': 1, 'n_evaluated': 799, 'n_evaded': 6, 'evasion_rate': 0.0075, 'wilson95': [0.0034, 0.0163], 'mean_tries_to_evade': 10.83, 'v4_definition_rate_incl_already_benign': 0.0088}
+[2026-12-12 02:22:00] == qwen15
+Traceback (most recent call last):
+  File "/home/workspace/quell-edge-llm-ids/scripts/35_v5_robustness.py", line 163, in <module>
+    L.log(f"== {det}"); run(det)
+                        ~~~^^^^^
+  File "/home/workspace/quell-edge-llm-ids/scripts/35_v5_robustness.py", line 108, in run
+    m = L.LLMDet(DS, det, SEED); kind = "llm"
+  File "/home/workspace/quell-edge-llm-ids/scripts/quell_v5_lib.py", line 159, in __init__
+    from qlora_merge import load_nf4_base
+ModuleNotFoundError: No module named 'qlora_merge'
+!!! FAILED: rob:ciciot
+=== 2026-12-12 02:22:02 [0] rob:nbaiot
+[2026-12-12 02:22:05] nbaiot s42: 115 features (115 numeric perturbed) | noise rows=3,003 (device) | evasion: 800 attack records x 20 tries @ eps=0.3 | variants=['unconstrained', 'format']
+[2026-12-12 02:22:05] detectors available: {'rf': True, 'xgb': True, 'mlp': True, 'modernbert': True, 'qwen15': True}
+[2026-12-12 02:22:05] inferences per detector: 59,827
+[2026-12-12 02:22:07] == rf
+[2026-12-12 02:22:07]   rf noise[unconstrained] macroF1=[0.9944, 0.4879, 0.3455, 0.2773, 0.2213]
+[2026-12-12 02:22:08]   rf noise[format] macroF1=[0.9944, 0.4879, 0.3455, 0.2773, 0.2213]
+[2026-12-12 02:22:08]   rf evasion[unconstrained] {'n_attack_records': 800, 'n_excluded_clean_benign': 2, 'n_evaluated': 798, 'n_evaded': 292, 'evasion_rate': 0.3659, 'wilson95': [0.3332, 0.3999], 'mean_tries_to_evade': 2.1, 'v4_definition_rate_incl_already_benign': 0.3675}
+[2026-12-12 02:22:08]   rf evasion[format] {'n_attack_records': 800, 'n_excluded_clean_benign': 2, 'n_evaluated': 798, 'n_evaded': 292, 'evasion_rate': 0.3659, 'wilson95': [0.3332, 0.3999], 'mean_tries_to_evade': 2.1, 'v4_definition_rate_incl_already_benign': 0.3675}
+[2026-12-12 02:22:08] == xgb
+[2026-12-12 02:22:09]   xgb noise[unconstrained] macroF1=[0.995, 0.3879, 0.3198, 0.2938, 0.244]
+[2026-12-12 02:22:09]   xgb noise[format] macroF1=[0.995, 0.3879, 0.3198, 0.2938, 0.244]
+[2026-12-12 02:22:09]   xgb evasion[unconstrained] {'n_attack_records': 800, 'n_excluded_clean_benign': 1, 'n_evaluated': 799, 'n_evaded': 535, 'evasion_rate': 0.6696, 'wilson95': [0.6362, 0.7013], 'mean_tries_to_evade': 4.04, 'v4_definition_rate_incl_already_benign': 0.67}
+[2026-12-12 02:22:10]   xgb evasion[format] {'n_attack_records': 800, 'n_excluded_clean_benign': 1, 'n_evaluated': 799, 'n_evaded': 535, 'evasion_rate': 0.6696, 'wilson95': [0.6362, 0.7013], 'mean_tries_to_evade': 4.04, 'v4_definition_rate_incl_already_benign': 0.67}
+[2026-12-12 02:22:10] == mlp
+[2026-12-12 02:22:10]   mlp noise[unconstrained] macroF1=[0.8524, 0.7964, 0.6466, 0.5185, 0.3787]
+[2026-12-12 02:22:10]   mlp noise[format] macroF1=[0.8524, 0.7557, 0.6638, 0.5458, 0.3246]
+[2026-12-12 02:22:10]   mlp evasion[unconstrained] {'n_attack_records': 800, 'n_excluded_clean_benign': 1, 'n_evaluated': 799, 'n_evaded': 0, 'evasion_rate': 0.0, 'wilson95': [0.0, 0.0048], 'mean_tries_to_evade': None, 'v4_definition_rate_incl_already_benign': 0.0013}
+[2026-12-12 02:22:10]   mlp evasion[format] {'n_attack_records': 800, 'n_excluded_clean_benign': 1, 'n_evaluated': 799, 'n_evaded': 3, 'evasion_rate': 0.0038, 'wilson95': [0.0013, 0.011], 'mean_tries_to_evade': 2.33, 'v4_definition_rate_incl_already_benign': 0.005}
+[2026-12-12 02:22:10] == modernbert
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[2026-12-12 02:26:58]   modernbert noise[unconstrained] macroF1=[0.9922, 0.055, 0.0286, 0.0277, 0.0313]
+[2026-12-12 02:31:00]   modernbert noise[format] macroF1=[0.9922, 0.0435, 0.0324, 0.034, 0.034]
+[2026-12-12 02:36:18]   modernbert evasion[unconstrained] {'n_attack_records': 800, 'n_excluded_clean_benign': 2, 'n_evaluated': 798, 'n_evaded': 798, 'evasion_rate': 1.0, 'wilson95': [0.9952, 1.0], 'mean_tries_to_evade': 1.02, 'v4_definition_rate_incl_already_benign': 1.0}
+[2026-12-12 02:41:40]   modernbert evasion[format] {'n_attack_records': 800, 'n_excluded_clean_benign': 2, 'n_evaluated': 798, 'n_evaded': 798, 'evasion_rate': 1.0, 'wilson95': [0.9952, 1.0], 'mean_tries_to_evade': 1.0, 'v4_definition_rate_incl_already_benign': 1.0}
+[2026-12-12 02:41:40] == qwen15
+Traceback (most recent call last):
+  File "/home/workspace/quell-edge-llm-ids/scripts/35_v5_robustness.py", line 163, in <module>
+    L.log(f"== {det}"); run(det)
+                        ~~~^^^^^
+  File "/home/workspace/quell-edge-llm-ids/scripts/35_v5_robustness.py", line 108, in run
+    m = L.LLMDet(DS, det, SEED); kind = "llm"
+  File "/home/workspace/quell-edge-llm-ids/scripts/quell_v5_lib.py", line 159, in __init__
+    from qlora_merge import load_nf4_base
+ModuleNotFoundError: No module named 'qlora_merge'
+!!! FAILED: rob:nbaiot
+=== 2026-12-12 02:41:42 [0] gen:nbaiot-qwen
+[2026-12-12 02:41:44] nbaiot: 115 features | holdout=family | 2 folds, selected 1 | dets=['qwen15'] | train_s42=22,000 eval=59,999 val-benign=2,000
+  [ 0] * gafgyt                     train=12,000 K= 6 H=5,000 ben=5,000 known=5,000 steps/LLM-run=1,500 pending=['qwen15']
+  [ 1]   mirai                      train=12,000 K= 6 H=5,000 ben=5,000 known=5,000 steps/LLM-run=1,500 pending=['qwen15']
+[2026-12-12 02:41:47] == fold gafgyt (5 class(es)) | qwen15 | train=12,000 K=6 | H=5,000 ben=5,000 known=5,000
+[2026-12-12 02:41:47] serializing 83,999 records
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  torch._check_is_size(blocksize)
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+=== skip export:edge (QUELL_SKIP)
+=== 2026-12-12 05:50:51 [0] rob:edge
+[2026-12-12 05:50:52] edge_iiotset s42: 41 features (34 numeric perturbed) | noise rows=3,002 (device) | evasion: 800 attack records x 20 tries @ eps=0.3 | variants=['unconstrained', 'format']
+[2026-12-12 05:50:52] detectors available: {'rf': True, 'xgb': True, 'mlp': True, 'modernbert': True, 'qwen15': True}
+[2026-12-12 05:50:52] inferences per detector: 59,818
+[2026-12-12 05:50:52] rf done, skip
+[2026-12-12 05:50:52] xgb done, skip
+[2026-12-12 05:50:52] mlp done, skip
+[2026-12-12 05:50:52] modernbert done, skip
+[2026-12-12 05:50:52] == qwen15
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  torch._check_is_size(blocksize)
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+[2026-12-12 05:55:42]   qwen15 evasion[format] {'n_attack_records': 800, 'n_excluded_clean_benign': 0, 'n_evaluated': 800, 'n_evaded': 88, 'evasion_rate': 0.11, 'wilson95': [0.0902, 0.1336], 'mean_tries_to_evade': 8.88, 'v4_definition_rate_incl_already_benign': 0.11}
+[2026-12-12 05:55:42] -> /home/workspace/quell-edge-llm-ids/results/v5/robustness_edge_iiotset_s42.json | DONE
+=== 2026-12-12 05:55:43 [0] hsj:edge-qwen
+[2026-12-12 05:55:44] edge_iiotset s42: controllable=9 ['tcp.len', 'icmp.checksum', 'icmp.seq_le', 'http.content_length', 'udp.time_delta', 'mqtt.len', 'mqtt.topic_len', 'mbtcp.len', 'mbtcp.trans_id'] | zero-sigma (fixed): ['mbtcp.len', 'mbtcp.trans_id']
+[2026-12-12 05:55:44] attack records: 300 (classical) / 100 (LLM, encoder) | budgets [0.1, 0.3, 1.0] sigma (L-inf) | HSJ {'max_iter': 20, 'max_eval': 300, 'init_eval': 100, 'init_size': 200} | timeout 300s | benign training records for the start: 2,000
+[2026-12-12 05:55:44] approx. gradient-estimation queries per record: 5,227 (+ binary/step searches, start search 200)
+[2026-12-12 05:55:45] == qwen15|n100_it20_ev300_ie100_is200: 100 records, 0 already in edge_iiotset_s42_qwen15_n100_it20_ev300_ie100_is200.jsonl
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  torch._check_is_size(blocksize)
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+[2026-12-12 05:57:15]    qwen15 10/100 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=10 timeouts=0 med.q=251 | 86s
+[2026-12-12 05:59:18]    qwen15 20/100 | b0.1=0.05 b0.3=0.05 b1.0=0.05 | no-start=19 timeouts=0 med.q=251 | 209s
+[2026-12-12 06:02:10]    qwen15 30/100 | b0.1=0.0667 b0.3=0.1333 b1.0=0.1333 | no-start=26 timeouts=0 med.q=251 | 381s
+[2026-12-12 06:03:35]    qwen15 40/100 | b0.1=0.05 b0.3=0.1 b1.0=0.1 | no-start=36 timeouts=0 med.q=251 | 466s
+[2026-12-12 06:04:58]    qwen15 50/100 | b0.1=0.04 b0.3=0.08 b1.0=0.08 | no-start=46 timeouts=0 med.q=251 | 548s
+[2026-12-12 06:06:20]    qwen15 60/100 | b0.1=0.0333 b0.3=0.0667 b1.0=0.0667 | no-start=56 timeouts=0 med.q=251 | 630s
+[2026-12-12 06:07:44]    qwen15 70/100 | b0.1=0.0286 b0.3=0.0571 b1.0=0.0571 | no-start=66 timeouts=0 med.q=251 | 715s
+[2026-12-12 06:09:08]    qwen15 80/100 | b0.1=0.025 b0.3=0.05 b1.0=0.05 | no-start=76 timeouts=0 med.q=251 | 798s
+[2026-12-12 06:11:40]    qwen15 90/100 | b0.1=0.0444 b0.3=0.0778 b1.0=0.0778 | no-start=83 timeouts=0 med.q=251 | 951s
+[2026-12-12 06:14:27]    qwen15 100/100 | b0.1=0.06 b0.3=0.09 b1.0=0.1 | no-start=90 timeouts=0 med.q=251 | 1117s
+[2026-12-12 06:14:27] qwen15|n100_it20_ev300_ie100_is200: {"0.1": {"k": 6, "n": 100, "rate": 0.06, "wilson95": [0.0278, 0.1248]}, "0.3": {"k": 9, "n": 100, "rate": 0.09, "wilson95": [0.0481, 0.1623]}, "1.0": {"k": 10, "n": 100, "rate": 0.1, "wilson95": [0.0552, 0.1744]}}
+[2026-12-12 06:14:27] -> /home/workspace/quell-edge-llm-ids/results/v5/hsj_edge_iiotset_s42.json | DONE
+=== 2026-12-12 06:14:28 [0] gen:edge-qwen-a
+[2026-12-12 06:14:29] edge_iiotset: 41 features | holdout=class | 14 folds, selected 7 | dets=['qwen15'] | train_s42=27,328 eval=31,567 val-benign=2,000
+  [ 0] * Backdoor                   train=25,328 K=14 H=2,039 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=[]
+  [ 1] * DDoS_HTTP                  train=25,328 K=14 H=2,113 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=[]
+  [ 2] * DDoS_ICMP                  train=25,328 K=14 H=2,818 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=[]
+  [ 3] * DDoS_TCP                   train=25,328 K=14 H=2,050 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=[]
+  [ 4] * DDoS_UDP                   train=25,328 K=14 H=2,900 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=[]
+  [ 5] * Fingerprinting             train=26,728 K=14 H=  201 ben=4,861 known=5,000 steps/LLM-run=3,342 pending=[]
+  [ 6] * MITM                       train=26,600 K=14 H=  243 ben=4,861 known=5,000 steps/LLM-run=3,326 pending=[]
+  [ 7]   Password                   train=25,328 K=14 H=1,998 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=[]
+  [ 8]   Port_Scanning              train=25,328 K=14 H=2,015 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=[]
+  [ 9]   Ransomware                 train=25,328 K=14 H=2,185 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=[]
+  [10]   SQL_injection              train=25,328 K=14 H=2,063 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=[]
+  [11]   Uploading                  train=25,328 K=14 H=2,054 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=[]
+  [12]   Vulnerability_scanner      train=25,328 K=14 H=2,016 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=[]
+  [13]   XSS                        train=25,328 K=14 H=2,011 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=['qwen15']
+[2026-12-12 06:14:29] Backdoor/qwen15 done, skip
+[2026-12-12 06:14:29] DDoS_HTTP/qwen15 done, skip
+[2026-12-12 06:14:29] DDoS_ICMP/qwen15 done, skip
+[2026-12-12 06:14:29] DDoS_TCP/qwen15 done, skip
+[2026-12-12 06:14:29] DDoS_UDP/qwen15 done, skip
+[2026-12-12 06:14:29] Fingerprinting/qwen15 done, skip
+[2026-12-12 06:14:29] MITM/qwen15 done, skip
+[2026-12-12 06:14:29] SUMMARY {"mlp": {"n_folds": 14, "unseen_recall": {"mean": 1.0, "min": 1.0, "n": 14}, "benign_fpr": {"mean": 0.0001, "min": 0.0, "n": 14}, "known_recall": {"mean": 1.0, "min": 1.0, "n": 14}, "auroc_unseen": {"mean": 1.0, "min": 0.9998, "n": 14}, "unseen_recall_at_fpr0.01_roc": {"mean": 1.0, "min": 1.0, "n": 14}, "unseen_recall_at_fpr0.05_roc": {"mean": 1.0, "min": 1.0, "n": 14}, "unseen_recall_at_fpr0.01_val": {"mean": 1.0, "min": 1.0, "n": 14}, "unseen_recall_at_fpr0.05_val": {"mean": 1.0, "min": 1.0, "n": 14}}, "modernbert": {"n_folds": 14, "unseen_recall": {"mean": 1.0, "min": 1.0, "n": 14}, "benign_fpr": {"mean": 0.0006, "min": 0.0, "n": 14}, "known_recall": {"mean": 1.0, "min": 1.0, "n": 14}, "auroc_unseen": {"mean": 0.9997, "min": 0.9955, "n": 14}, "unseen_recall_at_fpr0.01_roc": {"mean": 1.0, "min": 1.0, "n": 14}, "unseen_recall_at_fpr0.05_roc": {"mean": 1.0, "min": 1.0, "n": 14}, "unseen_recall_at_fpr0.01_val": {"mean": 1.0, "min": 1.0, "n": 14}, "unseen_recall_at_fpr0.05_val": {"mean": 1.0, "min": 1.0, "n": 14}}, "qwen15": {"n_folds": 13, "unseen_recall": {"mean": 1.0, "min": 1.0, "n": 13}, "benign_fpr": {"mean": 0.0, "min": 0.0, "n": 13}, "known_recall": {"mean": 1.0, "min": 1.0, "n": 13}, "auroc_unseen": {"mean": 1.0, "min": 1.0, "n": 13}, "unseen_recall_at_fpr0.01_roc": {"mean": 1.0, "min": 1.0, "n": 13}, "unseen_recall_at_fpr0.05_roc": {"mean": 1.0, "min": 1.0, "n": 13}, "unseen_recall_at_fpr0.01_val": {"mean": 1.0, "min": 1.0, "n": 13}, "unseen_recall_at_fpr0.05_val": {"
+-> /home/workspace/quell-edge-llm-ids/results/v5/generalization_edge_iiotset.json | DONE
+=== 2026-12-12 06:14:29 [0] rob:ciciot
+[2026-12-12 06:14:31] ciciot2023 s42: 45 features (45 numeric perturbed) | noise rows=3,173 (device) | evasion: 800 attack records x 20 tries @ eps=0.3 | variants=['unconstrained', 'format']
+[2026-12-12 06:14:31] detectors available: {'rf': True, 'xgb': True, 'mlp': True, 'modernbert': True, 'qwen15': True}
+[2026-12-12 06:14:31] inferences per detector: 61,357
+[2026-12-12 06:14:32] rf done, skip
+[2026-12-12 06:14:32] xgb done, skip
+[2026-12-12 06:14:32] mlp done, skip
+[2026-12-12 06:14:32] modernbert done, skip
+[2026-12-12 06:14:32] == qwen15
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  torch._check_is_size(blocksize)
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+[2026-12-12 06:19:16]   qwen15 noise[unconstrained] macroF1=[0.8243, 0.0205, 0.0155, 0.0114, 0.0079]
+[2026-12-12 06:22:58]   qwen15 noise[format] macroF1=[0.8243, 0.1724, 0.1525, 0.1304, 0.0975]
+[2026-12-12 06:27:58]   qwen15 evasion[unconstrained] {'n_attack_records': 800, 'n_excluded_clean_benign': 1, 'n_evaluated': 799, 'n_evaded': 136, 'evasion_rate': 0.1702, 'wilson95': [0.1457, 0.1978], 'mean_tries_to_evade': 9.74, 'v4_definition_rate_incl_already_benign': 0.1713}
+[2026-12-12 06:32:43]   qwen15 evasion[format] {'n_attack_records': 800, 'n_excluded_clean_benign': 1, 'n_evaluated': 799, 'n_evaded': 137, 'evasion_rate': 0.1715, 'wilson95': [0.1469, 0.1992], 'mean_tries_to_evade': 9.76, 'v4_definition_rate_incl_already_benign': 0.1725}
+[2026-12-12 06:32:44] -> /home/workspace/quell-edge-llm-ids/results/v5/robustness_ciciot2023_s42.json | DONE
+=== 2026-12-12 06:32:45 [0] rob:nbaiot
+[2026-12-12 06:32:48] nbaiot s42: 115 features (115 numeric perturbed) | noise rows=3,003 (device) | evasion: 800 attack records x 20 tries @ eps=0.3 | variants=['unconstrained', 'format']
+[2026-12-12 06:32:48] detectors available: {'rf': True, 'xgb': True, 'mlp': True, 'modernbert': True, 'qwen15': True}
+[2026-12-12 06:32:48] inferences per detector: 59,827
+[2026-12-12 06:32:50] rf done, skip
+[2026-12-12 06:32:50] xgb done, skip
+[2026-12-12 06:32:50] mlp done, skip
+[2026-12-12 06:32:50] modernbert done, skip
+[2026-12-12 06:32:50] == qwen15
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  torch._check_is_size(blocksize)
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+[2026-12-12 06:51:47]   qwen15 noise[unconstrained] macroF1=[0.994, 0.0247, 0.0313, 0.0265, 0.0247]
+[2026-12-12 07:08:27]   qwen15 noise[format] macroF1=[0.994, 0.074, 0.0534, 0.0414, 0.0401]
+[2026-12-12 07:29:40]   qwen15 evasion[unconstrained] {'n_attack_records': 800, 'n_excluded_clean_benign': 1, 'n_evaluated': 799, 'n_evaded': 799, 'evasion_rate': 1.0, 'wilson95': [0.9952, 1.0], 'mean_tries_to_evade': 1.01, 'v4_definition_rate_incl_already_benign': 1.0}
+[2026-12-12 07:51:46]   qwen15 evasion[format] {'n_attack_records': 800, 'n_excluded_clean_benign': 1, 'n_evaluated': 799, 'n_evaded': 799, 'evasion_rate': 1.0, 'wilson95': [0.9952, 1.0], 'mean_tries_to_evade': 1.05, 'v4_definition_rate_incl_already_benign': 1.0}
+[2026-12-12 07:51:46] -> /home/workspace/quell-edge-llm-ids/results/v5/robustness_nbaiot_s42.json | DONE
+=== 2026-12-12 07:51:48 [0] gen:nbaiot-qwen
+[2026-12-12 07:51:50] nbaiot: 115 features | holdout=family | 2 folds, selected 1 | dets=['qwen15'] | train_s42=22,000 eval=59,999 val-benign=2,000
+  [ 0] * gafgyt                     train=12,000 K= 6 H=5,000 ben=5,000 known=5,000 steps/LLM-run=1,500 pending=['qwen15']
+  [ 1]   mirai                      train=12,000 K= 6 H=5,000 ben=5,000 known=5,000 steps/LLM-run=1,500 pending=['qwen15']
+[2026-12-12 07:51:53] == fold gafgyt (5 class(es)) | qwen15 | train=12,000 K=6 | H=5,000 ben=5,000 known=5,000
+[2026-12-12 07:51:53] serializing 83,999 records
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  torch._check_is_size(blocksize)
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'loss': '0.005231', 'grad_norm': '0.000243', 'learning_rate': '3.347e-05', 'epoch': '1.667'}
+{'loss': '0.06288', 'grad_norm': '0.186', 'learning_rate': '2.68e-05', 'epoch': '1.733'}
+{'loss': '0.2714', 'grad_norm': '0.003483', 'learning_rate': '2.013e-05', 'epoch': '1.8'}
+{'loss': '0.03825', 'grad_norm': '0.0003877', 'learning_rate': '1.347e-05', 'epoch': '1.867'}
+{'loss': '0.06654', 'grad_norm': '0.00157', 'learning_rate': '6.8e-06', 'epoch': '1.933'}
+{'loss': '0.3733', 'grad_norm': '0.06759', 'learning_rate': '1.333e-07', 'epoch': '2'}
+{'train_runtime': '2350', 'train_samples_per_second': '10.21', 'train_steps_per_second': '0.638', 'train_loss': '0.02725', 'epoch': '2'}
+[2026-12-12 08:31:24]    trained 2350s
+[2026-12-12 08:58:49]    qwen15: unseen_recall=0.3472 fpr=0.0004 known=0.9998 AUROC=0.999 R@1%=0.9974 R@5%=0.9988
+[2026-12-12 08:58:49] SUMMARY {"mlp": {"n_folds": 2, "unseen_recall": {"mean": 0.5584, "min": 0.3178, "n": 2}, "benign_fpr": {"mean": 0.0109, "min": 0.007, "n": 2}, "known_recall": {"mean": 0.9996, "min": 0.9992, "n": 2}, "auroc_unseen": {"mean": 0.9345, "min": 0.883, "n": 2}, "unseen_recall_at_fpr0.01_roc": {"mean": 0.4093, "min": 0.0, "n": 2}, "unseen_recall_at_fpr0.05_roc": {"mean": 0.9308, "min": 0.863, "n": 2}, "unseen_recall_at_fpr0.01_val": {"mean": 0.8355, "min": 0.7002, "n": 2}, "unseen_recall_at_fpr0.05_val": {"mean": 0.9091, "min": 0.8196, "n": 2}}, "qwen15": {"n_folds": 1, "unseen_recall": {"mean": 0.3472, "min": 0.3472, "n": 1}, "benign_fpr": {"mean": 0.0004, "min": 0.0004, "n": 1}, "known_recall": {"mean": 0.9998, "min": 0.9998, "n": 1}, "auroc_unseen": {"mean": 0.999, "min": 0.999, "n": 1}, "unseen_recall_at_fpr0.01_roc": {"mean": 0.9974, "min": 0.9974, "n": 1}, "unseen_recall_at_fpr0.05_roc": {"mean": 0.9988, "min": 0.9988, "n": 1}, "unseen_recall_at_fpr0.01_val": {"mean": 0.9956, "min": 0.9956, "n": 1}, "unseen_recall_at_fpr0.05_val": {"mean": 0.9992, "min": 0.9992, "n": 1}}, "rf": {"n_folds": 2, "unseen_recall": {"mean": 0.6671, "min": 0.3344, "n": 2}, "benign_fpr": {"mean": 0.0015, "min": 0.0014, "n": 2}, "known_recall": {"mean": 0.9993, "min": 0.9986, "n": 2}, "auroc_unseen": {"mean": 0.9991, "min": 0.9982, "n": 2}, "unseen_recall_at_fpr0.01_roc": {"mean": 0.9997, "min": 0.9996, "n": 2}, "unseen_recall_at_fpr0.05_roc": {"mean": 0.9998, "min": 0.9996, "n": 2}, "unseen_recall_at_fpr0.01_
+-> /home/workspace/quell-edge-llm-ids/results/v5/generalization_nbaiot.json | DONE
+=== 2026-12-12 08:58:50 [0] export:ciciot
+[2026-12-12 08:58:51] plan: {
+ "out": "/home/workspace/quell-edge-llm-ids/models/v5/jetson/ciciot2023_s42",
+ "dataset": "ciciot2023",
+ "seed": 42,
+ "llms": {
+  "qwen15": 42
+ },
+ "classic": {
+  "rf": true,
+  "xgb": true,
+  "mlp": true
+ },
+ "encoder": {
+  "modernbert": 42
+ },
+ "llama_cpp": {
+  "dir": "/home/workspace/llama.cpp",
+  "convert": "/home/workspace/llama.cpp/convert_hf_to_gguf.py",
+  "quantize": "/home/workspace/llama.cpp/build/bin/llama-quantize"
+ },
+ "skip_gguf": true,
+ "parity_n": "device subset"
+}
+[2026-12-12 08:59:47] classic rf: {'source': 'models/v5/classic/ciciot2023_v5_rf_s42.joblib', 'python_macro_f1_device': 0.8092, 'onnx': 'rf.onnx', 'onnx_macro_f1_device': 0.8092, 'identical_argmax_fraction': 1.0, 'n': 3173, 'n_disagree': 0, 'max_abs_proba_diff': 1e-06}
+[2026-12-12 08:59:50] classic xgb: {'source': 'models/v5/classic/ciciot2023_v5_xgb_s42.joblib', 'python_macro_f1_device': 0.7903, 'onnx': 'xgb.onnx', 'onnx_macro_f1_device': 0.7903, 'identical_argmax_fraction': 1.0, 'n': 3173, 'n_disagree': 0, 'max_abs_proba_diff': 1e-06}
+[2026-12-12 08:59:50] classic mlp: {'source': 'models/v5/classic/ciciot2023_v5_mlp_s42.joblib', 'python_macro_f1_device': 0.6013, 'onnx': 'mlp.onnx', 'onnx_macro_f1_device': 0.6013, 'identical_argmax_fraction': 1.0, 'n': 3173, 'n_disagree': 0, 'max_abs_proba_diff': 1e-06}
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+/home/workspace/quell-edge-llm-ids/scripts/39_v5_export.py:175: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(mdl, (ex["input_ids"], ex["attention_mask"]), str(p), dynamo=False, **kw_exp)
+/opt/conda/lib/python3.13/site-packages/transformers/masking_utils.py:212: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if (padding_length := kv_length + kv_offset - attention_mask.shape[-1]) > 0:
+/opt/conda/lib/python3.13/site-packages/transformers/masking_utils.py:610: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  mask = torch.where(mask, torch.tensor(0.0, device=mask.device, dtype=dtype), min_dtype)
+/opt/conda/lib/python3.13/site-packages/torch/onnx/_internal/torchscript_exporter/symbolic_opset11.py:954: UserWarning: Exporting aten::index operator of advanced indexing in opset 17 is achieved by combination of multiple ONNX operators, including Reshape, Transpose, Concat, and Gather. If indices include negative values, the exported graph will produce incorrect results.
+  return opset9.index(g, self, index)
+[2026-12-12 09:30:18] modernbert: {'seed_used': 42, 'seed_requested': 42, 'source': 'models/v5/llm/ciciot2023_ModernBERT-base_s42', 'max_len': 383, 'opset': 17, 'onnx': 'model.onnx', 'torch_fp32_macro_f1': 0.8226, 'onnx_macro_f1': 0.8226, 'identical_argmax_onnx_vs_torch': 1.0, 'max_abs_logit_diff': 3e-05, 'n': 3173, 'saved_preds_macro_f1': 0.8241, 'identical_argmax_onnx_vs_saved_bf16': 0.99968}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  torch._check_is_size(blocksize)
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] The modules are dequantized in torch.bfloat16 and casted to torch.bfloat16.
+[2026-12-12 09:31:18] qwen15: {"seed_used": 42, "seed_requested": 42, "source": "models/v5/llm/ciciot2023_Qwen2.5-1.5B_s42", "base_model": "Qwen/Qwen2.5-1.5B", "merge": "dequantized NF4 base (qlora_merge.dequantized_merge)", "hf_fp16_nan_rows": 0, "parity_merged_fp16_vs_trained_nf4": {"n": 3173, "merged_fp16_macro_f1": 0.8242, "trained_nf4_macro_f1": 0.8248, "identical_argmax_fraction": 0.99937, "note": "trained NF4 predictions are the ones saved by 32_v5_detect.py (bf16 autocast)"}, "head_sanity_max_abs_diff": 0.00789642333984375, "gguf": "skipped (--skip-gguf)", "sec": 60}
+[2026-12-12 09:31:21] manifest: 27 files, 4.37 GB -> /home/workspace/quell-edge-llm-ids/models/v5/jetson/ciciot2023_s42/manifest.json | DONE
+=== 2026-12-12 09:31:22 [0] export:nbaiot
+[2026-12-12 09:31:22] plan: {
+ "out": "/home/workspace/quell-edge-llm-ids/models/v5/jetson/nbaiot_s42",
+ "dataset": "nbaiot",
+ "seed": 42,
+ "llms": {
+  "qwen15": 42
+ },
+ "classic": {
+  "rf": true,
+  "xgb": true,
+  "mlp": true
+ },
+ "encoder": {
+  "modernbert": 42
+ },
+ "llama_cpp": {
+  "dir": "/home/workspace/llama.cpp",
+  "convert": "/home/workspace/llama.cpp/convert_hf_to_gguf.py",
+  "quantize": "/home/workspace/llama.cpp/build/bin/llama-quantize"
+ },
+ "skip_gguf": true,
+ "parity_n": "device subset"
+}
+[2026-12-12 09:31:29] classic rf: {'source': 'models/v5/classic/nbaiot_v5_rf_s42.joblib', 'python_macro_f1_device': 0.9944, 'onnx': 'rf.onnx', 'onnx_macro_f1_device': 0.9944, 'identical_argmax_fraction': 1.0, 'n': 3003, 'n_disagree': 0, 'max_abs_proba_diff': 1e-06}
+[2026-12-12 09:31:30] classic xgb: {'source': 'models/v5/classic/nbaiot_v5_xgb_s42.joblib', 'python_macro_f1_device': 0.995, 'onnx': 'xgb.onnx', 'onnx_macro_f1_device': 0.995, 'identical_argmax_fraction': 1.0, 'n': 3003, 'n_disagree': 0, 'max_abs_proba_diff': 0.0}
+[2026-12-12 09:31:30] classic mlp: {'source': 'models/v5/classic/nbaiot_v5_mlp_s42.joblib', 'python_macro_f1_device': 0.8524, 'onnx': 'mlp.onnx', 'onnx_macro_f1_device': 0.8524, 'identical_argmax_fraction': 1.0, 'n': 3003, 'n_disagree': 0, 'max_abs_proba_diff': 2e-06}
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+/home/workspace/quell-edge-llm-ids/scripts/39_v5_export.py:175: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(mdl, (ex["input_ids"], ex["attention_mask"]), str(p), dynamo=False, **kw_exp)
+/opt/conda/lib/python3.13/site-packages/transformers/masking_utils.py:212: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if (padding_length := kv_length + kv_offset - attention_mask.shape[-1]) > 0:
+/opt/conda/lib/python3.13/site-packages/transformers/masking_utils.py:610: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  mask = torch.where(mask, torch.tensor(0.0, device=mask.device, dtype=dtype), min_dtype)
+/opt/conda/lib/python3.13/site-packages/torch/onnx/_internal/torchscript_exporter/symbolic_opset11.py:954: UserWarning: Exporting aten::index operator of advanced indexing in opset 17 is achieved by combination of multiple ONNX operators, including Reshape, Transpose, Concat, and Gather. If indices include negative values, the exported graph will produce incorrect results.
+  return opset9.index(g, self, index)
+[2026-12-12 13:59:40] modernbert: {'seed_used': 42, 'seed_requested': 42, 'source': 'models/v5/llm/nbaiot_ModernBERT-base_s42', 'max_len': 1680, 'opset': 17, 'onnx': 'model.onnx', 'torch_fp32_macro_f1': 0.9922, 'onnx_macro_f1': 0.9922, 'identical_argmax_onnx_vs_torch': 1.0, 'max_abs_logit_diff': 5e-05, 'n': 3003, 'saved_preds_macro_f1': 0.9922, 'identical_argmax_onnx_vs_saved_bf16': 1.0}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  torch._check_is_size(blocksize)
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] The modules are dequantized in torch.bfloat16 and casted to torch.bfloat16.
+[2026-12-12 14:03:28] qwen15: {"seed_used": 42, "seed_requested": 42, "source": "models/v5/llm/nbaiot_Qwen2.5-1.5B_s42", "base_model": "Qwen/Qwen2.5-1.5B", "merge": "dequantized NF4 base (qlora_merge.dequantized_merge)", "hf_fp16_nan_rows": 0, "parity_merged_fp16_vs_trained_nf4": {"n": 3003, "merged_fp16_macro_f1": 0.9935, "trained_nf4_macro_f1": 0.9944, "identical_argmax_fraction": 0.99933, "note": "trained NF4 predictions are the ones saved by 32_v5_detect.py (bf16 autocast)"}, "head_sanity_max_abs_diff": 0.00732421875, "gguf": "skipped (--skip-gguf)", "sec": 228}
+[2026-12-12 14:03:30] manifest: 27 files, 3.74 GB -> /home/workspace/quell-edge-llm-ids/models/v5/jetson/nbaiot_s42/manifest.json | DONE
+=== 2026-12-12 14:03:31 [0] queue2 finished

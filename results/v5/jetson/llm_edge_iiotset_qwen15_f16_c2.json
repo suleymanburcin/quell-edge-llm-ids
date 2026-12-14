@@ -1,0 +1,28 @@
+{
+ "status": "failed",
+ "reason": "llama-server did not start",
+ "server_log_tail": [
+  "0.00.092.862 I srv  llama_server: initializing ...",
+  "0.00.092.887 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)",
+  "0.00.092.888 W srv  llama_server: embeddings enabled with n_batch (1664) > n_ubatch (832)",
+  "0.00.092.889 W srv  llama_server: setting n_batch = n_ubatch = 832 to avoid assertion failure",
+  "0.00.093.575 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)",
+  "0.00.095.829 I srv    load_model: loading model '/home/bluefin/jetson_bundle_v5/edge_iiotset_s42/qwen15/model-f16.gguf'",
+  "0.01.141.286 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden",
+  "0.37.993.007 W llama_init_from_model: model default pooling_type is [-1], but [3] was specified",
+  "0.37.993.054 W llama_context: n_ctx is not divisible by n_seq_max - rounding down to 2048",
+  "NvMapMemAllocInternalTagged: 1075072515 error 12",
+  "NvMapMemHandleAlloc: error 0",
+  "NvMapMemAllocInternalTagged: 1075072515 error 12",
+  "NvMapMemHandleAlloc: error 0",
+  "0.38.219.934 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 503.37 MiB on device 0: cudaMalloc failed: out of memory",
+  "0.38.219.959 E ggml_gallocr_reserve_n_impl: failed to allocate CUDA0 buffer of size 527820928",
+  "0.38.219.963 E graph_reserve: failed to allocate compute buffers",
+  "0.38.286.498 E llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers",
+  "0.38.286.521 E cmn  common_init_: failed to create context with model '/home/bluefin/jetson_bundle_v5/edge_iiotset_s42/qwen15/model-f16.gguf'",
+  "0.38.286.529 E cmn  common_init_: failed to create context with model '/home/bluefin/jetson_bundle_v5/edge_iiotset_s42/qwen15/model-f16.gguf'",
+  "0.38.286.538 E srv    load_model: failed to create_context with model '/home/bluefin/jetson_bundle_v5/edge_iiotset_s42/qwen15/model-f16.gguf'",
+  "0.38.286.544 I srv    operator(): operator(): cleaning up before exit...",
+  "0.38.335.756 E srv  llama_server: exiting due to model loading error"
+ ]
+}

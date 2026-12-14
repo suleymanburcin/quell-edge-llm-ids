@@ -1,0 +1,142 @@
+{
+ "bundle": "/home/workspace/quell-edge-llm-ids/models/v5/jetson/ciciot2023_s42",
+ "created": "2026-12-12 09:31:18",
+ "n_files": 27,
+ "files": [
+  {
+   "path": "classic/X_device.npy",
+   "bytes": 571268,
+   "sha256": "226a0eeba899a397004a2d723b9b7be5eba3523a3844a2dacf7e5804e7299a93"
+  },
+  {
+   "path": "classic/classes.json",
+   "bytes": 2195,
+   "sha256": "3575b386dbc8e48fddfabd0da120a793f9b2740c6bf06fb146c69aec4b41a850"
+  },
+  {
+   "path": "classic/device_idx.npy",
+   "bytes": 25512,
+   "sha256": "2b26e234a05302fc2cbabefe19b1bc0f0074546a1d9d4eeb565a3671d4fe6df8"
+  },
+  {
+   "path": "classic/mlp.joblib",
+   "bytes": 552968,
+   "sha256": "877f1527e6c8c27ba22c1c85c57e8d6622579e55828785cddf93c2bd634b6e7c"
+  },
+  {
+   "path": "classic/mlp.onnx",
+   "bytes": 198071,
+   "sha256": "1b75f7d778d1586d01dc78a9219859c830a6296a1d2ae7c07632fe983c5a6894"
+  },
+  {
+   "path": "classic/rf.joblib",
+   "bytes": 62753578,
+   "sha256": "891dea6bbef666908b37f4ba43f1e2509f9f1204f6789fac9cdbd49aae7f49f3"
+  },
+  {
+   "path": "classic/rf.onnx",
+   "bytes": 573636382,
+   "sha256": "231a4079c07aa89ce21a59210e5206b2e97a33ff6cf6d2c3cf95a33321187a3f"
+  },
+  {
+   "path": "classic/xgb.joblib",
+   "bytes": 3573023,
+   "sha256": "cef085beee1822df7ea63569bb986f5c315eb3f6f1246af099eb7e79fe430d9d"
+  },
+  {
+   "path": "classic/xgb.json",
+   "bytes": 15419334,
+   "sha256": "5c9a258e4632c2e39ce8319327adc6cc941285f787b6953e7dd68e6db684df27"
+  },
+  {
+   "path": "classic/xgb.onnx",
+   "bytes": 6459144,
+   "sha256": "7d119d8ae3880b975c6269140925f4671c021b5824f263b3842720d8943ded4f"
+  },
+  {
+   "path": "classic/y_device.npy",
+   "bytes": 292044,
+   "sha256": "5ceddfe80109bf689b83fbaffe6e066ad8c3d62affb87caa66b0be48e1dcb47e"
+  },
+  {
+   "path": "export_report.json",
+   "bytes": 3390,
+   "sha256": "03b796987d0bba29f05e3e52e0264fa367da2f40ffe36245ec8f232d032332ee"
+  },
+  {
+   "path": "modernbert/meta.json",
+   "bytes": 2209,
+   "sha256": "b24905c41e9c75c2b34373bd9833fc7cd3f8bfa6f38376026374a7f6be7d6b2d"
+  },
+  {
+   "path": "modernbert/model.onnx",
+   "bytes": 599112341,
+   "sha256": "00ae04c340108605f14411f43959ab5e2387db3d5fc2134430349d975c823d00"
+  },
+  {
+   "path": "modernbert/tokenizer/tokenizer.json",
+   "bytes": 3583497,
+   "sha256": "34c783aed72962664ff4d3e023b6cfc2af1a6bbac9ee308cf77b60ba6b7b5f95"
+  },
+  {
+   "path": "modernbert/tokenizer/tokenizer_config.json",
+   "bytes": 570,
+   "sha256": "ef3e73dac3722dea716c71de0beb4eb43bb481aa62935bbd862ec6f9d1a605cd"
+  },
+  {
+   "path": "qwen15/backbone_hf/chat_template.jinja",
+   "bytes": 2427,
+   "sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5"
+  },
+  {
+   "path": "qwen15/backbone_hf/config.json",
+   "bytes": 1395,
+   "sha256": "651bdf5172c6d1b8770f7491f5a2926ce77d75772c368196cb94c3bcfdcc2507"
+  },
+  {
+   "path": "qwen15/backbone_hf/generation_config.json",
+   "bytes": 139,
+   "sha256": "50f14a5bf17bf0f191738e89979ba727abf26abe96566345fd7c901f84e2311c"
+  },
+  {
+   "path": "qwen15/backbone_hf/model.safetensors",
+   "bytes": 3087466808,
+   "sha256": "30842bdf0f09c6e3259ac73d808a77a226d2966ee78cc3c7672252c72fc53dd0"
+  },
+  {
+   "path": "qwen15/backbone_hf/tokenizer.json",
+   "bytes": 11422158,
+   "sha256": "72705ff9c494718349f9aa8858ba73d2b2ec954f5ee68d3f28c5732a3d9fca38"
+  },
+  {
+   "path": "qwen15/backbone_hf/tokenizer_config.json",
+   "bytes": 887,
+   "sha256": "a77c30fe3d8a816d0a1e5b522fb83d5767b4be4ddbb32f5835eb0f8c0bb57aa6"
+  },
+  {
+   "path": "qwen15/head.npy",
+   "bytes": 209024,
+   "sha256": "a06ef9c1b46bba38dfe8aae2950197abcad53abaf74cc0fd6b493c428f89f52e"
+  },
+  {
+   "path": "qwen15/meta.json",
+   "bytes": 2254,
+   "sha256": "3cdf119d58febedbcce7187536526ed8797621bf09d5b762279086e086fa2e1a"
+  },
+  {
+   "path": "qwen15/subset.jsonl",
+   "bytes": 7723883,
+   "sha256": "a95fca403ff10eb129ccf9339f02f8aad59a78043992ea8bb72885b85484be35"
+  },
+  {
+   "path": "scripts/14_gguf_eval.py",
+   "bytes": 6721,
+   "sha256": "94feb8d2fc5047b6764fe15faffc2cad977814e7263d73af51275d31ca1d5a8e"
+  },
+  {
+   "path": "scripts/quell_common.py",
+   "bytes": 5051,
+   "sha256": "363d32d9492f81633361424b9ff846bbca9c3ca7465dd572eefa59f070af79c9"
+  }
+ ]
+}

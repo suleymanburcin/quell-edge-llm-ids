@@ -1,0 +1,16 @@
+Detector (dataset),Clean,Unconstr. eps 0.1,Format eps 0.1,Format eps max,Evasion unconstr. (%),Evasion format (%)
+RF (Edge-IIoTset),0.729,0.515,0.514,0.359,0.0,0.0
+XGBoost (Edge-IIoTset),0.746,0.429,0.460,0.303,0.0,0.0
+MLP (Edge-IIoTset),0.725,0.545,0.593,0.329,0.0,0.0
+ModernBERT (Edge-IIoTset),0.733,0.214,0.354,0.300,0.0,0.0
+Qwen2.5-1.5B (Edge-IIoTset),0.731,0.017,0.254,0.173,0.0,11.0
+RF (CICIoT2023),0.809,0.333,0.333,0.135,0.1,0.1
+XGBoost (CICIoT2023),0.790,0.194,0.247,0.121,1.6,0.9
+MLP (CICIoT2023),0.601,0.548,0.545,0.178,0.9,0.5
+ModernBERT (CICIoT2023),0.823,0.036,0.113,0.070,0.4,0.8
+Qwen2.5-1.5B (CICIoT2023),0.824,0.021,0.172,0.098,17.0,17.2
+RF (N-BaIoT),0.994,0.488,0.488,0.221,36.6,36.6
+XGBoost (N-BaIoT),0.995,0.388,0.388,0.244,67.0,67.0
+MLP (N-BaIoT),0.852,0.796,0.756,0.325,0.0,0.4
+ModernBERT (N-BaIoT),0.992,0.055,0.043,0.034,100.0,100.0
+Qwen2.5-1.5B (N-BaIoT),0.994,0.025,0.074,0.040,100.0,100.0

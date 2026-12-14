@@ -1,0 +1,36 @@
+nohup: ignoring input
+=== 2026-12-12 12:02:17 waiting for 42_v5_noid.sh / 43_v5_quant.py
+=== 2026-12-12 18:12:18 GPU0 robustness of Qwen2.5-1.5B at FP16 and INT8 (Edge-IIoTset, seed 42)
+[2026-12-12 18:12:18] edge_iiotset s42: 41 features (34 numeric perturbed) | noise rows=3,002 (device) | evasion: 800 attack records x 20 tries @ eps=0.3 | variants=['unconstrained', 'format']
+[2026-12-12 18:12:18] detectors available: {'qwen15@fp16': True, 'qwen15@int8': True}
+[2026-12-12 18:12:18] inferences per detector: 59,818
+[2026-12-12 18:12:18] == qwen15@fp16
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  torch._check_is_size(blocksize)
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] The modules are dequantized in torch.bfloat16 and casted to torch.bfloat16.
+[2026-12-12 18:16:32]   qwen15@fp16 noise[unconstrained] macroF1=[0.7307, 0.0162, 0.0162, 0.0141, 0.0225]
+[2026-12-12 18:19:51]   qwen15@fp16 noise[format] macroF1=[0.7307, 0.2593, 0.2073, 0.2029, 0.1725]
+[2026-12-12 18:24:28]   qwen15@fp16 evasion[unconstrained] {'n_attack_records': 800, 'n_excluded_clean_benign': 0, 'n_evaluated': 800, 'n_evaded': 0, 'evasion_rate': 0.0, 'wilson95': [0.0, 0.0048], 'mean_tries_to_evade': None, 'v4_definition_rate_incl_already_benign': 0.0}
+[2026-12-12 18:28:56]   qwen15@fp16 evasion[format] {'n_attack_records': 800, 'n_excluded_clean_benign': 0, 'n_evaluated': 800, 'n_evaded': 89, 'evasion_rate': 0.1113, 'wilson95': [0.0913, 0.1349], 'mean_tries_to_evade': 8.83, 'v4_definition_rate_incl_already_benign': 0.1113}
+[2026-12-12 18:28:56] == qwen15@int8
+  torch._check_is_size(blocksize)
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[2026-12-12 18:34:58]   qwen15@int8 noise[unconstrained] macroF1=[0.7456, 0.0169, 0.0149, 0.0152, 0.0216]
+[2026-12-12 18:39:40]   qwen15@int8 noise[format] macroF1=[0.7456, 0.273, 0.2077, 0.2102, 0.1791]
+[2026-12-12 18:46:24]   qwen15@int8 evasion[unconstrained] {'n_attack_records': 800, 'n_excluded_clean_benign': 0, 'n_evaluated': 800, 'n_evaded': 0, 'evasion_rate': 0.0, 'wilson95': [0.0, 0.0048], 'mean_tries_to_evade': None, 'v4_definition_rate_incl_already_benign': 0.0}
+[2026-12-12 18:52:41]   qwen15@int8 evasion[format] {'n_attack_records': 800, 'n_excluded_clean_benign': 0, 'n_evaluated': 800, 'n_evaded': 84, 'evasion_rate': 0.105, 'wilson95': [0.0856, 0.1282], 'mean_tries_to_evade': 9.23, 'v4_definition_rate_incl_already_benign': 0.105}
+[2026-12-12 18:52:41] -> /home/workspace/quell-edge-llm-ids/results/v5/robustness_edge_iiotset_s42.json | DONE
+=== 2026-12-12 18:52:42 finished

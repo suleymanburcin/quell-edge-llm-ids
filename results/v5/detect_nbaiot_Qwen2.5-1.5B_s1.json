@@ -1,0 +1,42 @@
+{
+ "acc": 0.9976,
+ "macro_f1_all": 0.9966,
+ "macro_f1_present": 0.9966,
+ "n": 59999,
+ "n_classes_all": 11,
+ "n_classes_present": 11,
+ "per_class_f1": {
+  "benign": 0.9983,
+  "gafgyt_combo": 0.9921,
+  "gafgyt_junk": 0.9853,
+  "gafgyt_scan": 0.9968,
+  "gafgyt_tcp": 0.9994,
+  "gafgyt_udp": 0.9994,
+  "mirai_ack": 0.9974,
+  "mirai_scan": 0.9999,
+  "mirai_syn": 0.9998,
+  "mirai_udp": 0.9979,
+  "mirai_udpplain": 0.9969
+ },
+ "binary_auroc": 0.9999,
+ "device_subset_macro_f1": 0.9963,
+ "model": "Qwen/Qwen2.5-1.5B",
+ "seed": 1,
+ "ser": "full",
+ "max_len": 1727,
+ "len_stats": {
+  "p50": 1524.0,
+  "p99": 1711.039999999999,
+  "max": 1839,
+  "max_len": 1727,
+  "trunc_rate": 0.009,
+  "n": 3000
+ },
+ "n_train": 22000,
+ "epochs": 2,
+ "lr": 0.0002,
+ "train_s": 24617,
+ "eval_s": 5711,
+ "peak_gpu_mem_gb": 3.51,
+ "eval_scope": "fixed stratified subset (seed 0)"
+}

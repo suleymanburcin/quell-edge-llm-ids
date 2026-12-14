@@ -1,0 +1,10 @@
+QUELL v5 — Edge-IIoTset: records whose exact feature vector also occurs with another label (v5 evaluation set = full
+test partition, 31,567 records). Any deterministic classifier maps identical vectors to the same label, so the
+majority-label mapping gives the exact upper bound on accuracy over this set (its macro-F1 is reported for reference).
+Produced on 2026-12-12 (YPB host) with:
+  df=q.load_df('edge_iiotset'); ev=df.iloc[q.subsets('edge_iiotset')['eval']]
+  f,lab=q.features('edge_iiotset',df,fs); key=ev[f].astype(str).agg('|'.join,axis=1)
+  g=ev.groupby(key)[lab]; amb=(g.transform('nunique')>1); maj=g.transform(lambda x:x.value_counts().index[0])
+
+v5 41 features | records sharing a feature vector with another label: 18086 of 31567 (0.573) | majority-label oracle macro-F1=0.7544 acc=0.7790
+noid 45 features | records sharing a feature vector with another label: 3449 of 31567 (0.109) | majority-label oracle macro-F1=0.9846 acc=0.9870

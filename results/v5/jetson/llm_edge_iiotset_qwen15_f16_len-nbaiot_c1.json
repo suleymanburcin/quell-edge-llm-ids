@@ -1,0 +1,46 @@
+{
+ "tag": "f16",
+ "model": "Qwen/Qwen2.5-1.5B",
+ "detector_dataset": "edge_iiotset",
+ "seed": 42,
+ "max_len": 380,
+ "n": 300,
+ "source": "nbaiot_s42/qwen15/subset.jsonl",
+ "mode": "cost",
+ "endpoint": "completion",
+ "concurrency": 1,
+ "ubatch": 512,
+ "latency_ms": {
+  "mean": 775.1,
+  "p50": 766.0,
+  "p95": 840.3
+ },
+ "throughput_per_s": 1.29,
+ "wall_s": 232.5,
+ "prompt_tokens": {
+  "mean": 1503.0,
+  "p50": 1519.0,
+  "max": 1727
+ },
+ "power": {
+  "mean_w": 21.115,
+  "max_w": 21.729,
+  "n_samples": 2214,
+  "ram_peak_mb": 4750,
+  "ram_min_mb": 4671,
+  "swap_peak_mb": 29,
+  "tj_max_c": 69.031,
+  "gpu_util_mean": 97.2,
+  "idle_w": 6.032,
+  "net_mean_w": 15.083
+ },
+ "idle_w": 6.032,
+ "energy_per_record": {
+  "energy_mj": 16366.147,
+  "energy_net_mj": 11690.769
+ },
+ "energy_basis_ms": 775.1,
+ "server_vmhwm_mb": 4053,
+ "server_vmrss_mb": 4053,
+ "llama_cpp_commit_export": "4413a192410fad1f054e9216114087a3e01527a0"
+}

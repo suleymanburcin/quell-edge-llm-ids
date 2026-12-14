@@ -1,0 +1,607 @@
+=== 2026-12-11 15:11:27 CPU: classical detectors (missing runs only)
+skip edge_iiotset/v5/rf_s42
+skip edge_iiotset/v5/rf_s1
+skip edge_iiotset/v5/rf_s2
+skip edge_iiotset/v5/rf_s3
+skip edge_iiotset/v5/rf_s4
+skip edge_iiotset/v5/xgb_s42
+skip edge_iiotset/v5/xgb_s1
+skip edge_iiotset/v5/xgb_s2
+skip edge_iiotset/v5/xgb_s3
+skip edge_iiotset/v5/xgb_s4
+skip edge_iiotset/v5/mlp_s42
+skip edge_iiotset/v5/mlp_s1
+skip edge_iiotset/v5/mlp_s2
+skip edge_iiotset/v5/mlp_s3
+skip edge_iiotset/v5/mlp_s4
+== edge_iiotset/v5: {'rf': {'mean': 0.7373, 'sd': 0.0008, 'n': 5}, 'xgb': {'mean': 0.7489, 'sd': 0.0019, 'n': 5}, 'mlp': {'mean': 0.7316, 'sd': 0.0055, 'n': 5}}
+skip edge_iiotset/noid/rf_s42
+skip edge_iiotset/noid/rf_s1
+skip edge_iiotset/noid/rf_s2
+skip edge_iiotset/noid/rf_s3
+skip edge_iiotset/noid/rf_s4
+skip edge_iiotset/noid/xgb_s42
+skip edge_iiotset/noid/xgb_s1
+skip edge_iiotset/noid/xgb_s2
+skip edge_iiotset/noid/xgb_s3
+skip edge_iiotset/noid/xgb_s4
+skip edge_iiotset/noid/mlp_s42
+skip edge_iiotset/noid/mlp_s1
+skip edge_iiotset/noid/mlp_s2
+skip edge_iiotset/noid/mlp_s3
+skip edge_iiotset/noid/mlp_s4
+== edge_iiotset/noid: {'rf': {'mean': 0.8847, 'sd': 0.0018, 'n': 5}, 'xgb': {'mean': 0.895, 'sd': 0.0023, 'n': 5}, 'mlp': {'mean': 0.7468, 'sd': 0.0142, 'n': 5}}
+skip ciciot2023/v5/rf_s42
+skip ciciot2023/v5/rf_s1
+skip ciciot2023/v5/rf_s2
+skip ciciot2023/v5/rf_s3
+skip ciciot2023/v5/rf_s4
+skip ciciot2023/v5/xgb_s42
+skip ciciot2023/v5/xgb_s1
+skip ciciot2023/v5/xgb_s2
+skip ciciot2023/v5/xgb_s3
+skip ciciot2023/v5/xgb_s4
+skip ciciot2023/v5/mlp_s42
+ciciot2023/v5 mlp_s1: macroF1=0.5919 (present 0.5919) device=0.6017 fit=12s
+ciciot2023/v5 mlp_s2: macroF1=0.5911 (present 0.5911) device=0.6093 fit=7s
+ciciot2023/v5 mlp_s3: macroF1=0.597 (present 0.597) device=0.6147 fit=12s
+ciciot2023/v5 mlp_s4: macroF1=0.5936 (present 0.5936) device=0.6106 fit=16s
+== ciciot2023/v5: {'rf': {'mean': 0.7675, 'sd': 0.0107, 'n': 5}, 'xgb': {'mean': 0.7721, 'sd': 0.0047, 'n': 5}, 'mlp': {'mean': 0.5926, 'sd': 0.0029, 'n': 5}}
+nbaiot/v5 rf_s42: macroF1=0.9944 (present 0.9944) device=0.9944 fit=5s
+nbaiot/v5 rf_s1: macroF1=0.9956 (present 0.9956) device=0.9945 fit=5s
+nbaiot/v5 rf_s2: macroF1=0.995 (present 0.995) device=0.9935 fit=5s
+nbaiot/v5 rf_s3: macroF1=0.9954 (present 0.9954) device=0.9945 fit=5s
+nbaiot/v5 rf_s4: macroF1=0.9949 (present 0.9949) device=0.9943 fit=5s
+nbaiot/v5 xgb_s42: macroF1=0.9956 (present 0.9956) device=0.995 fit=5s
+nbaiot/v5 xgb_s1: macroF1=0.9963 (present 0.9963) device=0.9952 fit=5s
+nbaiot/v5 xgb_s2: macroF1=0.9952 (present 0.9952) device=0.9937 fit=5s
+nbaiot/v5 xgb_s3: macroF1=0.9957 (present 0.9957) device=0.9943 fit=5s
+nbaiot/v5 xgb_s4: macroF1=0.9962 (present 0.9962) device=0.995 fit=5s
+nbaiot/v5 mlp_s42: macroF1=0.8601 (present 0.8601) device=0.8524 fit=6s
+nbaiot/v5 mlp_s1: macroF1=0.8632 (present 0.8632) device=0.8639 fit=7s
+nbaiot/v5 mlp_s2: macroF1=0.8623 (present 0.8623) device=0.8583 fit=8s
+nbaiot/v5 mlp_s3: macroF1=0.8623 (present 0.8623) device=0.8588 fit=7s
+nbaiot/v5 mlp_s4: macroF1=0.8615 (present 0.8615) device=0.8544 fit=8s
+== nbaiot/v5: {'rf': {'mean': 0.9951, 'sd': 0.0005, 'n': 5}, 'xgb': {'mean': 0.9958, 'sd': 0.0005, 'n': 5}, 'mlp': {'mean': 0.8619, 'sd': 0.0012, 'n': 5}}
+DONE
+=== 2026-12-11 15:14:10 [cpu] cascade
+[2026-12-11 15:14:10] wrote /home/workspace/quell-edge-llm-ids/results/v5/device_costs_placeholder.json (PLACEHOLDER costs)
+[2026-12-11 15:14:10] WARNING: using PLACEHOLDER device costs - expected-cost columns are not measurements
+[2026-12-11 15:14:10] edge_iiotset calibration ModernBERT-base: ECE={'mean': 0.02583, 'sd': 0.00444, 'n': 5} Brier={'mean': 0.27591, 'sd': 0.00289, 'n': 5}
+[2026-12-11 15:14:10] edge_iiotset calibration Qwen2.5-1.5B: ECE={'mean': 0.02262, 'sd': 0.00349, 'n': 5} Brier={'mean': 0.27482, 'sd': 0.00111, 'n': 5}
+[2026-12-11 15:14:10] edge_iiotset calibration mlp: ECE={'mean': 0.03031, 'sd': 0.00804, 'n': 5} Brier={'mean': 0.29271, 'sd': 0.00673, 'n': 5}
+[2026-12-11 15:14:11] edge_iiotset calibration rf: ECE={'mean': 0.0194, 'sd': 0.00347, 'n': 5} Brier={'mean': 0.27732, 'sd': 0.00038, 'n': 5}
+[2026-12-11 15:14:11] edge_iiotset calibration xgb: ECE={'mean': 0.01182, 'sd': 0.00308, 'n': 5} Brier={'mean': 0.27358, 'sd': 0.00059, 'n': 5}
+[2026-12-11 15:14:14] edge_iiotset rf->Qwen2.5-1.5B: seeds=['1', '2', '3', '4', '42'] stage1=0.73726 stage2=0.73996 | best fixed tau=0.5 F1=0.74044 deferral=0.20062
+[2026-12-11 15:14:18] edge_iiotset rf->ModernBERT-base: seeds=['1', '2', '3', '4', '42'] stage1=0.73726 stage2=0.74052 | best fixed tau=0.5 F1=0.74278 deferral=0.20062
+[2026-12-11 15:14:21] edge_iiotset xgb->Qwen2.5-1.5B: seeds=['1', '2', '3', '4', '42'] stage1=0.74894 stage2=0.73996 | best fixed tau=0.999 F1=0.73968 deferral=0.59618
+[2026-12-11 15:14:25] edge_iiotset xgb->ModernBERT-base: seeds=['1', '2', '3', '4', '42'] stage1=0.74894 stage2=0.74052 | best fixed tau=0.5 F1=0.74148 deferral=0.19648
+[2026-12-11 15:14:25] -> /home/workspace/quell-edge-llm-ids/results/v5/cascade_edge_iiotset.json (+ .csv, 68 rows)
+[2026-12-11 15:14:26] ciciot2023 calibration ModernBERT-base: ECE={'mean': 0.00167, 'sd': 0.00043, 'n': 5} Brier={'mean': 0.013, 'sd': 0.00047, 'n': 5}
+[2026-12-11 15:14:26] ciciot2023 calibration Qwen2.5-1.5B: ECE={'mean': 0.00215, 'sd': 0.00048, 'n': 5} Brier={'mean': 0.01343, 'sd': 0.00087, 'n': 5}
+[2026-12-11 15:14:26] ciciot2023 calibration mlp: ECE={'mean': 0.04539, 'sd': 0.02485, 'n': 5} Brier={'mean': 0.25416, 'sd': 0.00789, 'n': 5}
+[2026-12-11 15:14:27] ciciot2023 calibration rf: ECE={'mean': 0.03717, 'sd': 0.00076, 'n': 5} Brier={'mean': 0.02824, 'sd': 0.00014, 'n': 5}
+[2026-12-11 15:14:27] ciciot2023 calibration xgb: ECE={'mean': 0.00392, 'sd': 0.00021, 'n': 5} Brier={'mean': 0.01317, 'sd': 0.00031, 'n': 5}
+[2026-12-11 15:14:34] ciciot2023 rf->Qwen2.5-1.5B: seeds=['1', '2', '3', '4', '42'] stage1=0.76754 stage2=0.8044 | best fixed tau=0.5 F1=0.81408 deferral=0.02512
+[2026-12-11 15:14:42] ciciot2023 rf->ModernBERT-base: seeds=['1', '2', '3', '4', '42'] stage1=0.76754 stage2=0.81916 | best fixed tau=0.6 F1=0.82752 deferral=0.03558
+[2026-12-11 15:14:49] ciciot2023 xgb->Qwen2.5-1.5B: seeds=['1', '2', '3', '4', '42'] stage1=0.7721 stage2=0.8044 | best fixed tau=0.99 F1=0.81846 deferral=0.02082
+[2026-12-11 15:14:57] ciciot2023 xgb->ModernBERT-base: seeds=['1', '2', '3', '4', '42'] stage1=0.7721 stage2=0.81916 | best fixed tau=0.99 F1=0.82856 deferral=0.02082
+[2026-12-11 15:14:57] -> /home/workspace/quell-edge-llm-ids/results/v5/cascade_ciciot2023.json (+ .csv, 68 rows)
+[2026-12-11 15:14:57] nbaiot calibration ModernBERT-base: ECE={'mean': 0.00356, 'sd': 0.0027, 'n': 5} Brier={'mean': 0.00884, 'sd': 0.00615, 'n': 5}
+[2026-12-11 15:14:57] nbaiot calibration Qwen2.5-1.5B: ECE={'mean': 0.00229, 'sd': 0.00035, 'n': 5} Brier={'mean': 0.00533, 'sd': 0.00099, 'n': 5}
+[2026-12-11 15:14:58] nbaiot calibration mlp: ECE={'mean': 0.01779, 'sd': 0.00625, 'n': 5} Brier={'mean': 0.16691, 'sd': 0.00273, 'n': 5}
+[2026-12-11 15:14:58] nbaiot calibration rf: ECE={'mean': 0.01621, 'sd': 0.00429, 'n': 5} Brier={'mean': 0.01399, 'sd': 0.00151, 'n': 5}
+[2026-12-11 15:14:58] nbaiot calibration xgb: ECE={'mean': 0.00094, 'sd': 0.00039, 'n': 5} Brier={'mean': 0.01052, 'sd': 0.00058, 'n': 5}
+[2026-12-11 15:15:03] nbaiot rf->Qwen2.5-1.5B: seeds=['1', '2', '3', '4', '42'] stage1=0.99506 stage2=0.99572 | best fixed tau=0.99 F1=0.99596 deferral=0.3715
+[2026-12-11 15:15:07] nbaiot rf->ModernBERT-base: seeds=['1', '2', '3', '4', '42'] stage1=0.99506 stage2=0.99292 | best fixed tau=0.6 F1=0.99554 deferral=0.00267
+[2026-12-11 15:15:12] nbaiot xgb->Qwen2.5-1.5B: seeds=['1', '2', '3', '4', '42'] stage1=0.9958 stage2=0.99572 | best fixed tau=0.99 F1=0.99802 deferral=0.15789
+[2026-12-11 15:15:17] nbaiot xgb->ModernBERT-base: seeds=['1', '2', '3', '4', '42'] stage1=0.9958 stage2=0.99292 | best fixed tau=0.99 F1=0.99796 deferral=0.15789
+[2026-12-11 15:15:17] -> /home/workspace/quell-edge-llm-ids/results/v5/cascade_nbaiot.json (+ .csv, 68 rows)
+[2026-12-11 15:15:17] DONE
+=== 2026-12-11 15:15:17 [cpu] hsj:edge_iiotset-classic
+[2026-12-11 15:15:18] edge_iiotset s42: controllable=9 ['tcp.len', 'icmp.checksum', 'icmp.seq_le', 'http.content_length', 'udp.time_delta', 'mqtt.len', 'mqtt.topic_len', 'mbtcp.len', 'mbtcp.trans_id'] | zero-sigma (fixed): ['mbtcp.len', 'mbtcp.trans_id']
+[2026-12-11 15:15:18] attack records: 300 (classical) / 300 (LLM, encoder) | budgets [0.1, 0.3, 1.0] sigma (L-inf) | HSJ {'max_iter': 50, 'max_eval': 1000, 'init_eval': 100, 'init_size': 1000} | timeout 600s | benign training records for the start: 2,000
+[2026-12-11 15:15:18] approx. gradient-estimation queries per record: 23,883 (+ binary/step searches, start search 200)
+[2026-12-11 15:15:19] == rf|n300_it50_ev1000_ie100_is1000: 300 records, 0 already in edge_iiotset_s42_rf_n300_it50_ev1000_ie100_is1000.jsonl
+[2026-12-11 15:16:52]    rf 10/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=10 timeouts=0 med.q=1051 | 92s
+[2026-12-11 15:18:24]    rf 20/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=20 timeouts=0 med.q=1051 | 184s
+[2026-12-11 15:19:55]    rf 30/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=30 timeouts=0 med.q=1051 | 276s
+[2026-12-11 15:21:27]    rf 40/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=40 timeouts=0 med.q=1051 | 367s
+[2026-12-11 15:22:58]    rf 50/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=50 timeouts=0 med.q=1051 | 459s
+[2026-12-11 15:24:30]    rf 60/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=60 timeouts=0 med.q=1051 | 551s
+[2026-12-11 15:26:02]    rf 70/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=70 timeouts=0 med.q=1051 | 643s
+[2026-12-11 15:27:34]    rf 80/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=80 timeouts=0 med.q=1051 | 734s
+[2026-12-11 15:29:06]    rf 90/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=90 timeouts=0 med.q=1051 | 827s
+[2026-12-11 15:30:38]    rf 100/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=100 timeouts=0 med.q=1051 | 918s
+[2026-12-11 15:32:09]    rf 110/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=110 timeouts=0 med.q=1051 | 1010s
+[2026-12-11 15:33:41]    rf 120/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=120 timeouts=0 med.q=1051 | 1102s
+[2026-12-11 15:35:13]    rf 130/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=130 timeouts=0 med.q=1051 | 1194s
+[2026-12-11 15:36:45]    rf 140/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=140 timeouts=0 med.q=1051 | 1286s
+[2026-12-11 15:38:17]    rf 150/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=150 timeouts=0 med.q=1051 | 1378s
+[2026-12-11 15:39:49]    rf 160/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=160 timeouts=0 med.q=1051 | 1470s
+[2026-12-11 15:41:22]    rf 170/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=170 timeouts=0 med.q=1051 | 1562s
+[2026-12-11 15:42:54]    rf 180/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=180 timeouts=0 med.q=1051 | 1654s
+[2026-12-11 15:44:26]    rf 190/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=190 timeouts=0 med.q=1051 | 1747s
+[2026-12-11 15:45:59]    rf 200/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=200 timeouts=0 med.q=1051 | 1840s
+[2026-12-11 15:47:31]    rf 210/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=210 timeouts=0 med.q=1051 | 1932s
+[2026-12-11 15:49:03]    rf 220/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=220 timeouts=0 med.q=1051 | 2023s
+[2026-12-11 15:50:35]    rf 230/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=230 timeouts=0 med.q=1051 | 2116s
+[2026-12-11 15:52:07]    rf 240/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=240 timeouts=0 med.q=1051 | 2208s
+[2026-12-11 15:53:39]    rf 250/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=250 timeouts=0 med.q=1051 | 2300s
+[2026-12-11 15:55:12]    rf 260/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=260 timeouts=0 med.q=1051 | 2393s
+[2026-12-11 15:56:44]    rf 270/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=270 timeouts=0 med.q=1051 | 2485s
+[2026-12-11 15:58:17]    rf 280/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=280 timeouts=0 med.q=1051 | 2577s
+[2026-12-11 15:59:49]    rf 290/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=290 timeouts=0 med.q=1051 | 2669s
+[2026-12-11 16:01:21]    rf 300/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=300 timeouts=0 med.q=1051 | 2762s
+[2026-12-11 16:01:21] rf|n300_it50_ev1000_ie100_is1000: {"0.1": {"k": 0, "n": 300, "rate": 0.0, "wilson95": [0.0, 0.0126]}, "0.3": {"k": 0, "n": 300, "rate": 0.0, "wilson95": [0.0, 0.0126]}, "1.0": {"k": 0, "n": 300, "rate": 0.0, "wilson95": [0.0, 0.0126]}}
+[2026-12-11 16:01:21] == xgb|n300_it50_ev1000_ie100_is1000: 300 records, 0 already in edge_iiotset_s42_xgb_n300_it50_ev1000_ie100_is1000.jsonl
+[2026-12-11 16:01:30]    xgb 10/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=10 timeouts=0 med.q=1051 | 9s
+[2026-12-11 16:01:39]    xgb 20/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=20 timeouts=0 med.q=1051 | 17s
+[2026-12-11 16:01:47]    xgb 30/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=30 timeouts=0 med.q=1051 | 26s
+[2026-12-11 16:01:56]    xgb 40/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=40 timeouts=0 med.q=1051 | 34s
+[2026-12-11 16:02:05]    xgb 50/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=50 timeouts=0 med.q=1051 | 43s
+[2026-12-11 16:02:13]    xgb 60/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=60 timeouts=0 med.q=1051 | 51s
+[2026-12-11 16:02:21]    xgb 70/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=70 timeouts=0 med.q=1051 | 60s
+[2026-12-11 16:02:30]    xgb 80/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=80 timeouts=0 med.q=1051 | 68s
+[2026-12-11 16:02:38]    xgb 90/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=90 timeouts=0 med.q=1051 | 76s
+[2026-12-11 16:02:46]    xgb 100/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=100 timeouts=0 med.q=1051 | 85s
+[2026-12-11 16:02:55]    xgb 110/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=110 timeouts=0 med.q=1051 | 93s
+[2026-12-11 16:03:03]    xgb 120/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=120 timeouts=0 med.q=1051 | 101s
+[2026-12-11 16:03:12]    xgb 130/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=130 timeouts=0 med.q=1051 | 110s
+[2026-12-11 16:03:20]    xgb 140/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=140 timeouts=0 med.q=1051 | 118s
+[2026-12-11 16:03:28]    xgb 150/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=150 timeouts=0 med.q=1051 | 127s
+[2026-12-11 16:03:37]    xgb 160/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=160 timeouts=0 med.q=1051 | 135s
+[2026-12-11 16:03:45]    xgb 170/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=170 timeouts=0 med.q=1051 | 143s
+[2026-12-11 16:03:54]    xgb 180/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=180 timeouts=0 med.q=1051 | 152s
+[2026-12-11 16:04:02]    xgb 190/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=190 timeouts=0 med.q=1051 | 160s
+[2026-12-11 16:04:10]    xgb 200/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=200 timeouts=0 med.q=1051 | 169s
+[2026-12-11 16:04:19]    xgb 210/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=210 timeouts=0 med.q=1051 | 177s
+[2026-12-11 16:04:27]    xgb 220/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=220 timeouts=0 med.q=1051 | 185s
+[2026-12-11 16:04:36]    xgb 230/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=230 timeouts=0 med.q=1051 | 194s
+[2026-12-11 16:04:44]    xgb 240/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=240 timeouts=0 med.q=1051 | 202s
+[2026-12-11 16:04:52]    xgb 250/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=250 timeouts=0 med.q=1051 | 210s
+[2026-12-11 16:05:01]    xgb 260/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=260 timeouts=0 med.q=1051 | 219s
+[2026-12-11 16:05:09]    xgb 270/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=270 timeouts=0 med.q=1051 | 227s
+[2026-12-11 16:05:17]    xgb 280/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=280 timeouts=0 med.q=1051 | 236s
+[2026-12-11 16:05:26]    xgb 290/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=290 timeouts=0 med.q=1051 | 244s
+[2026-12-11 16:05:34]    xgb 300/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=300 timeouts=0 med.q=1051 | 252s
+[2026-12-11 16:05:34] xgb|n300_it50_ev1000_ie100_is1000: {"0.1": {"k": 0, "n": 300, "rate": 0.0, "wilson95": [0.0, 0.0126]}, "0.3": {"k": 0, "n": 300, "rate": 0.0, "wilson95": [0.0, 0.0126]}, "1.0": {"k": 0, "n": 300, "rate": 0.0, "wilson95": [0.0, 0.0126]}}
+[2026-12-11 16:05:34] -> /home/workspace/quell-edge-llm-ids/results/v5/hsj_edge_iiotset_s42.json | DONE
+=== 2026-12-11 16:05:35 [cpu] hsj:edge_iiotset-classic-matched
+[2026-12-11 16:05:35] edge_iiotset s42: controllable=9 ['tcp.len', 'icmp.checksum', 'icmp.seq_le', 'http.content_length', 'udp.time_delta', 'mqtt.len', 'mqtt.topic_len', 'mbtcp.len', 'mbtcp.trans_id'] | zero-sigma (fixed): ['mbtcp.len', 'mbtcp.trans_id']
+[2026-12-11 16:05:35] attack records: 100 (classical) / 100 (LLM, encoder) | budgets [0.1, 0.3, 1.0] sigma (L-inf) | HSJ {'max_iter': 20, 'max_eval': 300, 'init_eval': 100, 'init_size': 200} | timeout 300s | benign training records for the start: 2,000
+[2026-12-11 16:05:35] approx. gradient-estimation queries per record: 5,227 (+ binary/step searches, start search 200)
+[2026-12-11 16:05:37] == rf|n100_it20_ev300_ie100_is200: 100 records, 0 already in edge_iiotset_s42_rf_n100_it20_ev300_ie100_is200.jsonl
+[2026-12-11 16:05:56]    rf 10/100 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=10 timeouts=0 med.q=251 | 20s
+[2026-12-11 16:06:16]    rf 20/100 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=20 timeouts=0 med.q=251 | 39s
+[2026-12-11 16:06:35]    rf 30/100 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=30 timeouts=0 med.q=251 | 58s
+[2026-12-11 16:06:55]    rf 40/100 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=40 timeouts=0 med.q=251 | 78s
+[2026-12-11 16:07:14]    rf 50/100 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=50 timeouts=0 med.q=251 | 97s
+[2026-12-11 16:07:33]    rf 60/100 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=60 timeouts=0 med.q=251 | 117s
+[2026-12-11 16:07:53]    rf 70/100 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=70 timeouts=0 med.q=251 | 136s
+[2026-12-11 16:08:12]    rf 80/100 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=80 timeouts=0 med.q=251 | 156s
+[2026-12-11 16:08:32]    rf 90/100 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=90 timeouts=0 med.q=251 | 175s
+[2026-12-11 16:08:51]    rf 100/100 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=100 timeouts=0 med.q=251 | 195s
+[2026-12-11 16:08:51] rf|n100_it20_ev300_ie100_is200: {"0.1": {"k": 0, "n": 100, "rate": 0.0, "wilson95": [0.0, 0.037]}, "0.3": {"k": 0, "n": 100, "rate": 0.0, "wilson95": [0.0, 0.037]}, "1.0": {"k": 0, "n": 100, "rate": 0.0, "wilson95": [0.0, 0.037]}}
+[2026-12-11 16:08:51] == xgb|n100_it20_ev300_ie100_is200: 100 records, 0 already in edge_iiotset_s42_xgb_n100_it20_ev300_ie100_is200.jsonl
+[2026-12-11 16:08:53]    xgb 10/100 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=10 timeouts=0 med.q=251 | 2s
+[2026-12-11 16:08:55]    xgb 20/100 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=20 timeouts=0 med.q=251 | 3s
+[2026-12-11 16:08:56]    xgb 30/100 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=30 timeouts=0 med.q=251 | 5s
+[2026-12-11 16:08:58]    xgb 40/100 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=40 timeouts=0 med.q=251 | 6s
+[2026-12-11 16:09:00]    xgb 50/100 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=50 timeouts=0 med.q=251 | 8s
+[2026-12-11 16:09:01]    xgb 60/100 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=60 timeouts=0 med.q=251 | 10s
+[2026-12-11 16:09:03]    xgb 70/100 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=70 timeouts=0 med.q=251 | 11s
+[2026-12-11 16:09:04]    xgb 80/100 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=80 timeouts=0 med.q=251 | 13s
+[2026-12-11 16:09:06]    xgb 90/100 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=90 timeouts=0 med.q=251 | 14s
+[2026-12-11 16:09:08]    xgb 100/100 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=100 timeouts=0 med.q=251 | 16s
+[2026-12-11 16:09:08] xgb|n100_it20_ev300_ie100_is200: {"0.1": {"k": 0, "n": 100, "rate": 0.0, "wilson95": [0.0, 0.037]}, "0.3": {"k": 0, "n": 100, "rate": 0.0, "wilson95": [0.0, 0.037]}, "1.0": {"k": 0, "n": 100, "rate": 0.0, "wilson95": [0.0, 0.037]}}
+[2026-12-11 16:09:08] -> /home/workspace/quell-edge-llm-ids/results/v5/hsj_edge_iiotset_s42.json | DONE
+=== 2026-12-11 16:09:08 [cpu] hsj:ciciot2023-classic
+[2026-12-11 16:09:10] ciciot2023 s42: controllable=18 ['flow_duration', 'Header_Length', 'Rate', 'Srate', 'Duration', 'Tot sum', 'Min', 'Max', 'AVG', 'Std', 'Tot size', 'IAT', 'Number', 'Magnitue', 'Radius', 'Covariance', 'Variance', 'Weight'] | zero-sigma (fixed): []
+[2026-12-11 16:09:10] attack records: 300 (classical) / 300 (LLM, encoder) | budgets [0.1, 0.3, 1.0] sigma (L-inf) | HSJ {'max_iter': 50, 'max_eval': 1000, 'init_eval': 100, 'init_size': 1000} | timeout 600s | benign training records for the start: 2,000
+[2026-12-11 16:09:10] approx. gradient-estimation queries per record: 23,883 (+ binary/step searches, start search 200)
+[2026-12-11 16:09:12] == rf|n300_it50_ev1000_ie100_is1000: 300 records, 0 already in ciciot2023_s42_rf_n300_it50_ev1000_ie100_is1000.jsonl
+[2026-12-11 16:11:40]    rf 10/300 | b0.1=0.1 b0.3=0.1 b1.0=0.2 | no-start=5 timeouts=0 med.q=13038 | 147s
+[2026-12-11 16:14:16]    rf 20/300 | b0.1=0.05 b0.3=0.05 b1.0=0.1 | no-start=11 timeouts=0 med.q=1204 | 303s
+[2026-12-11 16:16:48]    rf 30/300 | b0.1=0.0333 b0.3=0.0333 b1.0=0.0667 | no-start=17 timeouts=0 med.q=1204 | 455s
+[2026-12-11 16:18:58]    rf 40/300 | b0.1=0.025 b0.3=0.025 b1.0=0.075 | no-start=24 timeouts=0 med.q=1204 | 585s
+[2026-12-11 16:21:36]    rf 50/300 | b0.1=0.02 b0.3=0.02 b1.0=0.06 | no-start=30 timeouts=0 med.q=1204 | 743s
+[2026-12-11 16:24:10]    rf 60/300 | b0.1=0.0167 b0.3=0.0167 b1.0=0.0667 | no-start=34 timeouts=0 med.q=1204 | 897s
+[2026-12-11 16:26:11]    rf 70/300 | b0.1=0.0143 b0.3=0.0143 b1.0=0.0571 | no-start=43 timeouts=0 med.q=1204 | 1018s
+[2026-12-11 16:29:46]    rf 80/300 | b0.1=0.0125 b0.3=0.0125 b1.0=0.0625 | no-start=47 timeouts=0 med.q=1204 | 1233s
+[2026-12-11 16:32:46]    rf 90/300 | b0.1=0.0111 b0.3=0.0111 b1.0=0.0667 | no-start=52 timeouts=0 med.q=1204 | 1413s
+[2026-12-11 16:35:41]    rf 100/300 | b0.1=0.01 b0.3=0.01 b1.0=0.06 | no-start=54 timeouts=0 med.q=1204 | 1588s
+[2026-12-11 16:38:56]    rf 110/300 | b0.1=0.0091 b0.3=0.0091 b1.0=0.0636 | no-start=58 timeouts=0 med.q=1204 | 1782s
+[2026-12-11 16:41:00]    rf 120/300 | b0.1=0.0083 b0.3=0.0083 b1.0=0.0583 | no-start=66 timeouts=0 med.q=1204 | 1907s
+[2026-12-11 16:44:24]    rf 130/300 | b0.1=0.0077 b0.3=0.0077 b1.0=0.0538 | no-start=71 timeouts=0 med.q=1204 | 2111s
+[2026-12-11 16:47:07]    rf 140/300 | b0.1=0.0071 b0.3=0.0071 b1.0=0.0571 | no-start=76 timeouts=0 med.q=1204 | 2273s
+[2026-12-11 16:49:26]    rf 150/300 | b0.1=0.0067 b0.3=0.0067 b1.0=0.0533 | no-start=82 timeouts=0 med.q=1204 | 2413s
+[2026-12-11 16:51:11]    rf 160/300 | b0.1=0.0063 b0.3=0.0063 b1.0=0.05 | no-start=88 timeouts=0 med.q=1204 | 2518s
+[2026-12-11 16:55:11]    rf 170/300 | b0.1=0.0059 b0.3=0.0059 b1.0=0.0706 | no-start=92 timeouts=0 med.q=1204 | 2758s
+[2026-12-11 16:58:26]    rf 180/300 | b0.1=0.0056 b0.3=0.0056 b1.0=0.0778 | no-start=95 timeouts=0 med.q=1204 | 2952s
+[2026-12-11 17:00:27]    rf 190/300 | b0.1=0.0053 b0.3=0.0053 b1.0=0.0737 | no-start=103 timeouts=0 med.q=1204 | 3074s
+[2026-12-11 17:02:16]    rf 200/300 | b0.1=0.005 b0.3=0.005 b1.0=0.07 | no-start=110 timeouts=0 med.q=1204 | 3183s
+[2026-12-11 17:04:56]    rf 210/300 | b0.1=0.0048 b0.3=0.0048 b1.0=0.0667 | no-start=113 timeouts=0 med.q=1204 | 3343s
+[2026-12-11 17:08:26]    rf 220/300 | b0.1=0.0045 b0.3=0.0045 b1.0=0.0636 | no-start=118 timeouts=0 med.q=1204 | 3552s
+[2026-12-11 17:11:46]    rf 230/300 | b0.1=0.0043 b0.3=0.0043 b1.0=0.0609 | no-start=121 timeouts=0 med.q=1204 | 3753s
+[2026-12-11 17:14:52]    rf 240/300 | b0.1=0.0042 b0.3=0.0042 b1.0=0.0625 | no-start=126 timeouts=0 med.q=1204 | 3939s
+[2026-12-11 17:17:26]    rf 250/300 | b0.1=0.004 b0.3=0.004 b1.0=0.06 | no-start=132 timeouts=0 med.q=1204 | 4093s
+[2026-12-11 17:20:11]    rf 260/300 | b0.1=0.0038 b0.3=0.0038 b1.0=0.0654 | no-start=138 timeouts=0 med.q=1204 | 4258s
+[2026-12-11 17:21:54]    rf 270/300 | b0.1=0.0074 b0.3=0.0074 b1.0=0.0667 | no-start=144 timeouts=0 med.q=1204 | 4361s
+[2026-12-11 17:25:23]    rf 280/300 | b0.1=0.0071 b0.3=0.0071 b1.0=0.0679 | no-start=147 timeouts=0 med.q=1204 | 4569s
+[2026-12-11 17:28:59]    rf 290/300 | b0.1=0.0069 b0.3=0.0069 b1.0=0.0724 | no-start=151 timeouts=0 med.q=1204 | 4786s
+[2026-12-11 17:31:26]    rf 300/300 | b0.1=0.0067 b0.3=0.0067 b1.0=0.07 | no-start=158 timeouts=0 med.q=1204 | 4933s
+[2026-12-11 17:31:26] rf|n300_it50_ev1000_ie100_is1000: {"0.1": {"k": 2, "n": 300, "rate": 0.0067, "wilson95": [0.0018, 0.024]}, "0.3": {"k": 2, "n": 300, "rate": 0.0067, "wilson95": [0.0018, 0.024]}, "1.0": {"k": 21, "n": 300, "rate": 0.07, "wilson95": [0.0462, 0.1046]}}
+[2026-12-11 17:31:26] == xgb|n300_it50_ev1000_ie100_is1000: 300 records, 0 already in ciciot2023_s42_xgb_n300_it50_ev1000_ie100_is1000.jsonl
+[2026-12-11 17:32:04]    xgb 10/300 | b0.1=0.2 b0.3=0.4 b1.0=0.4 | no-start=2 timeouts=0 med.q=25062 | 37s
+[2026-12-11 17:32:38]    xgb 20/300 | b0.1=0.15 b0.3=0.35 b1.0=0.4 | no-start=5 timeouts=0 med.q=24997 | 71s
+[2026-12-11 17:33:15]    xgb 30/300 | b0.1=0.1333 b0.3=0.3333 b1.0=0.3667 | no-start=6 timeouts=0 med.q=25053 | 109s
+[2026-12-11 17:33:52]    xgb 40/300 | b0.1=0.125 b0.3=0.325 b1.0=0.375 | no-start=8 timeouts=0 med.q=25006 | 145s
+[2026-12-11 17:34:29]    xgb 50/300 | b0.1=0.1 b0.3=0.3 b1.0=0.38 | no-start=9 timeouts=0 med.q=25045 | 182s
+[2026-12-11 17:45:08]    xgb 60/300 | b0.1=0.1167 b0.3=0.3 b1.0=0.4 | no-start=9 timeouts=1 med.q=25092 | 822s
+[2026-12-11 17:45:50]    xgb 70/300 | b0.1=0.1 b0.3=0.3 b1.0=0.3857 | no-start=11 timeouts=1 med.q=25092 | 863s
+[2026-12-11 17:46:28]    xgb 80/300 | b0.1=0.125 b0.3=0.3375 b1.0=0.425 | no-start=12 timeouts=1 med.q=25015 | 902s
+[2026-12-11 17:47:28]    xgb 90/300 | b0.1=0.1444 b0.3=0.3444 b1.0=0.4444 | no-start=13 timeouts=1 med.q=25015 | 961s
+[2026-12-11 17:48:06]    xgb 100/300 | b0.1=0.16 b0.3=0.36 b1.0=0.45 | no-start=13 timeouts=1 med.q=25023 | 999s
+[2026-12-11 17:48:49]    xgb 110/300 | b0.1=0.1545 b0.3=0.3727 b1.0=0.4636 | no-start=15 timeouts=1 med.q=25023 | 1043s
+[2026-12-11 17:49:26]    xgb 120/300 | b0.1=0.1417 b0.3=0.3667 b1.0=0.45 | no-start=18 timeouts=1 med.q=25016 | 1080s
+[2026-12-11 17:50:05]    xgb 130/300 | b0.1=0.1308 b0.3=0.3615 b1.0=0.4385 | no-start=19 timeouts=1 med.q=25023 | 1118s
+[2026-12-11 17:50:48]    xgb 140/300 | b0.1=0.1286 b0.3=0.3643 b1.0=0.4429 | no-start=19 timeouts=1 med.q=25042 | 1161s
+[2026-12-11 17:51:29]    xgb 150/300 | b0.1=0.12 b0.3=0.36 b1.0=0.44 | no-start=20 timeouts=1 med.q=25045 | 1203s
+[2026-12-11 17:52:09]    xgb 160/300 | b0.1=0.1125 b0.3=0.3563 b1.0=0.4375 | no-start=22 timeouts=1 med.q=25045 | 1242s
+[2026-12-11 17:52:47]    xgb 170/300 | b0.1=0.1176 b0.3=0.3647 b1.0=0.4471 | no-start=24 timeouts=1 med.q=25045 | 1280s
+[2026-12-11 17:53:23]    xgb 180/300 | b0.1=0.1167 b0.3=0.3667 b1.0=0.4444 | no-start=25 timeouts=1 med.q=25045 | 1316s
+[2026-12-11 17:53:57]    xgb 190/300 | b0.1=0.1105 b0.3=0.3684 b1.0=0.4474 | no-start=27 timeouts=1 med.q=25042 | 1350s
+[2026-12-11 18:04:30]    xgb 200/300 | b0.1=0.11 b0.3=0.375 b1.0=0.45 | no-start=28 timeouts=2 med.q=25038 | 1983s
+[2026-12-11 18:05:07]    xgb 210/300 | b0.1=0.1143 b0.3=0.381 b1.0=0.4619 | no-start=29 timeouts=2 med.q=25038 | 2021s
+[2026-12-11 18:05:55]    xgb 220/300 | b0.1=0.1091 b0.3=0.3727 b1.0=0.4591 | no-start=29 timeouts=2 med.q=25048 | 2069s
+[2026-12-11 18:06:38]    xgb 230/300 | b0.1=0.1043 b0.3=0.3739 b1.0=0.4652 | no-start=29 timeouts=2 med.q=25048 | 2111s
+[2026-12-11 18:07:23]    xgb 240/300 | b0.1=0.1 b0.3=0.3625 b1.0=0.4625 | no-start=31 timeouts=2 med.q=25060 | 2156s
+[2026-12-11 18:07:59]    xgb 250/300 | b0.1=0.096 b0.3=0.36 b1.0=0.464 | no-start=33 timeouts=2 med.q=25060 | 2192s
+[2026-12-11 18:08:43]    xgb 260/300 | b0.1=0.0962 b0.3=0.3615 b1.0=0.4654 | no-start=34 timeouts=2 med.q=25069 | 2236s
+[2026-12-11 18:09:28]    xgb 270/300 | b0.1=0.0963 b0.3=0.3593 b1.0=0.4593 | no-start=35 timeouts=2 med.q=25081 | 2281s
+[2026-12-11 18:10:06]    xgb 280/300 | b0.1=0.1036 b0.3=0.3643 b1.0=0.4607 | no-start=35 timeouts=2 med.q=25081 | 2319s
+[2026-12-11 18:10:46]    xgb 290/300 | b0.1=0.1034 b0.3=0.369 b1.0=0.4655 | no-start=36 timeouts=2 med.q=25081 | 2359s
+[2026-12-11 18:11:22]    xgb 300/300 | b0.1=0.1 b0.3=0.3633 b1.0=0.4567 | no-start=38 timeouts=2 med.q=25089 | 2395s
+[2026-12-11 18:11:22] xgb|n300_it50_ev1000_ie100_is1000: {"0.1": {"k": 30, "n": 300, "rate": 0.1, "wilson95": [0.0709, 0.1392]}, "0.3": {"k": 109, "n": 300, "rate": 0.3633, "wilson95": [0.311, 0.4192]}, "1.0": {"k": 137, "n": 300, "rate": 0.4567, "wilson95": [0.4012, 0.5132]}}
+[2026-12-11 18:11:22] -> /home/workspace/quell-edge-llm-ids/results/v5/hsj_ciciot2023_s42.json | DONE
+=== 2026-12-11 18:11:22 [cpu] hsj:ciciot2023-classic-matched
+[2026-12-11 18:11:24] ciciot2023 s42: controllable=18 ['flow_duration', 'Header_Length', 'Rate', 'Srate', 'Duration', 'Tot sum', 'Min', 'Max', 'AVG', 'Std', 'Tot size', 'IAT', 'Number', 'Magnitue', 'Radius', 'Covariance', 'Variance', 'Weight'] | zero-sigma (fixed): []
+[2026-12-11 18:11:24] attack records: 100 (classical) / 100 (LLM, encoder) | budgets [0.1, 0.3, 1.0] sigma (L-inf) | HSJ {'max_iter': 20, 'max_eval': 300, 'init_eval': 100, 'init_size': 200} | timeout 300s | benign training records for the start: 2,000
+[2026-12-11 18:11:24] approx. gradient-estimation queries per record: 5,227 (+ binary/step searches, start search 200)
+[2026-12-11 18:11:26] == rf|n100_it20_ev300_ie100_is200: 100 records, 0 already in ciciot2023_s42_rf_n100_it20_ev300_ie100_is200.jsonl
+[2026-12-11 18:12:21]    rf 10/100 | b0.1=0.2 b0.3=0.2 b1.0=0.3 | no-start=5 timeouts=0 med.q=3046 | 53s
+[2026-12-11 18:13:07]    rf 20/100 | b0.1=0.1 b0.3=0.1 b1.0=0.25 | no-start=10 timeouts=0 med.q=3046 | 100s
+[2026-12-11 18:14:13]    rf 30/100 | b0.1=0.0667 b0.3=0.0667 b1.0=0.2667 | no-start=12 timeouts=0 med.q=5864 | 166s
+[2026-12-11 18:15:15]    rf 40/100 | b0.1=0.05 b0.3=0.05 b1.0=0.2 | no-start=16 timeouts=0 med.q=5880 | 228s
+[2026-12-11 18:15:55]    rf 50/100 | b0.1=0.04 b0.3=0.04 b1.0=0.18 | no-start=22 timeouts=0 med.q=5864 | 268s
+[2026-12-11 18:16:59]    rf 60/100 | b0.1=0.0333 b0.3=0.0333 b1.0=0.1667 | no-start=26 timeouts=0 med.q=5869 | 332s
+[2026-12-11 18:17:50]    rf 70/100 | b0.1=0.0286 b0.3=0.0286 b1.0=0.1571 | no-start=31 timeouts=0 med.q=5869 | 383s
+[2026-12-11 18:18:40]    rf 80/100 | b0.1=0.025 b0.3=0.025 b1.0=0.1625 | no-start=35 timeouts=0 med.q=5869 | 432s
+[2026-12-11 18:19:49]    rf 90/100 | b0.1=0.0222 b0.3=0.0222 b1.0=0.1444 | no-start=37 timeouts=0 med.q=5891 | 502s
+[2026-12-11 18:20:47]    rf 100/100 | b0.1=0.02 b0.3=0.02 b1.0=0.13 | no-start=42 timeouts=0 med.q=5880 | 560s
+[2026-12-11 18:20:47] rf|n100_it20_ev300_ie100_is200: {"0.1": {"k": 2, "n": 100, "rate": 0.02, "wilson95": [0.0055, 0.07]}, "0.3": {"k": 2, "n": 100, "rate": 0.02, "wilson95": [0.0055, 0.07]}, "1.0": {"k": 13, "n": 100, "rate": 0.13, "wilson95": [0.0776, 0.2098]}}
+[2026-12-11 18:20:47] == xgb|n100_it20_ev300_ie100_is200: 100 records, 0 already in ciciot2023_s42_xgb_n100_it20_ev300_ie100_is200.jsonl
+[2026-12-11 18:21:03]    xgb 10/100 | b0.1=0.3 b0.3=0.4 b1.0=0.4 | no-start=0 timeouts=0 med.q=5879 | 15s
+[2026-12-11 18:21:15]    xgb 20/100 | b0.1=0.3 b0.3=0.4 b1.0=0.4 | no-start=3 timeouts=0 med.q=5879 | 27s
+[2026-12-11 18:21:32]    xgb 30/100 | b0.1=0.2333 b0.3=0.3667 b1.0=0.4667 | no-start=3 timeouts=0 med.q=5877 | 44s
+[2026-12-11 18:21:44]    xgb 40/100 | b0.1=0.175 b0.3=0.35 b1.0=0.475 | no-start=4 timeouts=0 med.q=5873 | 56s
+[2026-12-11 18:21:57]    xgb 50/100 | b0.1=0.16 b0.3=0.34 b1.0=0.46 | no-start=5 timeouts=0 med.q=5868 | 69s
+[2026-12-11 18:22:11]    xgb 60/100 | b0.1=0.15 b0.3=0.35 b1.0=0.5 | no-start=5 timeouts=0 med.q=5868 | 83s
+[2026-12-11 18:22:24]    xgb 70/100 | b0.1=0.1286 b0.3=0.3571 b1.0=0.5143 | no-start=7 timeouts=0 med.q=5863 | 96s
+[2026-12-11 18:22:38]    xgb 80/100 | b0.1=0.1375 b0.3=0.375 b1.0=0.525 | no-start=7 timeouts=0 med.q=5862 | 110s
+[2026-12-11 18:22:52]    xgb 90/100 | b0.1=0.1222 b0.3=0.3778 b1.0=0.5556 | no-start=7 timeouts=0 med.q=5859 | 124s
+[2026-12-11 18:23:04]    xgb 100/100 | b0.1=0.12 b0.3=0.38 b1.0=0.56 | no-start=8 timeouts=0 med.q=5857 | 136s
+[2026-12-11 18:23:04] xgb|n100_it20_ev300_ie100_is200: {"0.1": {"k": 12, "n": 100, "rate": 0.12, "wilson95": [0.07, 0.1981]}, "0.3": {"k": 38, "n": 100, "rate": 0.38, "wilson95": [0.291, 0.4779]}, "1.0": {"k": 56, "n": 100, "rate": 0.56, "wilson95": [0.4623, 0.6533]}}
+[2026-12-11 18:23:04] -> /home/workspace/quell-edge-llm-ids/results/v5/hsj_ciciot2023_s42.json | DONE
+=== 2026-12-11 18:23:05 [cpu] hsj:nbaiot-classic
+[2026-12-11 18:23:07] nbaiot s42: controllable=70 ['MI_dir_L5_mean', 'MI_dir_L5_variance', 'MI_dir_L3_mean', 'MI_dir_L3_variance', 'MI_dir_L1_mean', 'MI_dir_L1_variance', 'MI_dir_L0.1_mean', 'MI_dir_L0.1_variance', 'MI_dir_L0.01_mean', 'MI_dir_L0.01_variance', 'H_L5_mean', 'H_L5_variance', 'H_L3_mean', 'H_L3_variance', 'H_L1_mean', 'H_L1_variance', 'H_L0.1_mean', 'H_L0.1_variance', 'H_L0.01_mean', 'H_L0.01_variance', 'HH_L5_mean', 'HH_L5_std', 'HH_L5_magnitude', 'HH_L5_radius', 'HH_L3_mean', 'HH_L3_std', 'HH_L3_magnitude', 'HH_L3_radius', 'HH_L1_mean', 'HH_L1_std', 'HH_L1_magnitude', 'HH_L1_radius', 'HH_L0.1_mean', 'HH_L0.1_std', 'HH_L0.1_magnitude', 'HH_L0.1_radius', 'HH_L0.01_mean', 'HH_L0.01_std', 'HH_L0.01_magnitude', 'HH_L0.01_radius', 'HH_jit_L5_mean', 'HH_jit_L5_variance', 'HH_jit_L3_mean', 'HH_jit_L3_variance', 'HH_jit_L1_mean', 'HH_jit_L1_variance', 'HH_jit_L0.1_mean', 'HH_jit_L0.1_variance', 'HH_jit_L0.01_mean', 'HH_jit_L0.01_variance', 'HpHp_L5_mean', 'HpHp_L5_std', 'HpHp_L5_magnitude', 'HpHp_L5_radius', 'HpHp_L3_mean', 'HpHp_L3_std', 'HpHp_L3_magnitude', 'HpHp_L3_radius', 'HpHp_L1_mean', 'HpHp_L1_std', 'HpHp_L1_magnitude', 'HpHp_L1_radius', 'HpHp_L0.1_mean', 'HpHp_L0.1_std', 'HpHp_L0.1_magnitude', 'HpHp_L0.1_radius', 'HpHp_L0.01_mean', 'HpHp_L0.01_std', 'HpHp_L0.01_magnitude', 'HpHp_L0.01_radius'] | zero-sigma (fixed): []
+[2026-12-11 18:23:07] attack records: 300 (classical) / 300 (LLM, encoder) | budgets [0.1, 0.3, 1.0] sigma (L-inf) | HSJ {'max_iter': 50, 'max_eval': 1000, 'init_eval': 100, 'init_size': 1000} | timeout 600s | benign training records for the start: 2,000
+[2026-12-11 18:23:07] approx. gradient-estimation queries per record: 23,883 (+ binary/step searches, start search 200)
+[2026-12-11 18:23:10] == rf|n300_it50_ev1000_ie100_is1000: 300 records, 0 already in nbaiot_s42_rf_n300_it50_ev1000_ie100_is1000.jsonl
+[2026-12-11 18:24:45]    rf 10/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=10 timeouts=0 med.q=1204 | 95s
+[2026-12-11 18:26:18]    rf 20/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=20 timeouts=0 med.q=1204 | 188s
+[2026-12-11 18:27:52]    rf 30/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=30 timeouts=0 med.q=1204 | 282s
+[2026-12-11 18:29:26]    rf 40/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=40 timeouts=0 med.q=1204 | 376s
+[2026-12-11 18:31:20]    rf 50/300 | b0.1=0.04 b0.3=0.04 b1.0=0.04 | no-start=41 timeouts=0 med.q=1204 | 490s
+[2026-12-11 18:32:52]    rf 60/300 | b0.1=0.1833 b0.3=0.1833 b1.0=0.1833 | no-start=41 timeouts=0 med.q=1204 | 582s
+[2026-12-11 18:34:20]    rf 70/300 | b0.1=0.3 b0.3=0.3 b1.0=0.3 | no-start=41 timeouts=0 med.q=1204 | 670s
+[2026-12-11 18:35:49]    rf 80/300 | b0.1=0.3875 b0.3=0.3875 b1.0=0.3875 | no-start=41 timeouts=0 med.q=1204 | 759s
+[2026-12-11 18:37:18]    rf 90/300 | b0.1=0.4556 b0.3=0.4556 b1.0=0.4556 | no-start=41 timeouts=0 med.q=24877 | 848s
+[2026-12-11 18:38:46]    rf 100/300 | b0.1=0.51 b0.3=0.51 b1.0=0.51 | no-start=41 timeouts=0 med.q=24881 | 936s
+[2026-12-11 18:40:14]    rf 110/300 | b0.1=0.5545 b0.3=0.5545 b1.0=0.5545 | no-start=41 timeouts=0 med.q=24882 | 1024s
+[2026-12-11 18:41:41]    rf 120/300 | b0.1=0.5917 b0.3=0.5917 b1.0=0.5917 | no-start=41 timeouts=0 med.q=24884 | 1111s
+[2026-12-11 18:43:12]    rf 130/300 | b0.1=0.6231 b0.3=0.6231 b1.0=0.6231 | no-start=41 timeouts=0 med.q=24891 | 1202s
+[2026-12-11 18:44:40]    rf 140/300 | b0.1=0.65 b0.3=0.65 b1.0=0.65 | no-start=41 timeouts=0 med.q=24891 | 1290s
+[2026-12-11 18:46:09]    rf 150/300 | b0.1=0.6733 b0.3=0.6733 b1.0=0.6733 | no-start=41 timeouts=0 med.q=24891 | 1379s
+[2026-12-11 18:47:42]    rf 160/300 | b0.1=0.6375 b0.3=0.6375 b1.0=0.6375 | no-start=50 timeouts=0 med.q=24885 | 1472s
+[2026-12-11 18:49:16]    rf 170/300 | b0.1=0.6 b0.3=0.6 b1.0=0.6 | no-start=60 timeouts=0 med.q=24883 | 1566s
+[2026-12-11 18:50:56]    rf 180/300 | b0.1=0.5667 b0.3=0.5667 b1.0=0.5667 | no-start=69 timeouts=0 med.q=24881 | 1666s
+[2026-12-11 18:52:52]    rf 190/300 | b0.1=0.5368 b0.3=0.5368 b1.0=0.5368 | no-start=75 timeouts=0 med.q=24881 | 1782s
+[2026-12-11 18:54:52]    rf 200/300 | b0.1=0.51 b0.3=0.51 b1.0=0.515 | no-start=80 timeouts=0 med.q=24881 | 1902s
+[2026-12-11 18:56:31]    rf 210/300 | b0.1=0.4857 b0.3=0.4857 b1.0=0.4952 | no-start=87 timeouts=0 med.q=24881 | 2001s
+[2026-12-11 18:58:05]    rf 220/300 | b0.1=0.4636 b0.3=0.4636 b1.0=0.4727 | no-start=97 timeouts=0 med.q=24878 | 2095s
+[2026-12-11 18:59:39]    rf 230/300 | b0.1=0.4435 b0.3=0.4435 b1.0=0.4522 | no-start=107 timeouts=0 med.q=24869 | 2189s
+[2026-12-11 19:01:20]    rf 240/300 | b0.1=0.425 b0.3=0.425 b1.0=0.4333 | no-start=116 timeouts=0 med.q=24862 | 2290s
+[2026-12-11 19:03:16]    rf 250/300 | b0.1=0.408 b0.3=0.408 b1.0=0.416 | no-start=123 timeouts=0 med.q=24850 | 2406s
+[2026-12-11 19:05:01]    rf 260/300 | b0.1=0.3923 b0.3=0.3923 b1.0=0.4 | no-start=132 timeouts=0 med.q=1204 | 2511s
+[2026-12-11 19:06:46]    rf 270/300 | b0.1=0.3778 b0.3=0.3778 b1.0=0.3852 | no-start=140 timeouts=0 med.q=1204 | 2616s
+[2026-12-11 19:08:28]    rf 280/300 | b0.1=0.3643 b0.3=0.3643 b1.0=0.3714 | no-start=149 timeouts=0 med.q=1204 | 2718s
+[2026-12-11 19:10:03]    rf 290/300 | b0.1=0.3517 b0.3=0.3517 b1.0=0.3586 | no-start=159 timeouts=0 med.q=1204 | 2813s
+[2026-12-11 19:11:42]    rf 300/300 | b0.1=0.34 b0.3=0.34 b1.0=0.3467 | no-start=168 timeouts=0 med.q=1204 | 2912s
+[2026-12-11 19:11:42] rf|n300_it50_ev1000_ie100_is1000: {"0.1": {"k": 102, "n": 300, "rate": 0.34, "wilson95": [0.2887, 0.3953]}, "0.3": {"k": 102, "n": 300, "rate": 0.34, "wilson95": [0.2887, 0.3953]}, "1.0": {"k": 104, "n": 300, "rate": 0.3467, "wilson95": [0.2951, 0.4022]}}
+[2026-12-11 19:11:42] == xgb|n300_it50_ev1000_ie100_is1000: 300 records, 0 already in nbaiot_s42_xgb_n300_it50_ev1000_ie100_is1000.jsonl
+[2026-12-11 19:11:48]    xgb 10/300 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=10 timeouts=0 med.q=1204 | 5s
+[2026-12-11 19:11:56]    xgb 20/300 | b0.1=0.15 b0.3=0.15 b1.0=0.15 | no-start=17 timeouts=0 med.q=1204 | 13s
+[2026-12-11 19:12:02]    xgb 30/300 | b0.1=0.2667 b0.3=0.2667 b1.0=0.2667 | no-start=22 timeouts=0 med.q=1204 | 19s
+[2026-12-11 19:12:10]    xgb 40/300 | b0.1=0.45 b0.3=0.45 b1.0=0.45 | no-start=22 timeouts=0 med.q=1204 | 27s
+[2026-12-11 19:12:17]    xgb 50/300 | b0.1=0.56 b0.3=0.56 b1.0=0.56 | no-start=22 timeouts=0 med.q=24830 | 34s
+[2026-12-11 19:12:24]    xgb 60/300 | b0.1=0.6333 b0.3=0.6333 b1.0=0.6333 | no-start=22 timeouts=0 med.q=24819 | 42s
+[2026-12-11 19:12:31]    xgb 70/300 | b0.1=0.6857 b0.3=0.6857 b1.0=0.6857 | no-start=22 timeouts=0 med.q=24817 | 49s
+[2026-12-11 19:12:38]    xgb 80/300 | b0.1=0.725 b0.3=0.725 b1.0=0.725 | no-start=22 timeouts=0 med.q=24817 | 56s
+[2026-12-11 19:12:46]    xgb 90/300 | b0.1=0.7556 b0.3=0.7556 b1.0=0.7556 | no-start=22 timeouts=0 med.q=24817 | 63s
+[2026-12-11 19:12:53]    xgb 100/300 | b0.1=0.78 b0.3=0.78 b1.0=0.78 | no-start=22 timeouts=0 med.q=24816 | 70s
+[2026-12-11 19:13:00]    xgb 110/300 | b0.1=0.8 b0.3=0.8 b1.0=0.8 | no-start=22 timeouts=0 med.q=24815 | 77s
+[2026-12-11 19:13:07]    xgb 120/300 | b0.1=0.8167 b0.3=0.8167 b1.0=0.8167 | no-start=22 timeouts=0 med.q=24815 | 84s
+[2026-12-11 19:13:14]    xgb 130/300 | b0.1=0.8308 b0.3=0.8308 b1.0=0.8308 | no-start=22 timeouts=0 med.q=24816 | 91s
+[2026-12-11 19:13:21]    xgb 140/300 | b0.1=0.8429 b0.3=0.8429 b1.0=0.8429 | no-start=22 timeouts=0 med.q=24813 | 98s
+[2026-12-11 19:13:28]    xgb 150/300 | b0.1=0.8533 b0.3=0.8533 b1.0=0.8533 | no-start=22 timeouts=0 med.q=24813 | 105s
+[2026-12-11 19:13:35]    xgb 160/300 | b0.1=0.8063 b0.3=0.8063 b1.0=0.8625 | no-start=22 timeouts=0 med.q=24813 | 112s
+[2026-12-11 19:13:42]    xgb 170/300 | b0.1=0.7588 b0.3=0.7588 b1.0=0.8706 | no-start=22 timeouts=0 med.q=24813 | 120s
+[2026-12-11 19:13:50]    xgb 180/300 | b0.1=0.7167 b0.3=0.7167 b1.0=0.8778 | no-start=22 timeouts=0 med.q=24814 | 127s
+[2026-12-11 19:13:57]    xgb 190/300 | b0.1=0.7263 b0.3=0.7263 b1.0=0.8842 | no-start=22 timeouts=0 med.q=24816 | 134s
+[2026-12-11 19:14:04]    xgb 200/300 | b0.1=0.74 b0.3=0.74 b1.0=0.89 | no-start=22 timeouts=0 med.q=24817 | 142s
+[2026-12-11 19:14:12]    xgb 210/300 | b0.1=0.7524 b0.3=0.7524 b1.0=0.8952 | no-start=22 timeouts=0 med.q=24819 | 149s
+[2026-12-11 19:14:19]    xgb 220/300 | b0.1=0.7636 b0.3=0.7636 b1.0=0.9 | no-start=22 timeouts=0 med.q=24820 | 156s
+[2026-12-11 19:14:26]    xgb 230/300 | b0.1=0.7739 b0.3=0.7739 b1.0=0.9043 | no-start=22 timeouts=0 med.q=24821 | 164s
+[2026-12-11 19:14:34]    xgb 240/300 | b0.1=0.7792 b0.3=0.7833 b1.0=0.9083 | no-start=22 timeouts=0 med.q=24822 | 171s
+[2026-12-11 19:14:41]    xgb 250/300 | b0.1=0.784 b0.3=0.792 b1.0=0.912 | no-start=22 timeouts=0 med.q=24822 | 178s
+[2026-12-11 19:14:48]    xgb 260/300 | b0.1=0.7846 b0.3=0.7962 b1.0=0.9154 | no-start=22 timeouts=0 med.q=24822 | 185s
+[2026-12-11 19:14:55]    xgb 270/300 | b0.1=0.7889 b0.3=0.8037 b1.0=0.9185 | no-start=22 timeouts=0 med.q=24823 | 192s
+[2026-12-11 19:15:02]    xgb 280/300 | b0.1=0.7607 b0.3=0.7929 b1.0=0.9214 | no-start=22 timeouts=0 med.q=24823 | 200s
+[2026-12-11 19:15:10]    xgb 290/300 | b0.1=0.7345 b0.3=0.7759 b1.0=0.9241 | no-start=22 timeouts=0 med.q=24823 | 207s
+[2026-12-11 19:15:17]    xgb 300/300 | b0.1=0.71 b0.3=0.7533 b1.0=0.9267 | no-start=22 timeouts=0 med.q=24824 | 214s
+[2026-12-11 19:15:17] xgb|n300_it50_ev1000_ie100_is1000: {"0.1": {"k": 213, "n": 300, "rate": 0.71, "wilson95": [0.6563, 0.7584]}, "0.3": {"k": 226, "n": 300, "rate": 0.7533, "wilson95": [0.7016, 0.7987]}, "1.0": {"k": 278, "n": 300, "rate": 0.9267, "wilson95": [0.8915, 0.9511]}}
+[2026-12-11 19:15:17] -> /home/workspace/quell-edge-llm-ids/results/v5/hsj_nbaiot_s42.json | DONE
+=== 2026-12-11 19:15:17 [cpu] hsj:nbaiot-classic-matched
+[2026-12-11 19:15:20] nbaiot s42: controllable=70 ['MI_dir_L5_mean', 'MI_dir_L5_variance', 'MI_dir_L3_mean', 'MI_dir_L3_variance', 'MI_dir_L1_mean', 'MI_dir_L1_variance', 'MI_dir_L0.1_mean', 'MI_dir_L0.1_variance', 'MI_dir_L0.01_mean', 'MI_dir_L0.01_variance', 'H_L5_mean', 'H_L5_variance', 'H_L3_mean', 'H_L3_variance', 'H_L1_mean', 'H_L1_variance', 'H_L0.1_mean', 'H_L0.1_variance', 'H_L0.01_mean', 'H_L0.01_variance', 'HH_L5_mean', 'HH_L5_std', 'HH_L5_magnitude', 'HH_L5_radius', 'HH_L3_mean', 'HH_L3_std', 'HH_L3_magnitude', 'HH_L3_radius', 'HH_L1_mean', 'HH_L1_std', 'HH_L1_magnitude', 'HH_L1_radius', 'HH_L0.1_mean', 'HH_L0.1_std', 'HH_L0.1_magnitude', 'HH_L0.1_radius', 'HH_L0.01_mean', 'HH_L0.01_std', 'HH_L0.01_magnitude', 'HH_L0.01_radius', 'HH_jit_L5_mean', 'HH_jit_L5_variance', 'HH_jit_L3_mean', 'HH_jit_L3_variance', 'HH_jit_L1_mean', 'HH_jit_L1_variance', 'HH_jit_L0.1_mean', 'HH_jit_L0.1_variance', 'HH_jit_L0.01_mean', 'HH_jit_L0.01_variance', 'HpHp_L5_mean', 'HpHp_L5_std', 'HpHp_L5_magnitude', 'HpHp_L5_radius', 'HpHp_L3_mean', 'HpHp_L3_std', 'HpHp_L3_magnitude', 'HpHp_L3_radius', 'HpHp_L1_mean', 'HpHp_L1_std', 'HpHp_L1_magnitude', 'HpHp_L1_radius', 'HpHp_L0.1_mean', 'HpHp_L0.1_std', 'HpHp_L0.1_magnitude', 'HpHp_L0.1_radius', 'HpHp_L0.01_mean', 'HpHp_L0.01_std', 'HpHp_L0.01_magnitude', 'HpHp_L0.01_radius'] | zero-sigma (fixed): []
+[2026-12-11 19:15:20] attack records: 100 (classical) / 100 (LLM, encoder) | budgets [0.1, 0.3, 1.0] sigma (L-inf) | HSJ {'max_iter': 20, 'max_eval': 300, 'init_eval': 100, 'init_size': 200} | timeout 300s | benign training records for the start: 2,000
+[2026-12-11 19:15:20] approx. gradient-estimation queries per record: 5,227 (+ binary/step searches, start search 200)
+[2026-12-11 19:15:23] == rf|n100_it20_ev300_ie100_is200: 100 records, 0 already in nbaiot_s42_rf_n100_it20_ev300_ie100_is200.jsonl
+[2026-12-11 19:15:42]    rf 10/100 | b0.1=0.0 b0.3=0.0 b1.0=0.0 | no-start=10 timeouts=0 med.q=404 | 19s
+[2026-12-11 19:16:09]    rf 20/100 | b0.1=0.2 b0.3=0.25 b1.0=0.25 | no-start=15 timeouts=0 med.q=404 | 46s
+[2026-12-11 19:16:44]    rf 30/100 | b0.1=0.4667 b0.3=0.5 b1.0=0.5 | no-start=15 timeouts=0 med.q=3064 | 81s
+[2026-12-11 19:17:19]    rf 40/100 | b0.1=0.6 b0.3=0.625 b1.0=0.625 | no-start=15 timeouts=0 med.q=5751 | 116s
+[2026-12-11 19:17:53]    rf 50/100 | b0.1=0.68 b0.3=0.7 b1.0=0.7 | no-start=15 timeouts=0 med.q=5753 | 151s
+[2026-12-11 19:18:17]    rf 60/100 | b0.1=0.5667 b0.3=0.5833 b1.0=0.5833 | no-start=24 timeouts=0 med.q=5749 | 174s
+[2026-12-11 19:18:39]    rf 70/100 | b0.1=0.4857 b0.3=0.5 b1.0=0.5 | no-start=33 timeouts=0 med.q=5741 | 196s
+[2026-12-11 19:18:58]    rf 80/100 | b0.1=0.425 b0.3=0.4375 b1.0=0.4375 | no-start=43 timeouts=0 med.q=404 | 215s
+[2026-12-11 19:19:19]    rf 90/100 | b0.1=0.3778 b0.3=0.3889 b1.0=0.3889 | no-start=52 timeouts=0 med.q=404 | 236s
+[2026-12-11 19:19:38]    rf 100/100 | b0.1=0.34 b0.3=0.35 b1.0=0.35 | no-start=62 timeouts=0 med.q=404 | 255s
+[2026-12-11 19:19:38] rf|n100_it20_ev300_ie100_is200: {"0.1": {"k": 34, "n": 100, "rate": 0.34, "wilson95": [0.2546, 0.4372]}, "0.3": {"k": 35, "n": 100, "rate": 0.35, "wilson95": [0.2636, 0.4475]}, "1.0": {"k": 35, "n": 100, "rate": 0.35, "wilson95": [0.2636, 0.4475]}}
+[2026-12-11 19:19:38] == xgb|n100_it20_ev300_ie100_is200: 100 records, 0 already in nbaiot_s42_xgb_n100_it20_ev300_ie100_is200.jsonl
+[2026-12-11 19:19:41]    xgb 10/100 | b0.1=0.4 b0.3=0.4 b1.0=0.4 | no-start=6 timeouts=0 med.q=404 | 2s
+[2026-12-11 19:19:43]    xgb 20/100 | b0.1=0.7 b0.3=0.7 b1.0=0.7 | no-start=6 timeouts=0 med.q=5728 | 5s
+[2026-12-11 19:19:46]    xgb 30/100 | b0.1=0.8 b0.3=0.8 b1.0=0.8 | no-start=6 timeouts=0 med.q=5725 | 7s
+[2026-12-11 19:19:48]    xgb 40/100 | b0.1=0.85 b0.3=0.85 b1.0=0.85 | no-start=6 timeouts=0 med.q=5724 | 9s
+[2026-12-11 19:19:50]    xgb 50/100 | b0.1=0.88 b0.3=0.88 b1.0=0.88 | no-start=6 timeouts=0 med.q=5724 | 12s
+[2026-12-11 19:19:53]    xgb 60/100 | b0.1=0.7833 b0.3=0.8 b1.0=0.9 | no-start=6 timeouts=0 med.q=5727 | 14s
+[2026-12-11 19:19:55]    xgb 70/100 | b0.1=0.8143 b0.3=0.8286 b1.0=0.9143 | no-start=6 timeouts=0 med.q=5729 | 17s
+[2026-12-11 19:19:58]    xgb 80/100 | b0.1=0.8375 b0.3=0.85 b1.0=0.925 | no-start=6 timeouts=0 med.q=5730 | 19s
+[2026-12-11 19:20:00]    xgb 90/100 | b0.1=0.8556 b0.3=0.8667 b1.0=0.9333 | no-start=6 timeouts=0 med.q=5730 | 21s
+[2026-12-11 19:20:02]    xgb 100/100 | b0.1=0.78 b0.3=0.81 b1.0=0.94 | no-start=6 timeouts=0 med.q=5731 | 24s
+[2026-12-11 19:20:02] xgb|n100_it20_ev300_ie100_is200: {"0.1": {"k": 78, "n": 100, "rate": 0.78, "wilson95": [0.6893, 0.85]}, "0.3": {"k": 81, "n": 100, "rate": 0.81, "wilson95": [0.7222, 0.8749]}, "1.0": {"k": 94, "n": 100, "rate": 0.94, "wilson95": [0.8752, 0.9722]}}
+[2026-12-11 19:20:02] -> /home/workspace/quell-edge-llm-ids/results/v5/hsj_nbaiot_s42.json | DONE
+=== 2026-12-11 19:20:03 [cpu] gen:edge_iiotset-classic
+[2026-12-11 19:20:03] edge_iiotset: 41 features | holdout=class | 14 folds, selected 14 | dets=['rf', 'xgb', 'mlp'] | train_s42=27,328 eval=31,567 val-benign=2,000
+  [ 0] * Backdoor                   train=25,328 K=14 H=2,039 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=['rf', 'xgb', 'mlp']
+  [ 1] * DDoS_HTTP                  train=25,328 K=14 H=2,113 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=['rf', 'xgb', 'mlp']
+  [ 2] * DDoS_ICMP                  train=25,328 K=14 H=2,818 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=['rf', 'xgb', 'mlp']
+  [ 3] * DDoS_TCP                   train=25,328 K=14 H=2,050 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=['rf', 'xgb', 'mlp']
+  [ 4] * DDoS_UDP                   train=25,328 K=14 H=2,900 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=['rf', 'xgb', 'mlp']
+  [ 5] * Fingerprinting             train=26,728 K=14 H=  201 ben=4,861 known=5,000 steps/LLM-run=3,342 pending=['rf', 'xgb', 'mlp']
+  [ 6] * MITM                       train=26,600 K=14 H=  243 ben=4,861 known=5,000 steps/LLM-run=3,326 pending=['rf', 'xgb', 'mlp']
+  [ 7] * Password                   train=25,328 K=14 H=1,998 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=['rf', 'xgb', 'mlp']
+  [ 8] * Port_Scanning              train=25,328 K=14 H=2,015 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=['rf', 'xgb', 'mlp']
+  [ 9] * Ransomware                 train=25,328 K=14 H=2,185 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=['rf', 'xgb', 'mlp']
+  [10] * SQL_injection              train=25,328 K=14 H=2,063 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=['rf', 'xgb', 'mlp']
+  [11] * Uploading                  train=25,328 K=14 H=2,054 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=['rf', 'xgb', 'mlp']
+  [12] * Vulnerability_scanner      train=25,328 K=14 H=2,016 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=['rf', 'xgb', 'mlp']
+  [13] * XSS                        train=25,328 K=14 H=2,011 ben=4,861 known=5,000 steps/LLM-run=3,166 pending=['rf', 'xgb', 'mlp']
+[2026-12-11 19:20:06] == fold Backdoor (1 class(es)) | rf | train=25,328 K=14 | H=2,039 ben=4,861 known=5,000
+[2026-12-11 19:20:09]    rf: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:20:09] == fold Backdoor (1 class(es)) | xgb | train=25,328 K=14 | H=2,039 ben=4,861 known=5,000
+[2026-12-11 19:20:15]    xgb: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:20:15] == fold Backdoor (1 class(es)) | mlp | train=25,328 K=14 | H=2,039 ben=4,861 known=5,000
+[2026-12-11 19:20:21]    mlp: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:20:22] == fold DDoS_HTTP (1 class(es)) | rf | train=25,328 K=14 | H=2,113 ben=4,861 known=5,000
+[2026-12-11 19:20:24]    rf: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:20:24] == fold DDoS_HTTP (1 class(es)) | xgb | train=25,328 K=14 | H=2,113 ben=4,861 known=5,000
+[2026-12-11 19:20:30]    xgb: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:20:30] == fold DDoS_HTTP (1 class(es)) | mlp | train=25,328 K=14 | H=2,113 ben=4,861 known=5,000
+[2026-12-11 19:20:34]    mlp: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:20:34] == fold DDoS_ICMP (1 class(es)) | rf | train=25,328 K=14 | H=2,818 ben=4,861 known=5,000
+[2026-12-11 19:20:37]    rf: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:20:37] == fold DDoS_ICMP (1 class(es)) | xgb | train=25,328 K=14 | H=2,818 ben=4,861 known=5,000
+[2026-12-11 19:20:43]    xgb: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:20:43] == fold DDoS_ICMP (1 class(es)) | mlp | train=25,328 K=14 | H=2,818 ben=4,861 known=5,000
+[2026-12-11 19:20:51]    mlp: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:20:52] == fold DDoS_TCP (1 class(es)) | rf | train=25,328 K=14 | H=2,050 ben=4,861 known=5,000
+[2026-12-11 19:20:54]    rf: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:20:54] == fold DDoS_TCP (1 class(es)) | xgb | train=25,328 K=14 | H=2,050 ben=4,861 known=5,000
+[2026-12-11 19:21:00]    xgb: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:21:00] == fold DDoS_TCP (1 class(es)) | mlp | train=25,328 K=14 | H=2,050 ben=4,861 known=5,000
+[2026-12-11 19:21:06]    mlp: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:21:06] == fold DDoS_UDP (1 class(es)) | rf | train=25,328 K=14 | H=2,900 ben=4,861 known=5,000
+[2026-12-11 19:21:08]    rf: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:21:08] == fold DDoS_UDP (1 class(es)) | xgb | train=25,328 K=14 | H=2,900 ben=4,861 known=5,000
+[2026-12-11 19:21:14]    xgb: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:21:14] == fold DDoS_UDP (1 class(es)) | mlp | train=25,328 K=14 | H=2,900 ben=4,861 known=5,000
+[2026-12-11 19:21:22]    mlp: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:21:22] == fold Fingerprinting (1 class(es)) | rf | train=26,728 K=14 | H=201 ben=4,861 known=5,000
+[2026-12-11 19:21:24]    rf: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:21:24] == fold Fingerprinting (1 class(es)) | xgb | train=26,728 K=14 | H=201 ben=4,861 known=5,000
+[2026-12-11 19:21:31]    xgb: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:21:31] == fold Fingerprinting (1 class(es)) | mlp | train=26,728 K=14 | H=201 ben=4,861 known=5,000
+[2026-12-11 19:21:43]    mlp: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:21:43] == fold MITM (1 class(es)) | rf | train=26,600 K=14 | H=243 ben=4,861 known=5,000
+[2026-12-11 19:21:45]    rf: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:21:45] == fold MITM (1 class(es)) | xgb | train=26,600 K=14 | H=243 ben=4,861 known=5,000
+[2026-12-11 19:21:54]    xgb: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:21:54] == fold MITM (1 class(es)) | mlp | train=26,600 K=14 | H=243 ben=4,861 known=5,000
+[2026-12-11 19:21:58]    mlp: unseen_recall=1.0 fpr=0.001 known=1.0 AUROC=0.9998 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:21:58] == fold Password (1 class(es)) | rf | train=25,328 K=14 | H=1,998 ben=4,861 known=5,000
+[2026-12-11 19:22:00]    rf: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:22:00] == fold Password (1 class(es)) | xgb | train=25,328 K=14 | H=1,998 ben=4,861 known=5,000
+[2026-12-11 19:22:06]    xgb: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:22:06] == fold Password (1 class(es)) | mlp | train=25,328 K=14 | H=1,998 ben=4,861 known=5,000
+[2026-12-11 19:22:11]    mlp: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:22:11] == fold Port_Scanning (1 class(es)) | rf | train=25,328 K=14 | H=2,015 ben=4,861 known=5,000
+[2026-12-11 19:22:14]    rf: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:22:14] == fold Port_Scanning (1 class(es)) | xgb | train=25,328 K=14 | H=2,015 ben=4,861 known=5,000
+[2026-12-11 19:22:20]    xgb: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:22:20] == fold Port_Scanning (1 class(es)) | mlp | train=25,328 K=14 | H=2,015 ben=4,861 known=5,000
+[2026-12-11 19:22:31]    mlp: unseen_recall=1.0 fpr=0.0004 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:22:31] == fold Ransomware (1 class(es)) | rf | train=25,328 K=14 | H=2,185 ben=4,861 known=5,000
+[2026-12-11 19:22:33]    rf: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:22:33] == fold Ransomware (1 class(es)) | xgb | train=25,328 K=14 | H=2,185 ben=4,861 known=5,000
+[2026-12-11 19:22:40]    xgb: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:22:40] == fold Ransomware (1 class(es)) | mlp | train=25,328 K=14 | H=2,185 ben=4,861 known=5,000
+[2026-12-11 19:22:45]    mlp: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:22:45] == fold SQL_injection (1 class(es)) | rf | train=25,328 K=14 | H=2,063 ben=4,861 known=5,000
+[2026-12-11 19:22:47]    rf: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:22:47] == fold SQL_injection (1 class(es)) | xgb | train=25,328 K=14 | H=2,063 ben=4,861 known=5,000
+[2026-12-11 19:22:53]    xgb: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:22:53] == fold SQL_injection (1 class(es)) | mlp | train=25,328 K=14 | H=2,063 ben=4,861 known=5,000
+[2026-12-11 19:22:58]    mlp: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:22:58] == fold Uploading (1 class(es)) | rf | train=25,328 K=14 | H=2,054 ben=4,861 known=5,000
+[2026-12-11 19:23:00]    rf: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:23:00] == fold Uploading (1 class(es)) | xgb | train=25,328 K=14 | H=2,054 ben=4,861 known=5,000
+[2026-12-11 19:23:06]    xgb: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:23:06] == fold Uploading (1 class(es)) | mlp | train=25,328 K=14 | H=2,054 ben=4,861 known=5,000
+[2026-12-11 19:23:11]    mlp: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:23:11] == fold Vulnerability_scanner (1 class(es)) | rf | train=25,328 K=14 | H=2,016 ben=4,861 known=5,000
+[2026-12-11 19:23:13]    rf: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:23:13] == fold Vulnerability_scanner (1 class(es)) | xgb | train=25,328 K=14 | H=2,016 ben=4,861 known=5,000
+[2026-12-11 19:23:19]    xgb: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:23:19] == fold Vulnerability_scanner (1 class(es)) | mlp | train=25,328 K=14 | H=2,016 ben=4,861 known=5,000
+[2026-12-11 19:23:26]    mlp: unseen_recall=1.0 fpr=0.0002 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:23:26] == fold XSS (1 class(es)) | rf | train=25,328 K=14 | H=2,011 ben=4,861 known=5,000
+[2026-12-11 19:23:28]    rf: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:23:28] == fold XSS (1 class(es)) | xgb | train=25,328 K=14 | H=2,011 ben=4,861 known=5,000
+[2026-12-11 19:23:34]    xgb: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:23:34] == fold XSS (1 class(es)) | mlp | train=25,328 K=14 | H=2,011 ben=4,861 known=5,000
+[2026-12-11 19:23:38]    mlp: unseen_recall=1.0 fpr=0.0 known=1.0 AUROC=1.0 R@1%=1.0 R@5%=1.0
+[2026-12-11 19:23:38] SUMMARY {"mlp": {"n_folds": 14, "unseen_recall": {"mean": 1.0, "min": 1.0, "n": 14}, "benign_fpr": {"mean": 0.0001, "min": 0.0, "n": 14}, "known_recall": {"mean": 1.0, "min": 1.0, "n": 14}, "auroc_unseen": {"mean": 1.0, "min": 0.9998, "n": 14}, "unseen_recall_at_fpr0.01_roc": {"mean": 1.0, "min": 1.0, "n": 14}, "unseen_recall_at_fpr0.05_roc": {"mean": 1.0, "min": 1.0, "n": 14}, "unseen_recall_at_fpr0.01_val": {"mean": 1.0, "min": 1.0, "n": 14}, "unseen_recall_at_fpr0.05_val": {"mean": 1.0, "min": 1.0, "n": 14}}, "modernbert": {"n_folds": 10, "unseen_recall": {"mean": 1.0, "min": 1.0, "n": 10}, "benign_fpr": {"mean": 0.0008, "min": 0.0, "n": 10}, "known_recall": {"mean": 1.0, "min": 1.0, "n": 10}, "auroc_unseen": {"mean": 0.9995, "min": 0.9955, "n": 10}, "unseen_recall_at_fpr0.01_roc": {"mean": 1.0, "min": 1.0, "n": 10}, "unseen_recall_at_fpr0.05_roc": {"mean": 1.0, "min": 1.0, "n": 10}, "unseen_recall_at_fpr0.01_val": {"mean": 1.0, "min": 1.0, "n": 10}, "unseen_recall_at_fpr0.05_val": {"mean": 1.0, "min": 1.0, "n": 10}}, "qwen15": {"n_folds": 2, "unseen_recall": {"mean": 1.0, "min": 1.0, "n": 2}, "benign_fpr": {"mean": 0.0, "min": 0.0, "n": 2}, "known_recall": {"mean": 1.0, "min": 1.0, "n": 2}, "auroc_unseen": {"mean": 1.0, "min": 1.0, "n": 2}, "unseen_recall_at_fpr0.01_roc": {"mean": 1.0, "min": 1.0, "n": 2}, "unseen_recall_at_fpr0.05_roc": {"mean": 1.0, "min": 1.0, "n": 2}, "unseen_recall_at_fpr0.01_val": {"mean": 1.0, "min": 1.0, "n": 2}, "unseen_recall_at_fpr0.05_val": {"mean": 1
+-> /home/workspace/quell-edge-llm-ids/results/v5/generalization_edge_iiotset.json | DONE
+=== 2026-12-11 19:23:38 [cpu] gen:ciciot2023-classic
+[2026-12-11 19:23:40] ciciot2023: 45 features | holdout=family | 7 folds, selected 7 | dets=['rf', 'xgb', 'mlp'] | train_s42=47,297 eval=60,000 val-benign=2,000
+  [ 0] * DDoS                       train=26,312 K=22 H=5,000 ben=1,405 known=5,000 steps/LLM-run=3,290 pending=['rf', 'xgb', 'mlp']
+  [ 1] * DoS                        train=39,899 K=30 H=5,000 ben=1,405 known=5,000 steps/LLM-run=4,988 pending=['rf', 'xgb', 'mlp']
+  [ 2] * Mirai                      train=41,297 K=31 H=3,396 ben=1,405 known=5,000 steps/LLM-run=5,164 pending=['rf', 'xgb', 'mlp']
+  [ 3] * Recon                      train=41,125 K=29 H=  449 ben=1,405 known=5,000 steps/LLM-run=5,142 pending=['rf', 'xgb', 'mlp']
+  [ 4] * Spoofing                   train=43,297 K=32 H=  623 ben=1,405 known=5,000 steps/LLM-run=5,414 pending=['rf', 'xgb', 'mlp']
+  [ 5] * Web                        train=46,805 K=28 H=   33 ben=1,405 known=5,000 steps/LLM-run=5,852 pending=['rf', 'xgb', 'mlp']
+  [ 6] * BruteForce                 train=47,047 K=33 H=   17 ben=1,405 known=5,000 steps/LLM-run=5,882 pending=['rf', 'xgb', 'mlp']
+[2026-12-11 19:23:43] == fold DDoS (12 class(es)) | rf | train=26,312 K=22 | H=5,000 ben=1,405 known=5,000
+[2026-12-11 19:23:52]    rf: unseen_recall=1.0 fpr=0.1658 known=0.9968 AUROC=0.9999 R@1%=0.9996 R@5%=0.9998
+[2026-12-11 19:23:52] == fold DDoS (12 class(es)) | xgb | train=26,312 K=22 | H=5,000 ben=1,405 known=5,000
+[2026-12-11 19:24:08]    xgb: unseen_recall=0.9998 fpr=0.1473 known=0.9962 AUROC=0.9965 R@1%=0.9204 R@5%=0.9936
+[2026-12-11 19:24:08] == fold DDoS (12 class(es)) | mlp | train=26,312 K=22 | H=5,000 ben=1,405 known=5,000
+[2026-12-11 19:24:16]    mlp: unseen_recall=1.0 fpr=0.3153 known=0.9944 AUROC=0.9986 R@1%=0.9744 R@5%=0.9994
+[2026-12-11 19:24:16] == fold DoS (4 class(es)) | rf | train=39,899 K=30 | H=5,000 ben=1,405 known=5,000
+[2026-12-11 19:24:30]    rf: unseen_recall=1.0 fpr=0.1601 known=0.9986 AUROC=1.0 R@1%=0.9992 R@5%=1.0
+[2026-12-11 19:24:30] == fold DoS (4 class(es)) | xgb | train=39,899 K=30 | H=5,000 ben=1,405 known=5,000
+[2026-12-11 19:24:56]    xgb: unseen_recall=1.0 fpr=0.1544 known=0.999 AUROC=0.9995 R@1%=0.9912 R@5%=0.9988
+[2026-12-11 19:24:56] == fold DoS (4 class(es)) | mlp | train=39,899 K=30 | H=5,000 ben=1,405 known=5,000
+[2026-12-11 19:25:05]    mlp: unseen_recall=1.0 fpr=0.3075 known=0.9974 AUROC=1.0 R@1%=0.9998 R@5%=1.0
+[2026-12-11 19:25:05] == fold Mirai (3 class(es)) | rf | train=41,297 K=31 | H=3,396 ben=1,405 known=5,000
+[2026-12-11 19:25:20]    rf: unseen_recall=1.0 fpr=0.1594 known=0.9994 AUROC=0.9999 R@1%=0.9985 R@5%=1.0
+[2026-12-11 19:25:20] == fold Mirai (3 class(es)) | xgb | train=41,297 K=31 | H=3,396 ben=1,405 known=5,000
+[2026-12-11 19:25:47]    xgb: unseen_recall=0.9997 fpr=0.1552 known=0.9996 AUROC=0.9988 R@1%=0.9918 R@5%=0.9988
+[2026-12-11 19:25:47] == fold Mirai (3 class(es)) | mlp | train=41,297 K=31 | H=3,396 ben=1,405 known=5,000
+[2026-12-11 19:25:57]    mlp: unseen_recall=1.0 fpr=0.2932 known=0.9984 AUROC=0.9998 R@1%=0.9988 R@5%=0.9991
+[2026-12-11 19:25:57] == fold Recon (5 class(es)) | rf | train=41,125 K=29 | H=449 ben=1,405 known=5,000
+[2026-12-11 19:26:10]    rf: unseen_recall=0.7773 fpr=0.0961 known=0.999 AUROC=0.9255 R@1%=0.4254 R@5%=0.706
+[2026-12-11 19:26:10] == fold Recon (5 class(es)) | xgb | train=41,125 K=29 | H=449 ben=1,405 known=5,000
+[2026-12-11 19:26:31]    xgb: unseen_recall=0.8753 fpr=0.0918 known=0.9998 AUROC=0.9588 R@1%=0.3942 R@5%=0.7661
+[2026-12-11 19:26:31] == fold Recon (5 class(es)) | mlp | train=41,125 K=29 | H=449 ben=1,405 known=5,000
+[2026-12-11 19:26:42]    mlp: unseen_recall=0.7528 fpr=0.1616 known=0.998 AUROC=0.8722 R@1%=0.1982 R@5%=0.4566
+[2026-12-11 19:26:42] == fold Spoofing (2 class(es)) | rf | train=43,297 K=32 | H=623 ben=1,405 known=5,000
+[2026-12-11 19:26:56]    rf: unseen_recall=0.3965 fpr=0.1238 known=0.9996 AUROC=0.8277 R@1%=0.1268 R@5%=0.2825
+[2026-12-11 19:26:56] == fold Spoofing (2 class(es)) | xgb | train=43,297 K=32 | H=623 ben=1,405 known=5,000
+[2026-12-11 19:27:24]    xgb: unseen_recall=0.618 fpr=0.1217 known=0.9998 AUROC=0.8517 R@1%=0.2119 R@5%=0.4767
+[2026-12-11 19:27:24] == fold Spoofing (2 class(es)) | mlp | train=43,297 K=32 | H=623 ben=1,405 known=5,000
+[2026-12-11 19:27:39]    mlp: unseen_recall=0.3756 fpr=0.2577 known=0.9988 AUROC=0.4919 R@1%=0.0594 R@5%=0.191
+[2026-12-11 19:27:39] == fold Web (6 class(es)) | rf | train=46,805 K=28 | H=33 ben=1,405 known=5,000
+[2026-12-11 19:27:56]    rf: unseen_recall=1.0 fpr=0.1537 known=0.9992 AUROC=0.9662 R@1%=0.3636 R@5%=0.697
+[2026-12-11 19:27:56] == fold Web (6 class(es)) | xgb | train=46,805 K=28 | H=33 ben=1,405 known=5,000
+[2026-12-11 19:28:22]    xgb: unseen_recall=0.9091 fpr=0.1609 known=0.9996 AUROC=0.9449 R@1%=0.4242 R@5%=0.8182
+[2026-12-11 19:28:22] == fold Web (6 class(es)) | mlp | train=46,805 K=28 | H=33 ben=1,405 known=5,000
+[2026-12-11 19:28:39]    mlp: unseen_recall=0.9697 fpr=0.4206 known=0.9992 AUROC=0.9078 R@1%=0.0606 R@5%=0.3939
+[2026-12-11 19:28:39] == fold BruteForce (1 class(es)) | rf | train=47,047 K=33 | H=17 ben=1,405 known=5,000
+[2026-12-11 19:28:55]    rf: unseen_recall=0.7647 fpr=0.1751 known=0.999 AUROC=0.8987 R@1%=0.0588 R@5%=0.3529
+[2026-12-11 19:28:55] == fold BruteForce (1 class(es)) | xgb | train=47,047 K=33 | H=17 ben=1,405 known=5,000
+[2026-12-11 19:29:27]    xgb: unseen_recall=0.4706 fpr=0.1495 known=0.9992 AUROC=0.7988 R@1%=0.1765 R@5%=0.2941
+[2026-12-11 19:29:27] == fold BruteForce (1 class(es)) | mlp | train=47,047 K=33 | H=17 ben=1,405 known=5,000
+[2026-12-11 19:29:35]    mlp: unseen_recall=0.8824 fpr=0.2705 known=0.998 AUROC=0.8584 R@1%=0.0 R@5%=0.2941
+[2026-12-11 19:29:35] SUMMARY {"mlp": {"n_folds": 7, "unseen_recall": {"mean": 0.8544, "min": 0.3756, "n": 7}, "benign_fpr": {"mean": 0.2895, "min": 0.1616, "n": 7}, "known_recall": {"mean": 0.9977, "min": 0.9944, "n": 7}, "auroc_unseen": {"mean": 0.8755, "min": 0.4919, "n": 7}, "unseen_recall_at_fpr0.01_roc": {"mean": 0.4702, "min": 0.0, "n": 7}, "unseen_recall_at_fpr0.05_roc": {"mean": 0.6192, "min": 0.191, "n": 7}, "unseen_recall_at_fpr0.01_val": {"mean": 0.5271, "min": 0.0867, "n": 7}, "unseen_recall_at_fpr0.05_val": {"mean": 0.6558, "min": 0.2006, "n": 7}}, "rf": {"n_folds": 7, "unseen_recall": {"mean": 0.8484, "min": 0.3965, "n": 7}, "benign_fpr": {"mean": 0.1477, "min": 0.0961, "n": 7}, "known_recall": {"mean": 0.9988, "min": 0.9968, "n": 7}, "auroc_unseen": {"mean": 0.9454, "min": 0.8277, "n": 7}, "unseen_recall_at_fpr0.01_roc": {"mean": 0.5674, "min": 0.0588, "n": 7}, "unseen_recall_at_fpr0.05_roc": {"mean": 0.7197, "min": 0.2825, "n": 7}, "unseen_recall_at_fpr0.01_val": {"mean": 0.5655, "min": 0.0588, "n": 7}, "unseen_recall_at_fpr0.05_val": {"mean": 0.7237, "min": 0.297, "n": 7}}, "xgb": {"n_folds": 7, "unseen_recall": {"mean": 0.8389, "min": 0.4706, "n": 7}, "benign_fpr": {"mean": 0.1401, "min": 0.0918, "n": 7}, "known_recall": {"mean": 0.999, "min": 0.9962, "n": 7}, "auroc_unseen": {"mean": 0.9356, "min": 0.7988, "n": 7}, "unseen_recall_at_fpr0.01_roc": {"mean": 0.5872, "min": 0.1765, "n": 7}, "unseen_recall_at_fpr0.05_roc": {"mean": 0.7638, "min": 0.2941, "n": 7}, "unseen_recall_at_fpr0.01_v
+-> /home/workspace/quell-edge-llm-ids/results/v5/generalization_ciciot2023.json | DONE
+=== 2026-12-11 19:29:35 [cpu] gen:nbaiot-classic
+[2026-12-11 19:29:37] nbaiot: 115 features | holdout=family | 2 folds, selected 2 | dets=['rf', 'xgb', 'mlp'] | train_s42=22,000 eval=59,999 val-benign=2,000
+  [ 0] * gafgyt                     train=12,000 K= 6 H=5,000 ben=5,000 known=5,000 steps/LLM-run=1,500 pending=['rf', 'xgb', 'mlp']
+  [ 1] * mirai                      train=12,000 K= 6 H=5,000 ben=5,000 known=5,000 steps/LLM-run=1,500 pending=['rf', 'xgb', 'mlp']
+[2026-12-11 19:29:41] == fold gafgyt (5 class(es)) | rf | train=12,000 K=6 | H=5,000 ben=5,000 known=5,000
+[2026-12-11 19:29:46]    rf: unseen_recall=0.3344 fpr=0.0014 known=1.0 AUROC=0.9982 R@1%=0.9996 R@5%=0.9996
+[2026-12-11 19:29:46] == fold gafgyt (5 class(es)) | xgb | train=12,000 K=6 | H=5,000 ben=5,000 known=5,000
+[2026-12-11 19:29:48]    xgb: unseen_recall=0.2332 fpr=0.0016 known=1.0 AUROC=0.9957 R@1%=0.972 R@5%=0.9994
+[2026-12-11 19:29:48] == fold gafgyt (5 class(es)) | mlp | train=12,000 K=6 | H=5,000 ben=5,000 known=5,000
+[2026-12-11 19:29:51]    mlp: unseen_recall=0.3178 fpr=0.0148 known=1.0 AUROC=0.9861 R@1%=0.0 R@5%=0.9986
+[2026-12-11 19:29:51] == fold mirai (5 class(es)) | rf | train=12,000 K=6 | H=5,000 ben=5,000 known=5,000
+[2026-12-11 19:29:55]    rf: unseen_recall=0.9998 fpr=0.0016 known=0.9986 AUROC=1.0 R@1%=0.9998 R@5%=1.0
+[2026-12-11 19:29:55] == fold mirai (5 class(es)) | xgb | train=12,000 K=6 | H=5,000 ben=5,000 known=5,000
+[2026-12-11 19:29:59]    xgb: unseen_recall=0.9988 fpr=0.0006 known=0.9992 AUROC=0.9999 R@1%=0.9998 R@5%=1.0
+[2026-12-11 19:29:59] == fold mirai (5 class(es)) | mlp | train=12,000 K=6 | H=5,000 ben=5,000 known=5,000
+[2026-12-11 19:30:02]    mlp: unseen_recall=0.799 fpr=0.007 known=0.9992 AUROC=0.883 R@1%=0.8186 R@5%=0.863
+[2026-12-11 19:30:02] SUMMARY {"mlp": {"n_folds": 2, "unseen_recall": {"mean": 0.5584, "min": 0.3178, "n": 2}, "benign_fpr": {"mean": 0.0109, "min": 0.007, "n": 2}, "known_recall": {"mean": 0.9996, "min": 0.9992, "n": 2}, "auroc_unseen": {"mean": 0.9345, "min": 0.883, "n": 2}, "unseen_recall_at_fpr0.01_roc": {"mean": 0.4093, "min": 0.0, "n": 2}, "unseen_recall_at_fpr0.05_roc": {"mean": 0.9308, "min": 0.863, "n": 2}, "unseen_recall_at_fpr0.01_val": {"mean": 0.8355, "min": 0.7002, "n": 2}, "unseen_recall_at_fpr0.05_val": {"mean": 0.9091, "min": 0.8196, "n": 2}}, "rf": {"n_folds": 2, "unseen_recall": {"mean": 0.6671, "min": 0.3344, "n": 2}, "benign_fpr": {"mean": 0.0015, "min": 0.0014, "n": 2}, "known_recall": {"mean": 0.9993, "min": 0.9986, "n": 2}, "auroc_unseen": {"mean": 0.9991, "min": 0.9982, "n": 2}, "unseen_recall_at_fpr0.01_roc": {"mean": 0.9997, "min": 0.9996, "n": 2}, "unseen_recall_at_fpr0.05_roc": {"mean": 0.9998, "min": 0.9996, "n": 2}, "unseen_recall_at_fpr0.01_val": {"mean": 0.667, "min": 0.3342, "n": 2}, "unseen_recall_at_fpr0.05_val": {"mean": 0.9999, "min": 0.9998, "n": 2}}, "xgb": {"n_folds": 2, "unseen_recall": {"mean": 0.616, "min": 0.2332, "n": 2}, "benign_fpr": {"mean": 0.0011, "min": 0.0006, "n": 2}, "known_recall": {"mean": 0.9996, "min": 0.9992, "n": 2}, "auroc_unseen": {"mean": 0.9978, "min": 0.9957, "n": 2}, "unseen_recall_at_fpr0.01_roc": {"mean": 0.9859, "min": 0.972, "n": 2}, "unseen_recall_at_fpr0.05_roc": {"mean": 0.9997, "min": 0.9994, "n": 2}, "unseen_recall_at_fpr0.01_val"
+-> /home/workspace/quell-edge-llm-ids/results/v5/generalization_nbaiot.json | DONE
+=== 2026-12-11 19:30:03 [cpu] compact
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-12-11 19:30:13] edge_iiotset (41 features): {"full": {"train_pool_maxlen_sample": {"mean": 354.4, "p50": 355.0, "p95": 363.0, "p99": 364.00999999999976, "max": 394, "n": 3000, "max_len_rule": 380}, "eval_sample": {"mean": 354.2, "p50": 355.0, "p95": 363.0, "p99": 363.0, "max": 394, "n": 3000, "max_len_rule": 379}}, "compact": {"train_pool_maxlen_sample": {"mean": 209.4, "p50": 210.0, "p95": 218.0, "p99": 219.00999999999976, "max": 250, "n": 3000, "max_len_rule": 235}, "eval_sample": {"mean": 209.2, "p50": 210.0, "p95": 218.0, "p99": 218.0, "max": 250, "n": 3000, "max_len_rule": 234}}}
+[2026-12-11 19:30:17] ciciot2023 (45 features): {"full": {"train_pool_maxlen_sample": {"mean": 353.7, "p50": 348.0, "p95": 380.0, "p99": 389.0, "max": 397, "n": 3000, "max_len_rule": 405}, "eval_sample": {"mean": 353.6, "p50": 347.0, "p95": 380.0, "p99": 389.0, "max": 403, "n": 3000, "max_len_rule": 405}}, "compact": {"train_pool_maxlen_sample": {"mean": 262.8, "p50": 254.5, "p95": 297.0, "p99": 305.00999999999976, "max": 317, "n": 3000, "max_len_rule": 321}, "eval_sample": {"mean": 262.8, "p50": 255.0, "p95": 297.0, "p99": 304.0, "max": 320, "n": 3000, "max_len_rule": 320}}}
+[2026-12-11 19:30:29] nbaiot (115 features): {"full": {"train_pool_maxlen_sample": {"mean": 1519.8, "p50": 1524.0, "p95": 1653.0, "p99": 1711.039999999999, "max": 1839, "n": 3000, "max_len_rule": 1727}, "eval_sample": {"mean": 1506.5, "p50": 1523.0, "p95": 1657.0, "p99": 1724.0099999999998, "max": 1878, "n": 3000, "max_len_rule": 1740}}, "compact": {"train_pool_maxlen_sample": {"mean": 849.2, "p50": 885.0, "p95": 1046.0, "p99": 1068.0, "max": 1120, "n": 3000, "max_len_rule": 1084}, "eval_sample": {"mean": 847.5, "p50": 894.0, "p95": 1038.0, "p99": 1066.0099999999998, "max": 1159, "n": 3000, "max_len_rule": 1082}}}
+[2026-12-11 19:30:29] -> /home/workspace/quell-edge-llm-ids/results/v5/compact_serialization.json | DONE
+=== 2026-12-11 19:30:29 [cpu] cascade-final
+[2026-12-11 19:30:30] WARNING: using PLACEHOLDER device costs - expected-cost columns are not measurements
+[2026-12-11 19:30:30] edge_iiotset calibration ModernBERT-base: ECE={'mean': 0.02583, 'sd': 0.00444, 'n': 5} Brier={'mean': 0.27591, 'sd': 0.00289, 'n': 5}
+[2026-12-11 19:30:30] edge_iiotset calibration Qwen2.5-1.5B: ECE={'mean': 0.02262, 'sd': 0.00349, 'n': 5} Brier={'mean': 0.27482, 'sd': 0.00111, 'n': 5}
+[2026-12-11 19:30:30] edge_iiotset calibration mlp: ECE={'mean': 0.03031, 'sd': 0.00804, 'n': 5} Brier={'mean': 0.29271, 'sd': 0.00673, 'n': 5}
+[2026-12-11 19:30:30] edge_iiotset calibration rf: ECE={'mean': 0.0194, 'sd': 0.00347, 'n': 5} Brier={'mean': 0.27732, 'sd': 0.00038, 'n': 5}
+[2026-12-11 19:30:30] edge_iiotset calibration xgb: ECE={'mean': 0.01182, 'sd': 0.00308, 'n': 5} Brier={'mean': 0.27358, 'sd': 0.00059, 'n': 5}
+[2026-12-11 19:30:34] edge_iiotset rf->Qwen2.5-1.5B: seeds=['1', '2', '3', '4', '42'] stage1=0.73726 stage2=0.73996 | best fixed tau=0.5 F1=0.74044 deferral=0.20062
+[2026-12-11 19:30:37] edge_iiotset rf->ModernBERT-base: seeds=['1', '2', '3', '4', '42'] stage1=0.73726 stage2=0.74052 | best fixed tau=0.5 F1=0.74278 deferral=0.20062
+[2026-12-11 19:30:41] edge_iiotset xgb->Qwen2.5-1.5B: seeds=['1', '2', '3', '4', '42'] stage1=0.74894 stage2=0.73996 | best fixed tau=0.999 F1=0.73968 deferral=0.59618
+[2026-12-11 19:30:44] edge_iiotset xgb->ModernBERT-base: seeds=['1', '2', '3', '4', '42'] stage1=0.74894 stage2=0.74052 | best fixed tau=0.5 F1=0.74148 deferral=0.19648
+[2026-12-11 19:30:44] -> /home/workspace/quell-edge-llm-ids/results/v5/cascade_edge_iiotset.json (+ .csv, 68 rows)
+[2026-12-11 19:30:45] ciciot2023 calibration ModernBERT-base: ECE={'mean': 0.00167, 'sd': 0.00043, 'n': 5} Brier={'mean': 0.013, 'sd': 0.00047, 'n': 5}
+[2026-12-11 19:30:45] ciciot2023 calibration Qwen2.5-1.5B: ECE={'mean': 0.00215, 'sd': 0.00048, 'n': 5} Brier={'mean': 0.01343, 'sd': 0.00087, 'n': 5}
+[2026-12-11 19:30:46] ciciot2023 calibration mlp: ECE={'mean': 0.04539, 'sd': 0.02485, 'n': 5} Brier={'mean': 0.25416, 'sd': 0.00789, 'n': 5}
+[2026-12-11 19:30:46] ciciot2023 calibration rf: ECE={'mean': 0.03717, 'sd': 0.00076, 'n': 5} Brier={'mean': 0.02824, 'sd': 0.00014, 'n': 5}
+[2026-12-11 19:30:46] ciciot2023 calibration xgb: ECE={'mean': 0.00392, 'sd': 0.00021, 'n': 5} Brier={'mean': 0.01317, 'sd': 0.00031, 'n': 5}
+[2026-12-11 19:30:54] ciciot2023 rf->Qwen2.5-1.5B: seeds=['1', '2', '3', '4', '42'] stage1=0.76754 stage2=0.8044 | best fixed tau=0.5 F1=0.81408 deferral=0.02512
+[2026-12-11 19:31:01] ciciot2023 rf->ModernBERT-base: seeds=['1', '2', '3', '4', '42'] stage1=0.76754 stage2=0.81916 | best fixed tau=0.6 F1=0.82752 deferral=0.03558
+[2026-12-11 19:31:08] ciciot2023 xgb->Qwen2.5-1.5B: seeds=['1', '2', '3', '4', '42'] stage1=0.7721 stage2=0.8044 | best fixed tau=0.99 F1=0.81846 deferral=0.02082
+[2026-12-11 19:31:15] ciciot2023 xgb->ModernBERT-base: seeds=['1', '2', '3', '4', '42'] stage1=0.7721 stage2=0.81916 | best fixed tau=0.99 F1=0.82856 deferral=0.02082
+[2026-12-11 19:31:15] -> /home/workspace/quell-edge-llm-ids/results/v5/cascade_ciciot2023.json (+ .csv, 68 rows)
+[2026-12-11 19:31:16] nbaiot calibration ModernBERT-base: ECE={'mean': 0.00356, 'sd': 0.0027, 'n': 5} Brier={'mean': 0.00884, 'sd': 0.00615, 'n': 5}
+[2026-12-11 19:31:16] nbaiot calibration Qwen2.5-1.5B: ECE={'mean': 0.00229, 'sd': 0.00035, 'n': 5} Brier={'mean': 0.00533, 'sd': 0.00099, 'n': 5}
+[2026-12-11 19:31:16] nbaiot calibration mlp: ECE={'mean': 0.01779, 'sd': 0.00625, 'n': 5} Brier={'mean': 0.16691, 'sd': 0.00273, 'n': 5}
+[2026-12-11 19:31:16] nbaiot calibration rf: ECE={'mean': 0.01621, 'sd': 0.00429, 'n': 5} Brier={'mean': 0.01399, 'sd': 0.00151, 'n': 5}
+[2026-12-11 19:31:16] nbaiot calibration xgb: ECE={'mean': 0.00094, 'sd': 0.00039, 'n': 5} Brier={'mean': 0.01052, 'sd': 0.00058, 'n': 5}
+[2026-12-11 19:31:21] nbaiot rf->Qwen2.5-1.5B: seeds=['1', '2', '3', '4', '42'] stage1=0.99506 stage2=0.99572 | best fixed tau=0.99 F1=0.99596 deferral=0.3715
+[2026-12-11 19:31:26] nbaiot rf->ModernBERT-base: seeds=['1', '2', '3', '4', '42'] stage1=0.99506 stage2=0.99292 | best fixed tau=0.6 F1=0.99554 deferral=0.00267
+[2026-12-11 19:31:31] nbaiot xgb->Qwen2.5-1.5B: seeds=['1', '2', '3', '4', '42'] stage1=0.9958 stage2=0.99572 | best fixed tau=0.99 F1=0.99802 deferral=0.15789
+[2026-12-11 19:31:35] nbaiot xgb->ModernBERT-base: seeds=['1', '2', '3', '4', '42'] stage1=0.9958 stage2=0.99292 | best fixed tau=0.99 F1=0.99796 deferral=0.15789
+[2026-12-11 19:31:35] -> /home/workspace/quell-edge-llm-ids/results/v5/cascade_nbaiot.json (+ .csv, 68 rows)
+[2026-12-11 19:31:35] DONE
+=== 2026-12-11 19:31:36 [cpu] queue2 finished

@@ -1,0 +1,164 @@
+{
+ "dataset": "edge_iiotset",
+ "seed": 42,
+ "n_device": 3002,
+ "n_parity": 3002,
+ "feats": [
+  "arp.opcode",
+  "arp.hw.size",
+  "icmp.checksum",
+  "icmp.seq_le",
+  "icmp.unused",
+  "http.content_length",
+  "http.request.method",
+  "http.referer",
+  "http.request.version",
+  "http.response",
+  "http.tls_port",
+  "tcp.connection.fin",
+  "tcp.connection.rst",
+  "tcp.connection.syn",
+  "tcp.connection.synack",
+  "tcp.flags",
+  "tcp.flags.ack",
+  "tcp.len",
+  "udp.time_delta",
+  "dns.qry.name",
+  "dns.qry.name.len",
+  "dns.qry.qu",
+  "dns.qry.type",
+  "dns.retransmission",
+  "dns.retransmit_request",
+  "dns.retransmit_request_in",
+  "mqtt.conack.flags",
+  "mqtt.conflag.cleansess",
+  "mqtt.conflags",
+  "mqtt.hdrflags",
+  "mqtt.len",
+  "mqtt.msg_decoded_as",
+  "mqtt.msgtype",
+  "mqtt.proto_len",
+  "mqtt.protoname",
+  "mqtt.topic",
+  "mqtt.topic_len",
+  "mqtt.ver",
+  "mbtcp.len",
+  "mbtcp.trans_id",
+  "mbtcp.unit_id"
+ ],
+ "classes_all": [
+  "Backdoor",
+  "DDoS_HTTP",
+  "DDoS_ICMP",
+  "DDoS_TCP",
+  "DDoS_UDP",
+  "Fingerprinting",
+  "MITM",
+  "Normal",
+  "Password",
+  "Port_Scanning",
+  "Ransomware",
+  "SQL_injection",
+  "Uploading",
+  "Vulnerability_scanner",
+  "XSS"
+ ],
+ "ort_threads": 1,
+ "classic": {
+  "rf": {
+   "source": "models/v5/classic/edge_iiotset_v5_rf_s42.joblib",
+   "python_macro_f1_device": 0.7292,
+   "onnx": "rf.onnx",
+   "onnx_macro_f1_device": 0.7292,
+   "identical_argmax_fraction": 1.0,
+   "n": 3002,
+   "n_disagree": 0,
+   "max_abs_proba_diff": 1e-06
+  },
+  "xgb": {
+   "source": "models/v5/classic/edge_iiotset_v5_xgb_s42.joblib",
+   "python_macro_f1_device": 0.7464,
+   "onnx": "xgb.onnx",
+   "onnx_macro_f1_device": 0.7464,
+   "identical_argmax_fraction": 1.0,
+   "n": 3002,
+   "n_disagree": 0,
+   "max_abs_proba_diff": 1e-06
+  },
+  "mlp": {
+   "source": "models/v5/classic/edge_iiotset_v5_mlp_s42.joblib",
+   "python_macro_f1_device": 0.7247,
+   "onnx": "mlp.onnx",
+   "onnx_macro_f1_device": 0.7247,
+   "identical_argmax_fraction": 1.0,
+   "n": 3002,
+   "n_disagree": 0,
+   "max_abs_proba_diff": 1e-06
+  }
+ },
+ "encoder": {
+  "modernbert": {
+   "seed_used": 42,
+   "seed_requested": 42,
+   "source": "models/v5/llm/edge_iiotset_ModernBERT-base_s42",
+   "max_len": 481,
+   "opset": 17,
+   "onnx": "model.onnx",
+   "torch_fp32_macro_f1": 0.7326,
+   "onnx_macro_f1": 0.7326,
+   "identical_argmax_onnx_vs_torch": 1.0,
+   "max_abs_logit_diff": 2e-05,
+   "n": 3002,
+   "saved_preds_macro_f1": 0.7326,
+   "identical_argmax_onnx_vs_saved_bf16": 1.0
+  }
+ },
+ "llms": {
+  "qwen15": {
+   "seed_used": 42,
+   "seed_requested": 42,
+   "source": "models/v5/llm/edge_iiotset_Qwen2.5-1.5B_s42",
+   "base_model": "Qwen/Qwen2.5-1.5B",
+   "merge": "dequantized NF4 base (qlora_merge.dequantized_merge)",
+   "hf_fp16_nan_rows": 0,
+   "parity_merged_fp16_vs_trained_nf4": {
+    "n": 3002,
+    "merged_fp16_macro_f1": 0.7307,
+    "trained_nf4_macro_f1": 0.7307,
+    "identical_argmax_fraction": 1.0,
+    "note": "trained NF4 predictions are the ones saved by 32_v5_detect.py (bf16 autocast)"
+   },
+   "head_sanity_max_abs_diff": 0.0029554367065429688,
+   "gguf": {
+    "Q8_0": "model-q8_0.gguf",
+    "Q4_K_M": "model-q4_k_m.gguf",
+    "F16": "model-f16.gguf",
+    "llama_cpp_commit": "4413a192410fad1f054e9216114087a3e01527a0"
+   },
+   "sec": 205
+  },
+  "qwen05": {
+   "seed_used": 42,
+   "seed_requested": 42,
+   "source": "models/v5/llm/edge_iiotset_Qwen2.5-0.5B_s42",
+   "base_model": "Qwen/Qwen2.5-0.5B",
+   "merge": "dequantized NF4 base (qlora_merge.dequantized_merge)",
+   "hf_fp16_nan_rows": 0,
+   "parity_merged_fp16_vs_trained_nf4": {
+    "n": 3002,
+    "merged_fp16_macro_f1": 0.7325,
+    "trained_nf4_macro_f1": 0.7325,
+    "identical_argmax_fraction": 1.0,
+    "note": "trained NF4 predictions are the ones saved by 32_v5_detect.py (bf16 autocast)"
+   },
+   "head_sanity_max_abs_diff": 0.0032901763916015625,
+   "gguf": {
+    "Q8_0": "model-q8_0.gguf",
+    "Q4_K_M": "model-q4_k_m.gguf",
+    "F16": "model-f16.gguf",
+    "llama_cpp_commit": "4413a192410fad1f054e9216114087a3e01527a0"
+   },
+   "sec": 60
+  }
+ }
+}

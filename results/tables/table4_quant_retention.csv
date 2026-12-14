@@ -1,0 +1,3 @@
+Precision,macro-F1,Accuracy
+FP16 (merged),0.9535,0.9588
+INT8,0.9568,0.9628

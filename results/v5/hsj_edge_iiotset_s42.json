@@ -1,0 +1,454 @@
+{
+ "dataset": "edge_iiotset",
+ "seed": 42,
+ "benign": "Normal",
+ "controllable_features": [
+  "tcp.len",
+  "icmp.checksum",
+  "icmp.seq_le",
+  "http.content_length",
+  "udp.time_delta",
+  "mqtt.len",
+  "mqtt.topic_len",
+  "mbtcp.len",
+  "mbtcp.trans_id"
+ ],
+ "budgets_sigma_linf": [
+  0.1,
+  0.3,
+  1.0
+ ],
+ "sigma": "std over train_s42",
+ "domain": "training range of train_s<seed> widened to the record's own value; integer-valued rounded",
+ "start": "closest benign training record (controllable fields transplanted, projected) among 200 nearest; else ART random init",
+ "budget_enforcement": "adversarial delta clipped to [-b*sigma, b*sigma] (integer fields truncated toward x0), clipped record re-queried; success iff clipped record predicted benign",
+ "runs": {
+  "rf|n300_it50_ev1000_ie100_is1000": {
+   "n_sampled": 300,
+   "n_already_benign_excluded": 0,
+   "n_attacked": 300,
+   "n_no_valid_start": 300,
+   "n_start_benign_record": 0,
+   "n_start_random": 0,
+   "n_timeouts": 0,
+   "median_queries": 1051,
+   "success": {
+    "0.1": {
+     "k": 0,
+     "n": 300,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.0126
+     ]
+    },
+    "0.3": {
+     "k": 0,
+     "n": 300,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.0126
+     ]
+    },
+    "1.0": {
+     "k": 0,
+     "n": 300,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.0126
+     ]
+    }
+   },
+   "success_unbounded_hsj": {
+    "k": 0,
+    "n": 300,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.0126
+    ]
+   },
+   "median_linf_sigma_successful": null,
+   "complete": true,
+   "hsj": {
+    "max_iter": 50,
+    "max_eval": 1000,
+    "init_eval": 100,
+    "init_size": 1000
+   },
+   "n_requested": 300,
+   "timeout_s": 600,
+   "init_candidates": 200,
+   "progress_file": "results/v5/hsj_progress/edge_iiotset_s42_rf_n300_it50_ev1000_ie100_is1000.jsonl",
+   "memo_size": null
+  },
+  "xgb|n300_it50_ev1000_ie100_is1000": {
+   "n_sampled": 300,
+   "n_already_benign_excluded": 0,
+   "n_attacked": 300,
+   "n_no_valid_start": 300,
+   "n_start_benign_record": 0,
+   "n_start_random": 0,
+   "n_timeouts": 0,
+   "median_queries": 1051,
+   "success": {
+    "0.1": {
+     "k": 0,
+     "n": 300,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.0126
+     ]
+    },
+    "0.3": {
+     "k": 0,
+     "n": 300,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.0126
+     ]
+    },
+    "1.0": {
+     "k": 0,
+     "n": 300,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.0126
+     ]
+    }
+   },
+   "success_unbounded_hsj": {
+    "k": 0,
+    "n": 300,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.0126
+    ]
+   },
+   "median_linf_sigma_successful": null,
+   "complete": true,
+   "hsj": {
+    "max_iter": 50,
+    "max_eval": 1000,
+    "init_eval": 100,
+    "init_size": 1000
+   },
+   "n_requested": 300,
+   "timeout_s": 600,
+   "init_candidates": 200,
+   "progress_file": "results/v5/hsj_progress/edge_iiotset_s42_xgb_n300_it50_ev1000_ie100_is1000.jsonl",
+   "memo_size": null
+  },
+  "rf|n100_it20_ev300_ie100_is200": {
+   "n_sampled": 100,
+   "n_already_benign_excluded": 0,
+   "n_attacked": 100,
+   "n_no_valid_start": 100,
+   "n_start_benign_record": 0,
+   "n_start_random": 0,
+   "n_timeouts": 0,
+   "median_queries": 251,
+   "success": {
+    "0.1": {
+     "k": 0,
+     "n": 100,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.037
+     ]
+    },
+    "0.3": {
+     "k": 0,
+     "n": 100,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.037
+     ]
+    },
+    "1.0": {
+     "k": 0,
+     "n": 100,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.037
+     ]
+    }
+   },
+   "success_unbounded_hsj": {
+    "k": 0,
+    "n": 100,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.037
+    ]
+   },
+   "median_linf_sigma_successful": null,
+   "complete": true,
+   "hsj": {
+    "max_iter": 20,
+    "max_eval": 300,
+    "init_eval": 100,
+    "init_size": 200
+   },
+   "n_requested": 100,
+   "timeout_s": 300,
+   "init_candidates": 200,
+   "progress_file": "results/v5/hsj_progress/edge_iiotset_s42_rf_n100_it20_ev300_ie100_is200.jsonl",
+   "memo_size": null
+  },
+  "xgb|n100_it20_ev300_ie100_is200": {
+   "n_sampled": 100,
+   "n_already_benign_excluded": 0,
+   "n_attacked": 100,
+   "n_no_valid_start": 100,
+   "n_start_benign_record": 0,
+   "n_start_random": 0,
+   "n_timeouts": 0,
+   "median_queries": 251,
+   "success": {
+    "0.1": {
+     "k": 0,
+     "n": 100,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.037
+     ]
+    },
+    "0.3": {
+     "k": 0,
+     "n": 100,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.037
+     ]
+    },
+    "1.0": {
+     "k": 0,
+     "n": 100,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.037
+     ]
+    }
+   },
+   "success_unbounded_hsj": {
+    "k": 0,
+    "n": 100,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.037
+    ]
+   },
+   "median_linf_sigma_successful": null,
+   "complete": true,
+   "hsj": {
+    "max_iter": 20,
+    "max_eval": 300,
+    "init_eval": 100,
+    "init_size": 200
+   },
+   "n_requested": 100,
+   "timeout_s": 300,
+   "init_candidates": 200,
+   "progress_file": "results/v5/hsj_progress/edge_iiotset_s42_xgb_n100_it20_ev300_ie100_is200.jsonl",
+   "memo_size": null
+  },
+  "modernbert|n100_it20_ev300_ie100_is200": {
+   "n_sampled": 100,
+   "n_already_benign_excluded": 0,
+   "n_attacked": 100,
+   "n_no_valid_start": 100,
+   "n_start_benign_record": 0,
+   "n_start_random": 0,
+   "n_timeouts": 0,
+   "median_queries": 251,
+   "success": {
+    "0.1": {
+     "k": 0,
+     "n": 100,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.037
+     ]
+    },
+    "0.3": {
+     "k": 0,
+     "n": 100,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.037
+     ]
+    },
+    "1.0": {
+     "k": 0,
+     "n": 100,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.037
+     ]
+    }
+   },
+   "success_unbounded_hsj": {
+    "k": 0,
+    "n": 100,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.037
+    ]
+   },
+   "median_linf_sigma_successful": null,
+   "complete": true,
+   "hsj": {
+    "max_iter": 20,
+    "max_eval": 300,
+    "init_eval": 100,
+    "init_size": 200
+   },
+   "n_requested": 100,
+   "timeout_s": 300,
+   "init_candidates": 200,
+   "progress_file": "results/v5/hsj_progress/edge_iiotset_s42_modernbert_n100_it20_ev300_ie100_is200.jsonl",
+   "memo_size": 20855
+  },
+  "qwen15|n100_it20_ev300_ie100_is200": {
+   "n_sampled": 100,
+   "n_already_benign_excluded": 0,
+   "n_attacked": 100,
+   "n_no_valid_start": 90,
+   "n_start_benign_record": 10,
+   "n_start_random": 0,
+   "n_timeouts": 0,
+   "median_queries": 251,
+   "success": {
+    "0.1": {
+     "k": 6,
+     "n": 100,
+     "rate": 0.06,
+     "wilson95": [
+      0.0278,
+      0.1248
+     ]
+    },
+    "0.3": {
+     "k": 9,
+     "n": 100,
+     "rate": 0.09,
+     "wilson95": [
+      0.0481,
+      0.1623
+     ]
+    },
+    "1.0": {
+     "k": 10,
+     "n": 100,
+     "rate": 0.1,
+     "wilson95": [
+      0.0552,
+      0.1744
+     ]
+    }
+   },
+   "success_unbounded_hsj": {
+    "k": 10,
+    "n": 100,
+    "rate": 0.1,
+    "wilson95": [
+     0.0552,
+     0.1744
+    ]
+   },
+   "median_linf_sigma_successful": 0.1047,
+   "complete": true,
+   "hsj": {
+    "max_iter": 20,
+    "max_eval": 300,
+    "init_eval": 100,
+    "init_size": 200
+   },
+   "n_requested": 100,
+   "timeout_s": 300,
+   "init_candidates": 200,
+   "progress_file": "results/v5/hsj_progress/edge_iiotset_s42_qwen15_n100_it20_ev300_ie100_is200.jsonl",
+   "memo_size": 37882
+  },
+  "modernbert|n300_it50_ev1000_ie100_is1000": {
+   "n_sampled": 300,
+   "n_already_benign_excluded": 0,
+   "n_attacked": 300,
+   "n_no_valid_start": 300,
+   "n_start_benign_record": 0,
+   "n_start_random": 0,
+   "n_timeouts": 0,
+   "median_queries": 1051,
+   "success": {
+    "0.1": {
+     "k": 0,
+     "n": 300,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.0126
+     ]
+    },
+    "0.3": {
+     "k": 0,
+     "n": 300,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.0126
+     ]
+    },
+    "1.0": {
+     "k": 0,
+     "n": 300,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.0126
+     ]
+    }
+   },
+   "success_unbounded_hsj": {
+    "k": 0,
+    "n": 300,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.0126
+    ]
+   },
+   "median_linf_sigma_successful": null,
+   "complete": true,
+   "hsj": {
+    "max_iter": 50,
+    "max_eval": 1000,
+    "init_eval": 100,
+    "init_size": 1000
+   },
+   "n_requested": 300,
+   "timeout_s": 600,
+   "init_candidates": 200,
+   "progress_file": "results/v5/hsj_progress/edge_iiotset_s42_modernbert_n300_it50_ev1000_ie100_is1000.jsonl",
+   "memo_size": 301201
+  }
+ }
+}

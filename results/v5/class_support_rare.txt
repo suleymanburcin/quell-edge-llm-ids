@@ -1,0 +1,32 @@
+QUELL v5 — class support of the ten rarest classes: fixed evaluation subset ("test") and seed-42 training subset ("train_s42")
+Source: splits/v5/<dataset>_subsets.npz (eval, train_s42) and data/processed/<dataset>.parquet; produced on 2026-12-11 with:
+  import quell_v5 as q
+  df=q.load_df(ds); _,lab=q.features(ds,df); s=q.subsets(ds)
+  ev=df[lab].iloc[s["eval"]].value_counts(); tr=df[lab].iloc[s["train_s42"]].value_counts()
+
+== ciciot2023
+                      test  train_s42
+label                                
+Uploading_Attack         1         21
+Recon-PingSweep          3         43
+Backdoor_Malware         5         72
+XSS                      5         75
+CommandInjection         7        100
+SqlInjection             7        103
+BrowserHijacking         8        121
+DictionaryBruteForce    17        250
+DDoS-SlowLoris          29        430
+DDoS-HTTP_Flood         37        555
+== edge_iiotset
+                       test  train_s42
+Attack_type                           
+Fingerprinting          201        600
+MITM                    243        728
+Password               1998       2000
+XSS                    2011       2000
+Port_Scanning          2015       2000
+Vulnerability_scanner  2016       2000
+Backdoor               2039       2000
+DDoS_TCP               2050       2000
+Uploading              2054       2000
+SQL_injection          2063       2000

@@ -1,0 +1,9 @@
+Setting,RF,XGBoost,MLP,ModernBERT,Qwen2.5-1.5B
+"Edge-IIoTset, 14 classes: AUROC (mean)",1.000,1.000,1.000,1.000,1.000
+  recall at 1% FPR (mean),1.000,1.000,1.000,1.000,1.000
+"CICIoT2023, 7 families: AUROC (mean)",0.945,0.936,0.876,0.961,—
+  lowest family,0.828,0.799,0.492,0.892,—
+  recall at 1% FPR (mean),0.566,0.615,0.527,0.689,—
+"N-BaIoT: gafgyt held out, AUROC",0.998,0.996,0.986,0.976,0.999
+"  mirai held out, AUROC",1.000,1.000,0.883,0.880,1.000
+  recall at 1% FPR (gafgyt / mirai),0.33 / 1.00,0.33 / 1.00,0.97 / 0.70,0.63 / 0.58,1.00 / 1.00

@@ -1,0 +1,43 @@
+date: 2026-12-13T18:38:31+03:00
+uptime:  18:38:31 up  3:11,  2 users,  load average: 0,76, 0,36, 0,38
+# R36 (release), REVISION: 4.7, GCID: 42132812, BOARD: generic, EABI: aarch64, DATE: Thu Sep 18 22:54:44 UTC 2025
+Linux bluefin-desktop 5.15.148-tegra #1 SMP PREEMPT Thu Sep 18 15:08:33 PDT 2025 aarch64 aarch64 aarch64 GNU/Linux
+--- nvpmodel
+NV Power Mode: MAXN_SUPER
+2
+--- jetson_clocks (recorded by the prep script as root)
+date: 2026-12-13T18:38:11+03:00
+NV Power Mode: MAXN_SUPER
+2
+--- jetson_clocks --show
+SOC family:tegra234  Machine:NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super
+Online CPUs: 0-5
+cpu0:  Online=1 Governor=schedutil MinFreq=1728000 MaxFreq=1728000 CurrentFreq=1728000 IdleStates: WFI=0 c7=0 
+cpu1:  Online=1 Governor=schedutil MinFreq=1728000 MaxFreq=1728000 CurrentFreq=1728000 IdleStates: WFI=0 c7=0 
+cpu2:  Online=1 Governor=schedutil MinFreq=1728000 MaxFreq=1728000 CurrentFreq=1728000 IdleStates: WFI=0 c7=0 
+cpu3:  Online=1 Governor=schedutil MinFreq=1728000 MaxFreq=1728000 CurrentFreq=1728000 IdleStates: WFI=0 c7=0 
+cpu4:  Online=1 Governor=schedutil MinFreq=1728000 MaxFreq=1728000 CurrentFreq=1728000 IdleStates: WFI=0 c7=0 
+cpu5:  Online=1 Governor=schedutil MinFreq=1728000 MaxFreq=1728000 CurrentFreq=1728000 IdleStates: WFI=0 c7=0 
+GPU MinFreq=1020000000 MaxFreq=1020000000 CurrentFreq=1020000000
+Active GPU TPCs: 4
+EMC MinFreq=204000000 MaxFreq=3199000000 CurrentFreq=3199000000 FreqOverride=1
+FAN Dynamic Speed Control=nvfancontrol hwmon0_pwm1=51
+NV Power Mode: MAXN_SUPER
+--- desktop after stop
+inactive
+               total        used        free      shared  buff/cache   available
+Mem:            7619         716        3146           2        3757        6668
+Swap:           3809          22        3787
+--- desktop
+inactive
+graphical.target
+--- memory
+               total        used        free      shared  buff/cache   available
+Mem:            7619         715        3146           2        3757        6668
+Swap:           3809          22        3787
+--- llama.cpp
+4413a192410fad1f054e9216114087a3e01527a0
+-rwxrwxr-x 1 bluefin bluefin 15064 Eki 17 11:47 /home/bluefin/llama.cpp-quell/build/bin/llama-server
+--- python
+[0;93m2026-12-13 18:38:38.594227702 [W:onnxruntime:Default, device_discovery.cc:164 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89 ReadFileContents Failed to open file: "/sys/class/drm/card1/device/vendor"[m
+numpy 1.26.4 sklearn 1.7.2 xgboost 3.2.0 onnxruntime 1.23.2 ['AzureExecutionProvider', 'CPUExecutionProvider']

@@ -1,0 +1,606 @@
+{
+ "dataset": "edge_iiotset",
+ "seed": 42,
+ "benign": "Normal",
+ "n_features": 41,
+ "numeric_features": [
+  "arp.opcode",
+  "arp.hw.size",
+  "icmp.checksum",
+  "icmp.seq_le",
+  "icmp.unused",
+  "http.content_length",
+  "http.response",
+  "http.tls_port",
+  "tcp.connection.fin",
+  "tcp.connection.rst",
+  "tcp.connection.syn",
+  "tcp.connection.synack",
+  "tcp.flags",
+  "tcp.flags.ack",
+  "tcp.len",
+  "udp.time_delta",
+  "dns.qry.name",
+  "dns.qry.qu",
+  "dns.qry.type",
+  "dns.retransmission",
+  "dns.retransmit_request",
+  "dns.retransmit_request_in",
+  "mqtt.conflag.cleansess",
+  "mqtt.conflags",
+  "mqtt.hdrflags",
+  "mqtt.len",
+  "mqtt.msg_decoded_as",
+  "mqtt.msgtype",
+  "mqtt.proto_len",
+  "mqtt.topic_len",
+  "mqtt.ver",
+  "mbtcp.len",
+  "mbtcp.trans_id",
+  "mbtcp.unit_id"
+ ],
+ "noise_spec": {
+  "kind": "gaussian",
+  "formula": "x + eps*sigma*N(0,1)",
+  "eps_grid": [
+   0.0,
+   0.1,
+   0.25,
+   0.5,
+   1.0
+  ],
+  "rows": "device (3002 records, fixed, seed-independent)",
+  "rng": "default_rng(100+int(1000*eps))",
+  "sigma": "std of each numeric feature over train_s42 (27328 rows)",
+  "variants": {
+   "unconstrained": "perturbed values serialized as-is (floats, template rounding)",
+   "format": "clip to training range widened to the record's clean value, integer-valued features rounded, identical formatter as clean data"
+  }
+ },
+ "evasion_spec": {
+  "equation": "Eq. 7 (audit-corrected)",
+  "noise": "uniform",
+  "formula": "x + eps*sigma*U(-1,1)",
+  "eps": 0.3,
+  "tries": 20,
+  "n_attack_records": 800,
+  "rows": "attack records of the v5 eval subset, rng seed 2",
+  "rng": "default_rng(500+t) per try t",
+  "exclusion": "records predicted benign before perturbation are excluded",
+  "rate": "evaded / (n_attack_records - n_excluded); evaded = >=1 try predicted benign"
+ },
+ "detectors": {
+  "rf": {
+   "clean_agreement_with_saved_preds": 1.0,
+   "noise_unconstrained": {
+    "eps": [
+     0.0,
+     0.1,
+     0.25,
+     0.5,
+     1.0
+    ],
+    "macro_f1": [
+     0.7292,
+     0.5153,
+     0.4543,
+     0.4341,
+     0.3609
+    ],
+    "acc": [
+     0.7728,
+     0.5799,
+     0.5396,
+     0.5177,
+     0.4574
+    ]
+   },
+   "noise_format": {
+    "eps": [
+     0.0,
+     0.1,
+     0.25,
+     0.5,
+     1.0
+    ],
+    "macro_f1": [
+     0.7292,
+     0.5139,
+     0.4537,
+     0.4399,
+     0.3589
+    ],
+    "acc": [
+     0.7728,
+     0.5793,
+     0.5383,
+     0.5203,
+     0.4564
+    ]
+   },
+   "evasion_unconstrained": {
+    "n_attack_records": 800,
+    "n_excluded_clean_benign": 0,
+    "n_evaluated": 800,
+    "n_evaded": 0,
+    "evasion_rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.0048
+    ],
+    "mean_tries_to_evade": null,
+    "v4_definition_rate_incl_already_benign": 0.0
+   },
+   "evasion_format": {
+    "n_attack_records": 800,
+    "n_excluded_clean_benign": 0,
+    "n_evaluated": 800,
+    "n_evaded": 0,
+    "evasion_rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.0048
+    ],
+    "mean_tries_to_evade": null,
+    "v4_definition_rate_incl_already_benign": 0.0
+   },
+   "sec": 1
+  },
+  "xgb": {
+   "clean_agreement_with_saved_preds": 1.0,
+   "noise_unconstrained": {
+    "eps": [
+     0.0,
+     0.1,
+     0.25,
+     0.5,
+     1.0
+    ],
+    "macro_f1": [
+     0.7464,
+     0.4292,
+     0.3802,
+     0.3539,
+     0.2903
+    ],
+    "acc": [
+     0.7755,
+     0.493,
+     0.4414,
+     0.4001,
+     0.3618
+    ]
+   },
+   "noise_format": {
+    "eps": [
+     0.0,
+     0.1,
+     0.25,
+     0.5,
+     1.0
+    ],
+    "macro_f1": [
+     0.7464,
+     0.4601,
+     0.3997,
+     0.3822,
+     0.3027
+    ],
+    "acc": [
+     0.7755,
+     0.5183,
+     0.454,
+     0.4204,
+     0.3698
+    ]
+   },
+   "evasion_unconstrained": {
+    "n_attack_records": 800,
+    "n_excluded_clean_benign": 0,
+    "n_evaluated": 800,
+    "n_evaded": 0,
+    "evasion_rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.0048
+    ],
+    "mean_tries_to_evade": null,
+    "v4_definition_rate_incl_already_benign": 0.0
+   },
+   "evasion_format": {
+    "n_attack_records": 800,
+    "n_excluded_clean_benign": 0,
+    "n_evaluated": 800,
+    "n_evaded": 0,
+    "evasion_rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.0048
+    ],
+    "mean_tries_to_evade": null,
+    "v4_definition_rate_incl_already_benign": 0.0
+   },
+   "sec": 2
+  },
+  "mlp": {
+   "clean_agreement_with_saved_preds": 1.0,
+   "noise_unconstrained": {
+    "eps": [
+     0.0,
+     0.1,
+     0.25,
+     0.5,
+     1.0
+    ],
+    "macro_f1": [
+     0.7247,
+     0.5448,
+     0.4156,
+     0.325,
+     0.2095
+    ],
+    "acc": [
+     0.7642,
+     0.6149,
+     0.5087,
+     0.3954,
+     0.2465
+    ]
+   },
+   "noise_format": {
+    "eps": [
+     0.0,
+     0.1,
+     0.25,
+     0.5,
+     1.0
+    ],
+    "macro_f1": [
+     0.7247,
+     0.5926,
+     0.5115,
+     0.4343,
+     0.3294
+    ],
+    "acc": [
+     0.7642,
+     0.6572,
+     0.6013,
+     0.5263,
+     0.3971
+    ]
+   },
+   "evasion_unconstrained": {
+    "n_attack_records": 800,
+    "n_excluded_clean_benign": 0,
+    "n_evaluated": 800,
+    "n_evaded": 0,
+    "evasion_rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.0048
+    ],
+    "mean_tries_to_evade": null,
+    "v4_definition_rate_incl_already_benign": 0.0
+   },
+   "evasion_format": {
+    "n_attack_records": 800,
+    "n_excluded_clean_benign": 0,
+    "n_evaluated": 800,
+    "n_evaded": 0,
+    "evasion_rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.0048
+    ],
+    "mean_tries_to_evade": null,
+    "v4_definition_rate_incl_already_benign": 0.0
+   },
+   "sec": 0
+  },
+  "modernbert": {
+   "clean_agreement_with_saved_preds": 1.0,
+   "noise_unconstrained": {
+    "eps": [
+     0.0,
+     0.1,
+     0.25,
+     0.5,
+     1.0
+    ],
+    "macro_f1": [
+     0.7326,
+     0.2142,
+     0.2085,
+     0.2084,
+     0.1977
+    ],
+    "acc": [
+     0.7735,
+     0.3821,
+     0.3807,
+     0.3834,
+     0.3748
+    ]
+   },
+   "noise_format": {
+    "eps": [
+     0.0,
+     0.1,
+     0.25,
+     0.5,
+     1.0
+    ],
+    "macro_f1": [
+     0.7326,
+     0.3541,
+     0.3175,
+     0.3074,
+     0.2997
+    ],
+    "acc": [
+     0.7735,
+     0.4664,
+     0.4434,
+     0.4247,
+     0.4107
+    ]
+   },
+   "evasion_unconstrained": {
+    "n_attack_records": 800,
+    "n_excluded_clean_benign": 0,
+    "n_evaluated": 800,
+    "n_evaded": 0,
+    "evasion_rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.0048
+    ],
+    "mean_tries_to_evade": null,
+    "v4_definition_rate_incl_already_benign": 0.0
+   },
+   "evasion_format": {
+    "n_attack_records": 800,
+    "n_excluded_clean_benign": 0,
+    "n_evaluated": 800,
+    "n_evaded": 0,
+    "evasion_rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.0048
+    ],
+    "mean_tries_to_evade": null,
+    "v4_definition_rate_incl_already_benign": 0.0
+   },
+   "sec": 266
+  },
+  "qwen15": {
+   "clean_agreement_with_saved_preds": 1.0,
+   "noise_unconstrained": {
+    "eps": [
+     0.0,
+     0.1,
+     0.25,
+     0.5,
+     1.0
+    ],
+    "macro_f1": [
+     0.7307,
+     0.0166,
+     0.0147,
+     0.0141,
+     0.0235
+    ],
+    "acc": [
+     0.7728,
+     0.0533,
+     0.047,
+     0.0463,
+     0.0596
+    ]
+   },
+   "noise_format": {
+    "eps": [
+     0.0,
+     0.1,
+     0.25,
+     0.5,
+     1.0
+    ],
+    "macro_f1": [
+     0.7307,
+     0.2538,
+     0.2068,
+     0.1992,
+     0.1727
+    ],
+    "acc": [
+     0.7728,
+     0.3241,
+     0.2811,
+     0.2585,
+     0.2245
+    ]
+   },
+   "evasion_unconstrained": {
+    "n_attack_records": 800,
+    "n_excluded_clean_benign": 0,
+    "n_evaluated": 800,
+    "n_evaded": 0,
+    "evasion_rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.0048
+    ],
+    "mean_tries_to_evade": null,
+    "v4_definition_rate_incl_already_benign": 0.0
+   },
+   "evasion_format": {
+    "n_attack_records": 800,
+    "n_excluded_clean_benign": 0,
+    "n_evaluated": 800,
+    "n_evaded": 88,
+    "evasion_rate": 0.11,
+    "wilson95": [
+     0.0902,
+     0.1336
+    ],
+    "mean_tries_to_evade": 8.88,
+    "v4_definition_rate_incl_already_benign": 0.11
+   },
+   "sec": 278
+  },
+  "qwen15@fp16": {
+   "clean_agreement_with_saved_preds": 1.0,
+   "noise_unconstrained": {
+    "eps": [
+     0.0,
+     0.1,
+     0.25,
+     0.5,
+     1.0
+    ],
+    "macro_f1": [
+     0.7307,
+     0.0162,
+     0.0162,
+     0.0141,
+     0.0225
+    ],
+    "acc": [
+     0.7728,
+     0.053,
+     0.0486,
+     0.046,
+     0.058
+    ]
+   },
+   "noise_format": {
+    "eps": [
+     0.0,
+     0.1,
+     0.25,
+     0.5,
+     1.0
+    ],
+    "macro_f1": [
+     0.7307,
+     0.2593,
+     0.2073,
+     0.2029,
+     0.1725
+    ],
+    "acc": [
+     0.7728,
+     0.3291,
+     0.2795,
+     0.2615,
+     0.2235
+    ]
+   },
+   "evasion_unconstrained": {
+    "n_attack_records": 800,
+    "n_excluded_clean_benign": 0,
+    "n_evaluated": 800,
+    "n_evaded": 0,
+    "evasion_rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.0048
+    ],
+    "mean_tries_to_evade": null,
+    "v4_definition_rate_incl_already_benign": 0.0
+   },
+   "evasion_format": {
+    "n_attack_records": 800,
+    "n_excluded_clean_benign": 0,
+    "n_evaluated": 800,
+    "n_evaded": 89,
+    "evasion_rate": 0.1113,
+    "wilson95": [
+     0.0913,
+     0.1349
+    ],
+    "mean_tries_to_evade": 8.83,
+    "v4_definition_rate_incl_already_benign": 0.1113
+   },
+   "sec": 988
+  },
+  "qwen15@int8": {
+   "clean_agreement_with_saved_preds": 0.9614,
+   "noise_unconstrained": {
+    "eps": [
+     0.0,
+     0.1,
+     0.25,
+     0.5,
+     1.0
+    ],
+    "macro_f1": [
+     0.7456,
+     0.0169,
+     0.0149,
+     0.0152,
+     0.0216
+    ],
+    "acc": [
+     0.7801,
+     0.0526,
+     0.0483,
+     0.0483,
+     0.0583
+    ]
+   },
+   "noise_format": {
+    "eps": [
+     0.0,
+     0.1,
+     0.25,
+     0.5,
+     1.0
+    ],
+    "macro_f1": [
+     0.7456,
+     0.273,
+     0.2077,
+     0.2102,
+     0.1791
+    ],
+    "acc": [
+     0.7801,
+     0.3344,
+     0.2798,
+     0.2688,
+     0.2295
+    ]
+   },
+   "evasion_unconstrained": {
+    "n_attack_records": 800,
+    "n_excluded_clean_benign": 0,
+    "n_evaluated": 800,
+    "n_evaded": 0,
+    "evasion_rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.0048
+    ],
+    "mean_tries_to_evade": null,
+    "v4_definition_rate_incl_already_benign": 0.0
+   },
+   "evasion_format": {
+    "n_attack_records": 800,
+    "n_excluded_clean_benign": 0,
+    "n_evaluated": 800,
+    "n_evaded": 84,
+    "evasion_rate": 0.105,
+    "wilson95": [
+     0.0856,
+     0.1282
+    ],
+    "mean_tries_to_evade": 9.23,
+    "v4_definition_rate_incl_already_benign": 0.105
+   },
+   "sec": 1420
+  }
+ }
+}

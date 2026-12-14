@@ -1,0 +1,21 @@
+0.00.067.890 I srv  llama_server: initializing ...
+0.00.067.916 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.067.917 W srv  llama_server: embeddings enabled with n_batch (6144) > n_ubatch (1536)
+0.00.067.918 W srv  llama_server: setting n_batch = n_ubatch = 1536 to avoid assertion failure
+0.00.068.634 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.071.150 I srv    load_model: loading model '/home/bluefin/jetson_bundle_v5/edge_iiotset_s42/qwen15/model-f16.gguf'
+0.01.187.836 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.29.460.706 W llama_init_from_model: model default pooling_type is [-1], but [3] was specified
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+0.29.683.782 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 930.80 MiB on device 0: cudaMalloc failed: out of memory
+0.29.683.807 E ggml_gallocr_reserve_n_impl: failed to allocate CUDA0 buffer of size 976011392
+0.29.683.811 E graph_reserve: failed to allocate compute buffers
+0.29.800.990 E llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers
+0.29.801.014 E cmn  common_init_: failed to create context with model '/home/bluefin/jetson_bundle_v5/edge_iiotset_s42/qwen15/model-f16.gguf'
+0.29.801.023 E cmn  common_init_: failed to create context with model '/home/bluefin/jetson_bundle_v5/edge_iiotset_s42/qwen15/model-f16.gguf'
+0.29.801.031 E srv    load_model: failed to create_context with model '/home/bluefin/jetson_bundle_v5/edge_iiotset_s42/qwen15/model-f16.gguf'
+0.29.801.036 I srv    operator(): operator(): cleaning up before exit...
+0.29.885.846 E srv  llama_server: exiting due to model loading error

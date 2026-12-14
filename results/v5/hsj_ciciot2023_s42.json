@@ -1,0 +1,341 @@
+{
+ "dataset": "ciciot2023",
+ "seed": 42,
+ "benign": "BenignTraffic",
+ "controllable_features": [
+  "flow_duration",
+  "Header_Length",
+  "Rate",
+  "Srate",
+  "Duration",
+  "Tot sum",
+  "Min",
+  "Max",
+  "AVG",
+  "Std",
+  "Tot size",
+  "IAT",
+  "Number",
+  "Magnitue",
+  "Radius",
+  "Covariance",
+  "Variance",
+  "Weight"
+ ],
+ "budgets_sigma_linf": [
+  0.1,
+  0.3,
+  1.0
+ ],
+ "sigma": "std over train_s42",
+ "domain": "training range of train_s<seed> widened to the record's own value; integer-valued rounded",
+ "start": "closest benign training record (controllable fields transplanted, projected) among 200 nearest; else ART random init",
+ "budget_enforcement": "adversarial delta clipped to [-b*sigma, b*sigma] (integer fields truncated toward x0), clipped record re-queried; success iff clipped record predicted benign",
+ "runs": {
+  "rf|n300_it50_ev1000_ie100_is1000": {
+   "n_sampled": 300,
+   "n_already_benign_excluded": 0,
+   "n_attacked": 300,
+   "n_no_valid_start": 158,
+   "n_start_benign_record": 142,
+   "n_start_random": 0,
+   "n_timeouts": 0,
+   "median_queries": 1204,
+   "success": {
+    "0.1": {
+     "k": 2,
+     "n": 300,
+     "rate": 0.0067,
+     "wilson95": [
+      0.0018,
+      0.024
+     ]
+    },
+    "0.3": {
+     "k": 2,
+     "n": 300,
+     "rate": 0.0067,
+     "wilson95": [
+      0.0018,
+      0.024
+     ]
+    },
+    "1.0": {
+     "k": 21,
+     "n": 300,
+     "rate": 0.07,
+     "wilson95": [
+      0.0462,
+      0.1046
+     ]
+    }
+   },
+   "success_unbounded_hsj": {
+    "k": 142,
+    "n": 300,
+    "rate": 0.4733,
+    "wilson95": [
+     0.4175,
+     0.5298
+    ]
+   },
+   "median_linf_sigma_successful": 1.9663,
+   "complete": true,
+   "hsj": {
+    "max_iter": 50,
+    "max_eval": 1000,
+    "init_eval": 100,
+    "init_size": 1000
+   },
+   "n_requested": 300,
+   "timeout_s": 600,
+   "init_candidates": 200,
+   "progress_file": "results/v5/hsj_progress/ciciot2023_s42_rf_n300_it50_ev1000_ie100_is1000.jsonl",
+   "memo_size": null
+  },
+  "xgb|n300_it50_ev1000_ie100_is1000": {
+   "n_sampled": 300,
+   "n_already_benign_excluded": 0,
+   "n_attacked": 300,
+   "n_no_valid_start": 38,
+   "n_start_benign_record": 262,
+   "n_start_random": 0,
+   "n_timeouts": 2,
+   "median_queries": 25089,
+   "success": {
+    "0.1": {
+     "k": 30,
+     "n": 300,
+     "rate": 0.1,
+     "wilson95": [
+      0.0709,
+      0.1392
+     ]
+    },
+    "0.3": {
+     "k": 109,
+     "n": 300,
+     "rate": 0.3633,
+     "wilson95": [
+      0.311,
+      0.4192
+     ]
+    },
+    "1.0": {
+     "k": 137,
+     "n": 300,
+     "rate": 0.4567,
+     "wilson95": [
+      0.4012,
+      0.5132
+     ]
+    }
+   },
+   "success_unbounded_hsj": {
+    "k": 262,
+    "n": 300,
+    "rate": 0.8733,
+    "wilson95": [
+     0.8309,
+     0.9063
+    ]
+   },
+   "median_linf_sigma_successful": 0.5297,
+   "complete": true,
+   "hsj": {
+    "max_iter": 50,
+    "max_eval": 1000,
+    "init_eval": 100,
+    "init_size": 1000
+   },
+   "n_requested": 300,
+   "timeout_s": 600,
+   "init_candidates": 200,
+   "progress_file": "results/v5/hsj_progress/ciciot2023_s42_xgb_n300_it50_ev1000_ie100_is1000.jsonl",
+   "memo_size": null
+  },
+  "rf|n100_it20_ev300_ie100_is200": {
+   "n_sampled": 100,
+   "n_already_benign_excluded": 0,
+   "n_attacked": 100,
+   "n_no_valid_start": 42,
+   "n_start_benign_record": 58,
+   "n_start_random": 0,
+   "n_timeouts": 0,
+   "median_queries": 5880,
+   "success": {
+    "0.1": {
+     "k": 2,
+     "n": 100,
+     "rate": 0.02,
+     "wilson95": [
+      0.0055,
+      0.07
+     ]
+    },
+    "0.3": {
+     "k": 2,
+     "n": 100,
+     "rate": 0.02,
+     "wilson95": [
+      0.0055,
+      0.07
+     ]
+    },
+    "1.0": {
+     "k": 13,
+     "n": 100,
+     "rate": 0.13,
+     "wilson95": [
+      0.0776,
+      0.2098
+     ]
+    }
+   },
+   "success_unbounded_hsj": {
+    "k": 58,
+    "n": 100,
+    "rate": 0.58,
+    "wilson95": [
+     0.4821,
+     0.672
+    ]
+   },
+   "median_linf_sigma_successful": 1.958,
+   "complete": true,
+   "hsj": {
+    "max_iter": 20,
+    "max_eval": 300,
+    "init_eval": 100,
+    "init_size": 200
+   },
+   "n_requested": 100,
+   "timeout_s": 300,
+   "init_candidates": 200,
+   "progress_file": "results/v5/hsj_progress/ciciot2023_s42_rf_n100_it20_ev300_ie100_is200.jsonl",
+   "memo_size": null
+  },
+  "xgb|n100_it20_ev300_ie100_is200": {
+   "n_sampled": 100,
+   "n_already_benign_excluded": 0,
+   "n_attacked": 100,
+   "n_no_valid_start": 8,
+   "n_start_benign_record": 92,
+   "n_start_random": 0,
+   "n_timeouts": 0,
+   "median_queries": 5857,
+   "success": {
+    "0.1": {
+     "k": 12,
+     "n": 100,
+     "rate": 0.12,
+     "wilson95": [
+      0.07,
+      0.1981
+     ]
+    },
+    "0.3": {
+     "k": 38,
+     "n": 100,
+     "rate": 0.38,
+     "wilson95": [
+      0.291,
+      0.4779
+     ]
+    },
+    "1.0": {
+     "k": 56,
+     "n": 100,
+     "rate": 0.56,
+     "wilson95": [
+      0.4623,
+      0.6533
+     ]
+    }
+   },
+   "success_unbounded_hsj": {
+    "k": 92,
+    "n": 100,
+    "rate": 0.92,
+    "wilson95": [
+     0.85,
+     0.9589
+    ]
+   },
+   "median_linf_sigma_successful": 0.4836,
+   "complete": true,
+   "hsj": {
+    "max_iter": 20,
+    "max_eval": 300,
+    "init_eval": 100,
+    "init_size": 200
+   },
+   "n_requested": 100,
+   "timeout_s": 300,
+   "init_candidates": 200,
+   "progress_file": "results/v5/hsj_progress/ciciot2023_s42_xgb_n100_it20_ev300_ie100_is200.jsonl",
+   "memo_size": null
+  },
+  "modernbert|n100_it20_ev300_ie100_is200": {
+   "n_sampled": 100,
+   "n_already_benign_excluded": 1,
+   "n_attacked": 99,
+   "n_no_valid_start": 12,
+   "n_start_benign_record": 84,
+   "n_start_random": 3,
+   "n_timeouts": 0,
+   "median_queries": 5920,
+   "success": {
+    "0.1": {
+     "k": 0,
+     "n": 99,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.0374
+     ]
+    },
+    "0.3": {
+     "k": 0,
+     "n": 99,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.0374
+     ]
+    },
+    "1.0": {
+     "k": 0,
+     "n": 99,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.0374
+     ]
+    }
+   },
+   "success_unbounded_hsj": {
+    "k": 87,
+    "n": 99,
+    "rate": 0.8788,
+    "wilson95": [
+     0.8,
+     0.9293
+    ]
+   },
+   "median_linf_sigma_successful": 1.9066,
+   "complete": true,
+   "hsj": {
+    "max_iter": 20,
+    "max_eval": 300,
+    "init_eval": 100,
+    "init_size": 200
+   },
+   "n_requested": 100,
+   "timeout_s": 300,
+   "init_candidates": 200,
+   "progress_file": "results/v5/hsj_progress/ciciot2023_s42_modernbert_n100_it20_ev300_ie100_is200.jsonl",
+   "memo_size": 510363
+  }
+ }
+}

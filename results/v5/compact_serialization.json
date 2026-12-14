@@ -1,0 +1,334 @@
+{
+ "tokenizer": "Qwen/Qwen2.5-1.5B",
+ "n_per_sample": 3000,
+ "train_command": "QUELL_GPU=${QUELL_GPU:-0} QUELL_MODEL=Qwen/Qwen2.5-1.5B QUELL_DATASETS=edge_iiotset QUELL_SEED=42 QUELL_SER=compact python scripts/32_v5_detect.py",
+ "templates": {
+  "full": "Network traffic flow. <name>=<value 4 d.p.>, ... . Attack type:",
+  "compact": "f<i>=<value, 3 significant digits; integers without decimals> ... ->"
+ },
+ "datasets": {
+  "edge_iiotset": {
+   "n_features": 41,
+   "full": {
+    "train_pool_maxlen_sample": {
+     "chars": {
+      "mean": 865.9,
+      "p50": 866.0,
+      "p95": 874.0,
+      "p99": 885.0099999999998,
+      "max": 939,
+      "n": 3000,
+      "max_len_rule": 901
+     },
+     "tokens": {
+      "mean": 354.4,
+      "p50": 355.0,
+      "p95": 363.0,
+      "p99": 364.00999999999976,
+      "max": 394,
+      "n": 3000,
+      "max_len_rule": 380
+     }
+    },
+    "eval_sample": {
+     "chars": {
+      "mean": 865.7,
+      "p50": 866.0,
+      "p95": 874.0,
+      "p99": 886.0,
+      "max": 939,
+      "n": 3000,
+      "max_len_rule": 902
+     },
+     "tokens": {
+      "mean": 354.2,
+      "p50": 355.0,
+      "p95": 363.0,
+      "p99": 363.0,
+      "max": 394,
+      "n": 3000,
+      "max_len_rule": 379
+     }
+    },
+    "example": "Network traffic flow. arp.opcode=0.0, arp.hw.size=0.0, icmp.checksum=0.0, icmp.seq_le=0.0, icmp.unused=0.0, http.content_length=0.0, http.request.method=0, http.referer=0.0, http.request.version=0, http.response=0.0, http.tls_port=0.0, tcp.connection.fin=0.0, tcp.connection.rst=0.0, tcp.connection.syn=0.0, tcp.connection.synack=1.0, tcp.flags=18.0, tcp.flags.ack=1.0, tcp.len=0.0, udp.time_delta=0.0, dns.qry.name=0.0, dns.qry.name.len=0.0, dns.qry.qu=0.0, dns.qry.type=0.0, dns.retransmission=0.0, dns.retransmit_request=0.0, dns.retransmit_request_in=0.0, mqtt.conack.flags=0.0, mqtt.conflag.cleansess=0.0, mqtt.conflags=0.0, mqtt.hdrflags=0.0, mqtt.len=0.0, mqtt.msg_decoded_as=0.0, mqtt.msgtype=0.0, mqtt.proto_len=0.0, mqtt.protoname=0.0, mqtt.topic=0.0, mqtt.topic_len=0.0, mqtt.ver=0.0, mbtcp.len=0.0, mbtcp.trans_id=0.0, mbtcp.unit_id=0.0 . Attack type:"
+   },
+   "compact": {
+    "train_pool_maxlen_sample": {
+     "chars": {
+      "mean": 251.9,
+      "p50": 252.0,
+      "p95": 260.0,
+      "p99": 272.0,
+      "max": 325,
+      "n": 3000,
+      "max_len_rule": 288
+     },
+     "tokens": {
+      "mean": 209.4,
+      "p50": 210.0,
+      "p95": 218.0,
+      "p99": 219.00999999999976,
+      "max": 250,
+      "n": 3000,
+      "max_len_rule": 235
+     }
+    },
+    "eval_sample": {
+     "chars": {
+      "mean": 251.7,
+      "p50": 252.0,
+      "p95": 260.0,
+      "p99": 272.0,
+      "max": 325,
+      "n": 3000,
+      "max_len_rule": 288
+     },
+     "tokens": {
+      "mean": 209.2,
+      "p50": 210.0,
+      "p95": 218.0,
+      "p99": 218.0,
+      "max": 250,
+      "n": 3000,
+      "max_len_rule": 234
+     }
+    },
+    "example": "f0=0 f1=0 f2=0 f3=0 f4=0 f5=0 f6=0 f7=0.0 f8=0 f9=0 f10=0 f11=0 f12=0 f13=0 f14=1 f15=18 f16=1 f17=0 f18=0 f19=0 f20=0.0 f21=0 f22=0 f23=0 f24=0 f25=0 f26=0.0 f27=0 f28=0 f29=0 f30=0 f31=0 f32=0 f33=0 f34=0.0 f35=0.0 f36=0 f37=0 f38=0 f39=0 f40=0 ->"
+   },
+   "compact_over_full": {
+    "train_pool_maxlen_sample": {
+     "mean": 0.5909,
+     "p99": 0.6017,
+     "max_len": 0.6184
+    },
+    "eval_sample": {
+     "mean": 0.5906,
+     "p99": 0.6006,
+     "max_len": 0.6174
+    }
+   }
+  },
+  "ciciot2023": {
+   "n_features": 45,
+   "full": {
+    "train_pool_maxlen_sample": {
+     "chars": {
+      "mean": 679.7,
+      "p50": 674.0,
+      "p95": 706.0,
+      "p99": 715.0,
+      "max": 723,
+      "n": 3000,
+      "max_len_rule": 731
+     },
+     "tokens": {
+      "mean": 353.7,
+      "p50": 348.0,
+      "p95": 380.0,
+      "p99": 389.0,
+      "max": 397,
+      "n": 3000,
+      "max_len_rule": 405
+     }
+    },
+    "eval_sample": {
+     "chars": {
+      "mean": 679.6,
+      "p50": 673.0,
+      "p95": 706.0,
+      "p99": 715.0,
+      "max": 729,
+      "n": 3000,
+      "max_len_rule": 731
+     },
+     "tokens": {
+      "mean": 353.6,
+      "p50": 347.0,
+      "p95": 380.0,
+      "p99": 389.0,
+      "max": 403,
+      "n": 3000,
+      "max_len_rule": 405
+     }
+    },
+    "example": "Network traffic flow. flow_duration=0.0007, Header_Length=5.28, Protocol Type=1.16, Duration=65.91, Rate=30.8796, Srate=30.8796, Drate=0.0, fin_flag_number=0.0, syn_flag_number=0.0, rst_flag_number=0.0, psh_flag_number=0.0, ack_flag_number=0.0, ece_flag_number=0.0, cwr_flag_number=0.0, ack_count=0.0, syn_count=0.0, fin_count=0.0, urg_count=0.0, rst_count=0.0, HTTP=0.0, HTTPS=0.0, DNS=0.0, Telnet=0.0, SMTP=0.0, SSH=0.0, IRC=0.0, TCP=0.0, UDP=0.0, DHCP=0.0, ARP=0.0, ICMP=1.0, LLC=1.0, Tot sum=474.5, Min=42.0, Max=75.5, AVG=44.2404, Std=8.3247, Tot size=45.35, IAT=83124153.7195, Number=9.5, Magnitue=9.3837, Radius=11.7982, Covariance=701.1115, Variance=0.1, Weight=141.55 . Attack type:"
+   },
+   "compact": {
+    "train_pool_maxlen_sample": {
+     "chars": {
+      "mean": 308.8,
+      "p50": 300.5,
+      "p95": 343.0,
+      "p99": 351.00999999999976,
+      "max": 363,
+      "n": 3000,
+      "max_len_rule": 367
+     },
+     "tokens": {
+      "mean": 262.8,
+      "p50": 254.5,
+      "p95": 297.0,
+      "p99": 305.00999999999976,
+      "max": 317,
+      "n": 3000,
+      "max_len_rule": 321
+     }
+    },
+    "eval_sample": {
+     "chars": {
+      "mean": 308.8,
+      "p50": 301.0,
+      "p95": 343.0,
+      "p99": 350.0,
+      "max": 366,
+      "n": 3000,
+      "max_len_rule": 366
+     },
+     "tokens": {
+      "mean": 262.8,
+      "p50": 255.0,
+      "p95": 297.0,
+      "p99": 304.0,
+      "max": 320,
+      "n": 3000,
+      "max_len_rule": 320
+     }
+    },
+    "example": "f0=0.000661 f1=5.28 f2=1.16 f3=65.9 f4=30.9 f5=30.9 f6=0 f7=0 f8=0 f9=0 f10=0 f11=0 f12=0 f13=0 f14=0 f15=0 f16=0 f17=0 f18=0 f19=0 f20=0 f21=0 f22=0 f23=0 f24=0 f25=0 f26=0 f27=0 f28=0 f29=0 f30=1 f31=1 f32=474.0 f33=42 f34=75.5 f35=44.2 f36=8.32 f37=45.4 f38=83100000.0 f39=9.5 f40=9.38 f41=11.8 f42=701.0 f43=0.1 f44=142.0 ->"
+   },
+   "compact_over_full": {
+    "train_pool_maxlen_sample": {
+     "mean": 0.743,
+     "p99": 0.7841,
+     "max_len": 0.7926
+    },
+    "eval_sample": {
+     "mean": 0.7432,
+     "p99": 0.7815,
+     "max_len": 0.7901
+    }
+   }
+  },
+  "nbaiot": {
+   "n_features": 115,
+   "full": {
+    "train_pool_maxlen_sample": {
+     "chars": {
+      "mean": 2638.5,
+      "p50": 2647.0,
+      "p95": 2771.0,
+      "p99": 2837.0,
+      "max": 2967,
+      "n": 3000,
+      "max_len_rule": 2048
+     },
+     "tokens": {
+      "mean": 1519.8,
+      "p50": 1524.0,
+      "p95": 1653.0,
+      "p99": 1711.039999999999,
+      "max": 1839,
+      "n": 3000,
+      "max_len_rule": 1727
+     }
+    },
+    "eval_sample": {
+     "chars": {
+      "mean": 2626.1,
+      "p50": 2641.0,
+      "p95": 2776.0,
+      "p99": 2850.0099999999998,
+      "max": 3006,
+      "n": 3000,
+      "max_len_rule": 2048
+     },
+     "tokens": {
+      "mean": 1506.5,
+      "p50": 1523.0,
+      "p95": 1657.0,
+      "p99": 1724.0099999999998,
+      "max": 1878,
+      "n": 3000,
+      "max_len_rule": 1740
+     }
+    },
+    "example": "Network traffic flow. MI_dir_L5_weight=65.3196, MI_dir_L5_mean=287.5496, MI_dir_L5_variance=60630.614, MI_dir_L3_weight=97.3324, MI_dir_L3_mean=325.3168, MI_dir_L3_variance=60672.6447, MI_dir_L1_weight=331.339, MI_dir_L1_mean=352.2636, MI_dir_L1_variance=58955.5245, MI_dir_L0.1_weight=2775.2849, MI_dir_L0.1_mean=377.1748, MI_dir_L0.1_variance=56082.3991, MI_dir_L0.01_weight=4466.4009, MI_dir_L0.01_mean=382.3075, MI_dir_L0.01_variance=55336.2943, H_L5_weight=65.3196, H_L5_mean=287.5496, H_L5_variance=60630.614, H_L3_weight=97.3324, H_L3_mean=325.3168, H_L3_variance=60672.6447, H_L1_weight=331.339, H_L1_mean=352.2636, H_L1_variance=58955.5245, H_L0.1_weight=2775.2849, H_L0.1_mean=377.1748, H_L0.1_variance=56082.3991, H_L0.01_weight=4466.4009, H_L0.01_mean=382.3075, H_L0.01_variance=55336.2943, HH_L5_weight=1.0, HH_L5_mean=60.0, HH_L5_std=0.0, HH_L5_magnitude=60.0, HH_L5_radius=0.0, HH_L5_covariance=0.0, HH_L5_pcc=0.0, HH_L3_weight=1.0, HH_L3_mean=60.0, HH_L3_std=0.0, HH_L3_magnitude=60.0, HH_L3_radius=0.0, HH_L3_covariance=0.0, HH_L3_pcc=0.0, HH_L1_weight=1.0, HH_L1_mean=60.0, HH_L1_std=0.0, HH_L1_magnitude=60.0, HH_L1_radius=0.0, HH_L1_covariance=0.0, HH_L1_pcc=0.0, HH_L0.1_weight=1.0, HH_L0.1_mean=60.0, HH_L0.1_std=0.0, HH_L0.1_magnitude=60.0, HH_L0.1_radius=0.0, HH_L0.1_covariance=0.0, HH_L0.1_pcc=0.0, HH_L0.01_weight=1.0, HH_L0.01_mean=60.0, HH_L0.01_std=0.0, HH_L0.01_magnitude=60.0, HH_L0.01_radius=0.0, HH_L0.01_covariance=0.0, HH_L0.01_pcc=0.0, HH_jit_L5_weight=1.0, HH_jit_L5_mean=1507659323.7367, HH_jit_L5_variance=0.0, HH_jit_L3_weight=1.0, HH_jit_L3_mean=1507659323.7367, HH_jit_L3_variance=0.0, HH_jit_L1_weight=1.0, HH_jit_L1_mean=1507659323.7367, HH_jit_L1_variance=0.0, HH_jit_L0.1_weight=1.0, HH_jit_L0.1_mean=1507659323.7367, HH_jit_L0.1_variance=0.0, HH_jit_L0.01_weight=1.0, HH_jit_L0.01_mean=1507659323.7367, HH_jit_L0.01_variance=0.0, HpHp_L5_weight=1.0, HpHp_L5_mean=60.0, HpHp_L5_std=0.0, HpHp_L5_magnitude=60.0, HpHp_L5_radius=0.0, HpHp_L5_covariance=0.0, HpHp_L5_pcc=0.0, HpHp_L3_weight=1.0, HpHp_L3_mean=60.0, HpHp_L3_std=0.0, HpHp_L3_magnitude=60.0, HpHp_L3_radius=0.0, HpHp_L3_covariance=0.0, HpHp_L3_pcc=0.0, HpHp_L1_weight=1.0, HpHp_L1_mean=60.0, HpHp_L1_std=0.0, HpHp_L1_magnitude=60.0, HpHp_L1_radius=0.0, HpHp_L1_covariance=0.0, HpHp_L1_pcc=0.0, HpHp_L0.1_weight=1.0, HpHp_L0.1_mean=60.0, HpHp_L0.1_std=0.0, HpHp_L0.1_magnitude=60.0, HpHp_L0.1_radius=0.0, HpHp_L0.1_covariance=0.0, HpHp_L0.1_pcc=0.0, HpHp_L0.01_weight=1.0, HpHp_L0.01_mean=60.0, HpHp_L0.01_std=0.0, HpHp_L0.01_magnitude=60.0, HpHp_L0.01_radius=0.0, HpHp_L0.01_covariance=0.0, HpHp_L0.01_pcc=0.0 . Attack type:"
+   },
+   "compact": {
+    "train_pool_maxlen_sample": {
+     "chars": {
+      "mean": 965.9,
+      "p50": 1002.0,
+      "p95": 1163.0,
+      "p99": 1185.0,
+      "max": 1248,
+      "n": 3000,
+      "max_len_rule": 1201
+     },
+     "tokens": {
+      "mean": 849.2,
+      "p50": 885.0,
+      "p95": 1046.0,
+      "p99": 1068.0,
+      "max": 1120,
+      "n": 3000,
+      "max_len_rule": 1084
+     }
+    },
+    "eval_sample": {
+     "chars": {
+      "mean": 965.2,
+      "p50": 1011.0,
+      "p95": 1158.0,
+      "p99": 1184.0,
+      "max": 1291,
+      "n": 3000,
+      "max_len_rule": 1200
+     },
+     "tokens": {
+      "mean": 847.5,
+      "p50": 894.0,
+      "p95": 1038.0,
+      "p99": 1066.0099999999998,
+      "max": 1159,
+      "n": 3000,
+      "max_len_rule": 1082
+     }
+    },
+    "example": "f0=65.3 f1=288.0 f2=60600.0 f3=97.3 f4=325.0 f5=60700.0 f6=331.0 f7=352.0 f8=59000.0 f9=2780.0 f10=377.0 f11=56100.0 f12=4470.0 f13=382.0 f14=55300.0 f15=65.3 f16=288.0 f17=60600.0 f18=97.3 f19=325.0 f20=60700.0 f21=331.0 f22=352.0 f23=59000.0 f24=2780.0 f25=377.0 f26=56100.0 f27=4470.0 f28=382.0 f29=55300.0 f30=1 f31=60 f32=0 f33=60 f34=0 f35=0 f36=0 f37=1 f38=60 f39=0 f40=60 f41=0 f42=0 f43=0 f44=1 f45=60 f46=0 f47=60 f48=0 f49=0 f50=0 f51=1 f52=60 f53=0 f54=60 f55=0 f56=0 f57=0 f58=1 f59=60 f60=0 f61=60 f62=0 f63=0 f64=0 f65=1 f66=1510000000.0 f67=0 f68=1 f69=1510000000.0 f70=0 f71=1 f72=1510000000.0 f73=0 f74=1 f75=1510000000.0 f76=0 f77=1 f78=1510000000.0 f79=0 f80=1 f81=60 f82=0 f83=60 f84=0 f85=0 f86=0 f87=1 f88=60 f89=0 f90=60 f91=0 f92=0 f93=0 f94=1 f95=60 f96=0 f97=60 f98=0 f99=0 f100=0 f101=1 f102=60 f103=0 f104=60 f105=0 f106=0 f107=0 f108=1 f109=60 f110=0 f111=60 f112=0 f113=0 f114=0 ->"
+   },
+   "compact_over_full": {
+    "train_pool_maxlen_sample": {
+     "mean": 0.5588,
+     "p99": 0.6242,
+     "max_len": 0.6277
+    },
+    "eval_sample": {
+     "mean": 0.5626,
+     "p99": 0.6183,
+     "max_len": 0.6218
+    }
+   }
+  }
+ },
+ "accuracy_edge_qwen15_s42": {
+  "full": {
+   "macro_f1_all": 0.7351,
+   "macro_f1_present": 0.7351,
+   "acc": 0.7699,
+   "binary_auroc": 1.0,
+   "max_len": 380,
+   "len_stats": {
+    "p50": 355.0,
+    "p99": 364.00999999999976,
+    "max": 394,
+    "max_len": 380,
+    "trunc_rate": 0.0003333333333333333,
+    "n": 3000
+   },
+   "train_s": 5341,
+   "eval_s": 844,
+   "device_subset_macro_f1": 0.7307
+  }
+ }
+}

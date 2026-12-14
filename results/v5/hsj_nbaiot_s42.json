@@ -1,0 +1,332 @@
+{
+ "dataset": "nbaiot",
+ "seed": 42,
+ "benign": "benign",
+ "controllable_features": [
+  "MI_dir_L5_mean",
+  "MI_dir_L5_variance",
+  "MI_dir_L3_mean",
+  "MI_dir_L3_variance",
+  "MI_dir_L1_mean",
+  "MI_dir_L1_variance",
+  "MI_dir_L0.1_mean",
+  "MI_dir_L0.1_variance",
+  "MI_dir_L0.01_mean",
+  "MI_dir_L0.01_variance",
+  "H_L5_mean",
+  "H_L5_variance",
+  "H_L3_mean",
+  "H_L3_variance",
+  "H_L1_mean",
+  "H_L1_variance",
+  "H_L0.1_mean",
+  "H_L0.1_variance",
+  "H_L0.01_mean",
+  "H_L0.01_variance",
+  "HH_L5_mean",
+  "HH_L5_std",
+  "HH_L5_magnitude",
+  "HH_L5_radius",
+  "HH_L3_mean",
+  "HH_L3_std",
+  "HH_L3_magnitude",
+  "HH_L3_radius",
+  "HH_L1_mean",
+  "HH_L1_std",
+  "HH_L1_magnitude",
+  "HH_L1_radius",
+  "HH_L0.1_mean",
+  "HH_L0.1_std",
+  "HH_L0.1_magnitude",
+  "HH_L0.1_radius",
+  "HH_L0.01_mean",
+  "HH_L0.01_std",
+  "HH_L0.01_magnitude",
+  "HH_L0.01_radius",
+  "HH_jit_L5_mean",
+  "HH_jit_L5_variance",
+  "HH_jit_L3_mean",
+  "HH_jit_L3_variance",
+  "HH_jit_L1_mean",
+  "HH_jit_L1_variance",
+  "HH_jit_L0.1_mean",
+  "HH_jit_L0.1_variance",
+  "HH_jit_L0.01_mean",
+  "HH_jit_L0.01_variance",
+  "HpHp_L5_mean",
+  "HpHp_L5_std",
+  "HpHp_L5_magnitude",
+  "HpHp_L5_radius",
+  "HpHp_L3_mean",
+  "HpHp_L3_std",
+  "HpHp_L3_magnitude",
+  "HpHp_L3_radius",
+  "HpHp_L1_mean",
+  "HpHp_L1_std",
+  "HpHp_L1_magnitude",
+  "HpHp_L1_radius",
+  "HpHp_L0.1_mean",
+  "HpHp_L0.1_std",
+  "HpHp_L0.1_magnitude",
+  "HpHp_L0.1_radius",
+  "HpHp_L0.01_mean",
+  "HpHp_L0.01_std",
+  "HpHp_L0.01_magnitude",
+  "HpHp_L0.01_radius"
+ ],
+ "budgets_sigma_linf": [
+  0.1,
+  0.3,
+  1.0
+ ],
+ "sigma": "std over train_s42",
+ "domain": "training range of train_s<seed> widened to the record's own value; integer-valued rounded",
+ "start": "closest benign training record (controllable fields transplanted, projected) among 200 nearest; else ART random init",
+ "budget_enforcement": "adversarial delta clipped to [-b*sigma, b*sigma] (integer fields truncated toward x0), clipped record re-queried; success iff clipped record predicted benign",
+ "runs": {
+  "rf|n300_it50_ev1000_ie100_is1000": {
+   "n_sampled": 300,
+   "n_already_benign_excluded": 0,
+   "n_attacked": 300,
+   "n_no_valid_start": 168,
+   "n_start_benign_record": 106,
+   "n_start_random": 26,
+   "n_timeouts": 0,
+   "median_queries": 1204,
+   "success": {
+    "0.1": {
+     "k": 102,
+     "n": 300,
+     "rate": 0.34,
+     "wilson95": [
+      0.2887,
+      0.3953
+     ]
+    },
+    "0.3": {
+     "k": 102,
+     "n": 300,
+     "rate": 0.34,
+     "wilson95": [
+      0.2887,
+      0.3953
+     ]
+    },
+    "1.0": {
+     "k": 104,
+     "n": 300,
+     "rate": 0.3467,
+     "wilson95": [
+      0.2951,
+      0.4022
+     ]
+    }
+   },
+   "success_unbounded_hsj": {
+    "k": 132,
+    "n": 300,
+    "rate": 0.44,
+    "wilson95": [
+     0.3849,
+     0.4966
+    ]
+   },
+   "median_linf_sigma_successful": 0.0123,
+   "complete": true,
+   "hsj": {
+    "max_iter": 50,
+    "max_eval": 1000,
+    "init_eval": 100,
+    "init_size": 1000
+   },
+   "n_requested": 300,
+   "timeout_s": 600,
+   "init_candidates": 200,
+   "progress_file": "results/v5/hsj_progress/nbaiot_s42_rf_n300_it50_ev1000_ie100_is1000.jsonl",
+   "memo_size": null
+  },
+  "xgb|n300_it50_ev1000_ie100_is1000": {
+   "n_sampled": 300,
+   "n_already_benign_excluded": 0,
+   "n_attacked": 300,
+   "n_no_valid_start": 22,
+   "n_start_benign_record": 278,
+   "n_start_random": 0,
+   "n_timeouts": 0,
+   "median_queries": 24824,
+   "success": {
+    "0.1": {
+     "k": 213,
+     "n": 300,
+     "rate": 0.71,
+     "wilson95": [
+      0.6563,
+      0.7584
+     ]
+    },
+    "0.3": {
+     "k": 226,
+     "n": 300,
+     "rate": 0.7533,
+     "wilson95": [
+      0.7016,
+      0.7987
+     ]
+    },
+    "1.0": {
+     "k": 278,
+     "n": 300,
+     "rate": 0.9267,
+     "wilson95": [
+      0.8915,
+      0.9511
+     ]
+    }
+   },
+   "success_unbounded_hsj": {
+    "k": 278,
+    "n": 300,
+    "rate": 0.9267,
+    "wilson95": [
+     0.8915,
+     0.9511
+    ]
+   },
+   "median_linf_sigma_successful": 0.0213,
+   "complete": true,
+   "hsj": {
+    "max_iter": 50,
+    "max_eval": 1000,
+    "init_eval": 100,
+    "init_size": 1000
+   },
+   "n_requested": 300,
+   "timeout_s": 600,
+   "init_candidates": 200,
+   "progress_file": "results/v5/hsj_progress/nbaiot_s42_xgb_n300_it50_ev1000_ie100_is1000.jsonl",
+   "memo_size": null
+  },
+  "rf|n100_it20_ev300_ie100_is200": {
+   "n_sampled": 100,
+   "n_already_benign_excluded": 0,
+   "n_attacked": 100,
+   "n_no_valid_start": 62,
+   "n_start_benign_record": 36,
+   "n_start_random": 2,
+   "n_timeouts": 0,
+   "median_queries": 404,
+   "success": {
+    "0.1": {
+     "k": 34,
+     "n": 100,
+     "rate": 0.34,
+     "wilson95": [
+      0.2546,
+      0.4372
+     ]
+    },
+    "0.3": {
+     "k": 35,
+     "n": 100,
+     "rate": 0.35,
+     "wilson95": [
+      0.2636,
+      0.4475
+     ]
+    },
+    "1.0": {
+     "k": 35,
+     "n": 100,
+     "rate": 0.35,
+     "wilson95": [
+      0.2636,
+      0.4475
+     ]
+    }
+   },
+   "success_unbounded_hsj": {
+    "k": 38,
+    "n": 100,
+    "rate": 0.38,
+    "wilson95": [
+     0.291,
+     0.4779
+    ]
+   },
+   "median_linf_sigma_successful": 0.0119,
+   "complete": true,
+   "hsj": {
+    "max_iter": 20,
+    "max_eval": 300,
+    "init_eval": 100,
+    "init_size": 200
+   },
+   "n_requested": 100,
+   "timeout_s": 300,
+   "init_candidates": 200,
+   "progress_file": "results/v5/hsj_progress/nbaiot_s42_rf_n100_it20_ev300_ie100_is200.jsonl",
+   "memo_size": null
+  },
+  "xgb|n100_it20_ev300_ie100_is200": {
+   "n_sampled": 100,
+   "n_already_benign_excluded": 0,
+   "n_attacked": 100,
+   "n_no_valid_start": 6,
+   "n_start_benign_record": 94,
+   "n_start_random": 0,
+   "n_timeouts": 0,
+   "median_queries": 5731,
+   "success": {
+    "0.1": {
+     "k": 78,
+     "n": 100,
+     "rate": 0.78,
+     "wilson95": [
+      0.6893,
+      0.85
+     ]
+    },
+    "0.3": {
+     "k": 81,
+     "n": 100,
+     "rate": 0.81,
+     "wilson95": [
+      0.7222,
+      0.8749
+     ]
+    },
+    "1.0": {
+     "k": 94,
+     "n": 100,
+     "rate": 0.94,
+     "wilson95": [
+      0.8752,
+      0.9722
+     ]
+    }
+   },
+   "success_unbounded_hsj": {
+    "k": 94,
+    "n": 100,
+    "rate": 0.94,
+    "wilson95": [
+     0.8752,
+     0.9722
+    ]
+   },
+   "median_linf_sigma_successful": 0.0271,
+   "complete": true,
+   "hsj": {
+    "max_iter": 20,
+    "max_eval": 300,
+    "init_eval": 100,
+    "init_size": 200
+   },
+   "n_requested": 100,
+   "timeout_s": 300,
+   "init_candidates": 200,
+   "progress_file": "results/v5/hsj_progress/nbaiot_s42_xgb_n100_it20_ev300_ie100_is200.jsonl",
+   "memo_size": null
+  }
+ }
+}

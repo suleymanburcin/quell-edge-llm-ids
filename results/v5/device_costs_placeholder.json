@@ -1,0 +1,30 @@
+{
+ "_PLACEHOLDER": true,
+ "_note": "PLACEHOLDER VALUES - NOT MEASUREMENTS. Replace with per-record batch-1 on-device costs measured on the Jetson (latency in ms, energy in mJ per record) and point QUELL_COSTS to the real file. Structure: <dataset or 'default'> -> <detector> -> {latency_ms, energy_mJ}. Detector keys: rf, xgb, mlp, Qwen2.5-1.5B, Qwen2.5-0.5B, ModernBERT-base.",
+ "default": {
+  "rf": {
+   "latency_ms": 1.0,
+   "energy_mJ": 1.0
+  },
+  "xgb": {
+   "latency_ms": 1.0,
+   "energy_mJ": 1.0
+  },
+  "mlp": {
+   "latency_ms": 1.0,
+   "energy_mJ": 1.0
+  },
+  "ModernBERT-base": {
+   "latency_ms": 100.0,
+   "energy_mJ": 100.0
+  },
+  "Qwen2.5-0.5B": {
+   "latency_ms": 500.0,
+   "energy_mJ": 500.0
+  },
+  "Qwen2.5-1.5B": {
+   "latency_ms": 1000.0,
+   "energy_mJ": 1000.0
+  }
+ }
+}

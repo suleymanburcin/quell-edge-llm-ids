@@ -1,0 +1,10 @@
+Detector (dataset),No valid start,Evaded 0.1 sigma,Evaded 0.3 sigma,Evaded 1 sigma,Evaded unbounded
+RF (Edge-IIoTset),100,0,0,0,0
+XGBoost (Edge-IIoTset),100,0,0,0,0
+ModernBERT (Edge-IIoTset),100,0,0,0,0
+Qwen2.5-1.5B (Edge-IIoTset),90,6,9,10,10
+RF (CICIoT2023),42,2,2,13,58
+XGBoost (CICIoT2023),8,12,38,56,92
+ModernBERT (CICIoT2023),12,0,0,0,87
+RF (N-BaIoT),62,34,35,35,38
+XGBoost (N-BaIoT),6,78,81,94,94

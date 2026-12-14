@@ -1,0 +1,42 @@
+{
+ "acc": 0.9969,
+ "macro_f1_all": 0.9959,
+ "macro_f1_present": 0.9959,
+ "n": 59999,
+ "n_classes_all": 11,
+ "n_classes_present": 11,
+ "per_class_f1": {
+  "benign": 0.9964,
+  "gafgyt_combo": 0.9933,
+  "gafgyt_junk": 0.9858,
+  "gafgyt_scan": 0.9915,
+  "gafgyt_tcp": 0.9994,
+  "gafgyt_udp": 0.9993,
+  "mirai_ack": 0.9954,
+  "mirai_scan": 0.9992,
+  "mirai_syn": 0.9998,
+  "mirai_udp": 0.9969,
+  "mirai_udpplain": 0.9979
+ },
+ "binary_auroc": 0.9998,
+ "device_subset_macro_f1": 0.9944,
+ "model": "answerdotai/ModernBERT-base",
+ "seed": 1,
+ "ser": "full",
+ "max_len": 1680,
+ "len_stats": {
+  "p50": 1621.0,
+  "p99": 1664.0199999999995,
+  "max": 1701,
+  "max_len": 1680,
+  "trunc_rate": 0.005666666666666667,
+  "n": 3000
+ },
+ "n_train": 22000,
+ "epochs": 2,
+ "lr": 5e-05,
+ "train_s": 2832,
+ "eval_s": 1145,
+ "peak_gpu_mem_gb": 12.01,
+ "eval_scope": "fixed stratified subset (seed 0)"
+}

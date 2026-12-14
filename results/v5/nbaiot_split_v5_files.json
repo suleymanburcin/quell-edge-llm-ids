@@ -1,0 +1,190 @@
+{
+ "benign": {
+  "mode": "file-grouped",
+  "train_files": [
+   "2.benign.csv",
+   "5.benign.csv",
+   "6.benign.csv",
+   "7.benign.csv",
+   "9.benign.csv"
+  ],
+  "val_files": [
+   "3.benign.csv",
+   "8.benign.csv"
+  ],
+  "test_files": [
+   "1.benign.csv",
+   "4.benign.csv"
+  ]
+ },
+ "gafgyt_combo": {
+  "mode": "file-grouped",
+  "train_files": [
+   "1.gafgyt.combo.csv",
+   "2.gafgyt.combo.csv",
+   "5.gafgyt.combo.csv",
+   "6.gafgyt.combo.csv",
+   "9.gafgyt.combo.csv"
+  ],
+  "val_files": [
+   "3.gafgyt.combo.csv",
+   "4.gafgyt.combo.csv"
+  ],
+  "test_files": [
+   "7.gafgyt.combo.csv",
+   "8.gafgyt.combo.csv"
+  ]
+ },
+ "gafgyt_junk": {
+  "mode": "file-grouped",
+  "train_files": [
+   "2.gafgyt.junk.csv",
+   "4.gafgyt.junk.csv",
+   "6.gafgyt.junk.csv",
+   "7.gafgyt.junk.csv",
+   "9.gafgyt.junk.csv"
+  ],
+  "val_files": [
+   "3.gafgyt.junk.csv",
+   "5.gafgyt.junk.csv"
+  ],
+  "test_files": [
+   "1.gafgyt.junk.csv",
+   "8.gafgyt.junk.csv"
+  ]
+ },
+ "gafgyt_scan": {
+  "mode": "file-grouped",
+  "train_files": [
+   "1.gafgyt.scan.csv",
+   "3.gafgyt.scan.csv",
+   "4.gafgyt.scan.csv",
+   "5.gafgyt.scan.csv",
+   "8.gafgyt.scan.csv"
+  ],
+  "val_files": [
+   "2.gafgyt.scan.csv",
+   "6.gafgyt.scan.csv"
+  ],
+  "test_files": [
+   "7.gafgyt.scan.csv",
+   "9.gafgyt.scan.csv"
+  ]
+ },
+ "gafgyt_tcp": {
+  "mode": "file-grouped",
+  "train_files": [
+   "1.gafgyt.tcp.csv",
+   "2.gafgyt.tcp.csv",
+   "5.gafgyt.tcp.csv",
+   "8.gafgyt.tcp.csv",
+   "9.gafgyt.tcp.csv"
+  ],
+  "val_files": [
+   "6.gafgyt.tcp.csv",
+   "7.gafgyt.tcp.csv"
+  ],
+  "test_files": [
+   "3.gafgyt.tcp.csv",
+   "4.gafgyt.tcp.csv"
+  ]
+ },
+ "gafgyt_udp": {
+  "mode": "file-grouped",
+  "train_files": [
+   "4.gafgyt.udp.csv",
+   "5.gafgyt.udp.csv",
+   "6.gafgyt.udp.csv",
+   "7.gafgyt.udp.csv",
+   "9.gafgyt.udp.csv"
+  ],
+  "val_files": [
+   "2.gafgyt.udp.csv",
+   "3.gafgyt.udp.csv"
+  ],
+  "test_files": [
+   "1.gafgyt.udp.csv",
+   "8.gafgyt.udp.csv"
+  ]
+ },
+ "mirai_ack": {
+  "mode": "file-grouped",
+  "train_files": [
+   "1.mirai.ack.csv",
+   "2.mirai.ack.csv",
+   "4.mirai.ack.csv",
+   "5.mirai.ack.csv",
+   "8.mirai.ack.csv"
+  ],
+  "val_files": [
+   "6.mirai.ack.csv"
+  ],
+  "test_files": [
+   "9.mirai.ack.csv"
+  ]
+ },
+ "mirai_scan": {
+  "mode": "file-grouped",
+  "train_files": [
+   "2.mirai.scan.csv",
+   "5.mirai.scan.csv",
+   "6.mirai.scan.csv",
+   "8.mirai.scan.csv",
+   "9.mirai.scan.csv"
+  ],
+  "val_files": [
+   "1.mirai.scan.csv"
+  ],
+  "test_files": [
+   "4.mirai.scan.csv"
+  ]
+ },
+ "mirai_syn": {
+  "mode": "file-grouped",
+  "train_files": [
+   "2.mirai.syn.csv",
+   "4.mirai.syn.csv",
+   "5.mirai.syn.csv",
+   "6.mirai.syn.csv",
+   "8.mirai.syn.csv"
+  ],
+  "val_files": [
+   "9.mirai.syn.csv"
+  ],
+  "test_files": [
+   "1.mirai.syn.csv"
+  ]
+ },
+ "mirai_udp": {
+  "mode": "file-grouped",
+  "train_files": [
+   "2.mirai.udp.csv",
+   "4.mirai.udp.csv",
+   "6.mirai.udp.csv",
+   "8.mirai.udp.csv",
+   "9.mirai.udp.csv"
+  ],
+  "val_files": [
+   "1.mirai.udp.csv"
+  ],
+  "test_files": [
+   "5.mirai.udp.csv"
+  ]
+ },
+ "mirai_udpplain": {
+  "mode": "file-grouped",
+  "train_files": [
+   "1.mirai.udpplain.csv",
+   "2.mirai.udpplain.csv",
+   "4.mirai.udpplain.csv",
+   "6.mirai.udpplain.csv",
+   "8.mirai.udpplain.csv"
+  ],
+  "val_files": [
+   "5.mirai.udpplain.csv"
+  ],
+  "test_files": [
+   "9.mirai.udpplain.csv"
+  ]
+ }
+}

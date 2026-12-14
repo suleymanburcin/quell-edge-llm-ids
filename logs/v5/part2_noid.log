@@ -1,0 +1,577 @@
+nohup: ignoring input
+=== 2026-12-11 15:24:52 waiting for queue2 line 0
+=== 2026-12-12 05:50:53 waiting for queue2 line 0
+=== 2026-12-12 14:05:54 GPU0 noid: answerdotai/ModernBERT-base | seed 42
+[2026-12-12 14:05:57] edge_iiotset: serializing 58,895 records (45 features, style=full)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-12-12 14:06:03] edge_iiotset/ModernBERT-base_s42_noid: MAX_LEN=522 {'p50': 497.0, 'p99': 506.0, 'max': 533, 'max_len': 522, 'trunc_rate': 0.0003333333333333333, 'n': 3000} | train=27,328 eval=31,567 device=3,002 K=15
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] [1mModernBertForSequenceClassification LOAD REPORT[0m from: answerdotai/ModernBERT-base
+Key               | Status     | 
+------------------+------------+-
+decoder.bias      | UNEXPECTED | 
+classifier.bias   | MISSING    | 
+classifier.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'loss': '5.288', 'grad_norm': '15.2', 'learning_rate': '4.855e-05', 'epoch': '0.05855'}
+{'loss': '4.177', 'grad_norm': '12.47', 'learning_rate': '4.782e-05', 'epoch': '0.08782'}
+{'loss': '3.072', 'grad_norm': '27.59', 'learning_rate': '4.709e-05', 'epoch': '0.1171'}
+
+{'loss': '1.549', 'grad_norm': '19.05', 'learning_rate': '4.562e-05', 'epoch': '0.1756'}
+{'loss': '1.121', 'grad_norm': '35.71', 'learning_rate': '4.489e-05', 'epoch': '0.2049'}
+{'loss': '1.041', 'grad_norm': '5.71', 'learning_rate': '4.416e-05', 'epoch': '0.2342'}
+
+{'loss': '0.8049', 'grad_norm': '13.64', 'learning_rate': '4.27e-05', 'epoch': '0.2927'}
+{'loss': '0.8218', 'grad_norm': '17.16', 'learning_rate': '4.196e-05', 'epoch': '0.322'}
+{'loss': '0.7351', 'grad_norm': '7.522', 'learning_rate': '4.123e-05', 'epoch': '0.3513'}
+
+{'loss': '0.6402', 'grad_norm': '5.322', 'learning_rate': '3.977e-05', 'epoch': '0.4098'}
+{'loss': '0.7175', 'grad_norm': '6.056', 'learning_rate': '3.904e-05', 'epoch': '0.4391'}
+{'loss': '0.6199', 'grad_norm': '13.68', 'learning_rate': '3.831e-05', 'epoch': '0.4684'}
+
+{'loss': '0.5374', 'grad_norm': '7.494', 'learning_rate': '3.684e-05', 'epoch': '0.5269'}
+{'loss': '0.5972', 'grad_norm': '3.345', 'learning_rate': '3.611e-05', 'epoch': '0.5562'}
+{'loss': '0.4863', 'grad_norm': '4.022', 'learning_rate': '3.538e-05', 'epoch': '0.5855'}
+
+{'loss': '0.6502', 'grad_norm': '5.26', 'learning_rate': '3.391e-05', 'epoch': '0.644'}
+{'loss': '0.5445', 'grad_norm': '6.533', 'learning_rate': '3.318e-05', 'epoch': '0.6733'}
+{'loss': '0.5209', 'grad_norm': '4.25', 'learning_rate': '3.245e-05', 'epoch': '0.7026'}
+
+{'loss': '0.5617', 'grad_norm': '2.942', 'learning_rate': '3.099e-05', 'epoch': '0.7611'}
+{'loss': '0.4424', 'grad_norm': '5.728', 'learning_rate': '3.025e-05', 'epoch': '0.7904'}
+{'loss': '0.5649', 'grad_norm': '1.035', 'learning_rate': '2.952e-05', 'epoch': '0.8197'}
+
+{'loss': '0.4596', 'grad_norm': '3.361', 'learning_rate': '2.806e-05', 'epoch': '0.8782'}
+{'loss': '0.5073', 'grad_norm': '4.674', 'learning_rate': '2.733e-05', 'epoch': '0.9075'}
+{'loss': '0.4902', 'grad_norm': '2.684', 'learning_rate': '2.66e-05', 'epoch': '0.9368'}
+
+{'loss': '0.4729', 'grad_norm': '3.803', 'learning_rate': '2.513e-05', 'epoch': '0.9953'}
+{'loss': '0.4323', 'grad_norm': '2.53', 'learning_rate': '2.44e-05', 'epoch': '1.025'}
+{'loss': '0.4535', 'grad_norm': '5.228', 'learning_rate': '2.367e-05', 'epoch': '1.054'}
+
+{'loss': '0.4849', 'grad_norm': '0.6783', 'learning_rate': '2.22e-05', 'epoch': '1.112'}
+{'loss': '0.4575', 'grad_norm': '1.292', 'learning_rate': '2.147e-05', 'epoch': '1.142'}
+{'loss': '0.5016', 'grad_norm': '4.281', 'learning_rate': '2.074e-05', 'epoch': '1.171'}
+
+{'loss': '0.5032', 'grad_norm': '2.322', 'learning_rate': '1.928e-05', 'epoch': '1.23'}
+{'loss': '0.4028', 'grad_norm': '2.105', 'learning_rate': '1.855e-05', 'epoch': '1.259'}
+{'loss': '0.5196', 'grad_norm': '5.171', 'learning_rate': '1.781e-05', 'epoch': '1.288'}
+
+{'loss': '0.4703', 'grad_norm': '4.514', 'learning_rate': '1.635e-05', 'epoch': '1.347'}
+{'loss': '0.3569', 'grad_norm': '3.31', 'learning_rate': '1.562e-05', 'epoch': '1.376'}
+{'loss': '0.4118', 'grad_norm': '4.115', 'learning_rate': '1.489e-05', 'epoch': '1.405'}
+
+{'loss': '0.4015', 'grad_norm': '0.3657', 'learning_rate': '1.342e-05', 'epoch': '1.464'}
+{'loss': '0.4116', 'grad_norm': '4.358', 'learning_rate': '1.269e-05', 'epoch': '1.493'}
+{'loss': '0.4086', 'grad_norm': '7.816', 'learning_rate': '1.196e-05', 'epoch': '1.522'}
+
+{'loss': '0.3802', 'grad_norm': '4.461', 'learning_rate': '1.049e-05', 'epoch': '1.581'}
+{'loss': '0.3757', 'grad_norm': '3.067', 'learning_rate': '9.763e-06', 'epoch': '1.61'}
+{'loss': '0.4434', 'grad_norm': '1.759', 'learning_rate': '9.031e-06', 'epoch': '1.639'}
+
+{'loss': '0.4406', 'grad_norm': '4.833', 'learning_rate': '7.567e-06', 'epoch': '1.698'}
+{'loss': '0.4476', 'grad_norm': '4.043', 'learning_rate': '6.835e-06', 'epoch': '1.727'}
+{'loss': '0.4115', 'grad_norm': '3.802', 'learning_rate': '6.104e-06', 'epoch': '1.756'}
+
+{'loss': '0.363', 'grad_norm': '3.947', 'learning_rate': '4.64e-06', 'epoch': '1.815'}
+{'loss': '0.3612', 'grad_norm': '3.897', 'learning_rate': '3.908e-06', 'epoch': '1.844'}
+{'loss': '0.3683', 'grad_norm': '0.6963', 'learning_rate': '3.176e-06', 'epoch': '1.874'}
+
+{'loss': '0.4518', 'grad_norm': '3.057', 'learning_rate': '1.713e-06', 'epoch': '1.932'}
+{'loss': '0.4019', 'grad_norm': '5.353', 'learning_rate': '9.807e-07', 'epoch': '1.961'}
+{'loss': '0.3371', 'grad_norm': '2.44', 'learning_rate': '2.488e-07', 'epoch': '1.991'}
+
+{'train_runtime': '922.7', 'train_samples_per_second': '59.24', 'train_steps_per_second': '3.702', 'train_loss': '0.7886', 'epoch': '2'}
+[2026-12-12 14:21:27] edge_iiotset/ModernBERT-base_s42_noid: training done 923s
+[2026-12-12 14:21:27]   eval 0/31,567
+[2026-12-12 14:21:48]   eval 4,000/31,567
+[2026-12-12 14:22:10]   eval 8,000/31,567
+[2026-12-12 14:22:31]   eval 12,000/31,567
+[2026-12-12 14:22:53]   eval 16,000/31,567
+[2026-12-12 14:23:15]   eval 20,000/31,567
+[2026-12-12 14:23:37]   eval 24,000/31,567
+[2026-12-12 14:23:59]   eval 28,000/31,567
+[2026-12-12 14:24:18]   eval 0/3,002
+[2026-12-12 14:24:35] [edge_iiotset/ModernBERT-base_s42_noid] macroF1=0.8901 (present 0.8901) acc=0.9197 device=0.8864 AUROC=1.0
+[2026-12-12 14:24:35] ALL DONE
+=== 2026-12-12 14:24:36 GPU0 noid: answerdotai/ModernBERT-base | seed 1
+[2026-12-12 14:24:40] edge_iiotset: serializing 58,895 records (45 features, style=full)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-12-12 14:24:46] edge_iiotset/ModernBERT-base_s1_noid: MAX_LEN=522 {'p50': 497.0, 'p99': 506.0, 'max': 533, 'max_len': 522, 'trunc_rate': 0.0003333333333333333, 'n': 3000} | train=27,328 eval=31,567 device=3,002 K=15
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] [1mModernBertForSequenceClassification LOAD REPORT[0m from: answerdotai/ModernBERT-base
+Key               | Status     | 
+------------------+------------+-
+decoder.bias      | UNEXPECTED | 
+classifier.bias   | MISSING    | 
+classifier.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'loss': '5.379', 'grad_norm': '7.615', 'learning_rate': '4.855e-05', 'epoch': '0.05855'}
+{'loss': '4.913', 'grad_norm': '18.07', 'learning_rate': '4.782e-05', 'epoch': '0.08782'}
+{'loss': '4.557', 'grad_norm': '11.76', 'learning_rate': '4.709e-05', 'epoch': '0.1171'}
+
+{'loss': '3.011', 'grad_norm': '25.88', 'learning_rate': '4.562e-05', 'epoch': '0.1756'}
+{'loss': '2.421', 'grad_norm': '38.97', 'learning_rate': '4.489e-05', 'epoch': '0.2049'}
+{'loss': '2.184', 'grad_norm': '22.16', 'learning_rate': '4.416e-05', 'epoch': '0.2342'}
+
+{'loss': '1.845', 'grad_norm': '16', 'learning_rate': '4.27e-05', 'epoch': '0.2927'}
+{'loss': '1.877', 'grad_norm': '18.27', 'learning_rate': '4.196e-05', 'epoch': '0.322'}
+{'loss': '1.638', 'grad_norm': '23.51', 'learning_rate': '4.123e-05', 'epoch': '0.3513'}
+
+{'loss': '1.356', 'grad_norm': '6.02', 'learning_rate': '3.977e-05', 'epoch': '0.4098'}
+{'loss': '1.32', 'grad_norm': '41.21', 'learning_rate': '3.904e-05', 'epoch': '0.4391'}
+{'loss': '1.278', 'grad_norm': '10.82', 'learning_rate': '3.831e-05', 'epoch': '0.4684'}
+
+{'loss': '0.9927', 'grad_norm': '12.68', 'learning_rate': '3.684e-05', 'epoch': '0.5269'}
+{'loss': '1.005', 'grad_norm': '11.83', 'learning_rate': '3.611e-05', 'epoch': '0.5562'}
+{'loss': '0.9898', 'grad_norm': '11.6', 'learning_rate': '3.538e-05', 'epoch': '0.5855'}
+
+{'loss': '0.9565', 'grad_norm': '30.12', 'learning_rate': '3.391e-05', 'epoch': '0.644'}
+{'loss': '0.9344', 'grad_norm': '18.58', 'learning_rate': '3.318e-05', 'epoch': '0.6733'}
+{'loss': '0.7301', 'grad_norm': '57.31', 'learning_rate': '3.245e-05', 'epoch': '0.7026'}
+
+{'loss': '0.7643', 'grad_norm': '18.52', 'learning_rate': '3.099e-05', 'epoch': '0.7611'}
+{'loss': '0.7533', 'grad_norm': '14.79', 'learning_rate': '3.025e-05', 'epoch': '0.7904'}
+{'loss': '0.6762', 'grad_norm': '19.73', 'learning_rate': '2.952e-05', 'epoch': '0.8197'}
+
+{'loss': '0.6652', 'grad_norm': '9.313', 'learning_rate': '2.806e-05', 'epoch': '0.8782'}
+{'loss': '0.644', 'grad_norm': '3.303', 'learning_rate': '2.733e-05', 'epoch': '0.9075'}
+{'loss': '0.6917', 'grad_norm': '12.97', 'learning_rate': '2.66e-05', 'epoch': '0.9368'}
+
+{'loss': '0.6733', 'grad_norm': '4.081', 'learning_rate': '2.513e-05', 'epoch': '0.9953'}
+{'loss': '0.5064', 'grad_norm': '26.37', 'learning_rate': '2.44e-05', 'epoch': '1.025'}
+{'loss': '0.5974', 'grad_norm': '6.287', 'learning_rate': '2.367e-05', 'epoch': '1.054'}
+
+{'loss': '0.6415', 'grad_norm': '2.645', 'learning_rate': '2.22e-05', 'epoch': '1.112'}
+{'loss': '0.599', 'grad_norm': '1.868', 'learning_rate': '2.147e-05', 'epoch': '1.142'}
+{'loss': '0.5333', 'grad_norm': '47.91', 'learning_rate': '2.074e-05', 'epoch': '1.171'}
+
+{'loss': '0.4893', 'grad_norm': '4.866', 'learning_rate': '1.928e-05', 'epoch': '1.23'}
+{'loss': '0.5184', 'grad_norm': '3.063', 'learning_rate': '1.855e-05', 'epoch': '1.259'}
+{'loss': '0.5302', 'grad_norm': '2.701', 'learning_rate': '1.781e-05', 'epoch': '1.288'}
+
+{'loss': '0.487', 'grad_norm': '5.489', 'learning_rate': '1.635e-05', 'epoch': '1.347'}
+{'loss': '0.4276', 'grad_norm': '8.282', 'learning_rate': '1.562e-05', 'epoch': '1.376'}
+{'loss': '0.5243', 'grad_norm': '4.778', 'learning_rate': '1.489e-05', 'epoch': '1.405'}
+
+{'loss': '0.4659', 'grad_norm': '4.37', 'learning_rate': '1.342e-05', 'epoch': '1.464'}
+{'loss': '0.5294', 'grad_norm': '4.46', 'learning_rate': '1.269e-05', 'epoch': '1.493'}
+{'loss': '0.3642', 'grad_norm': '4.693', 'learning_rate': '1.196e-05', 'epoch': '1.522'}
+
+{'loss': '0.4118', 'grad_norm': '4.317', 'learning_rate': '1.049e-05', 'epoch': '1.581'}
+{'loss': '0.4874', 'grad_norm': '5.503', 'learning_rate': '9.763e-06', 'epoch': '1.61'}
+{'loss': '0.4878', 'grad_norm': '7.476', 'learning_rate': '9.031e-06', 'epoch': '1.639'}
+
+{'loss': '0.3991', 'grad_norm': '64.36', 'learning_rate': '7.567e-06', 'epoch': '1.698'}
+{'loss': '0.5382', 'grad_norm': '5.83', 'learning_rate': '6.835e-06', 'epoch': '1.727'}
+{'loss': '0.4924', 'grad_norm': '4.266', 'learning_rate': '6.104e-06', 'epoch': '1.756'}
+
+{'loss': '0.4244', 'grad_norm': '4.093', 'learning_rate': '4.64e-06', 'epoch': '1.815'}
+{'loss': '0.3956', 'grad_norm': '0.6936', 'learning_rate': '3.908e-06', 'epoch': '1.844'}
+{'loss': '0.4257', 'grad_norm': '21.39', 'learning_rate': '3.176e-06', 'epoch': '1.874'}
+
+{'loss': '0.4051', 'grad_norm': '2.049', 'learning_rate': '1.713e-06', 'epoch': '1.932'}
+{'loss': '0.4698', 'grad_norm': '5.608', 'learning_rate': '9.807e-07', 'epoch': '1.961'}
+{'loss': '0.37', 'grad_norm': '3.632', 'learning_rate': '2.488e-07', 'epoch': '1.991'}
+
+{'train_runtime': '921.6', 'train_samples_per_second': '59.3', 'train_steps_per_second': '3.706', 'train_loss': '1.108', 'epoch': '2'}
+[2026-12-12 14:40:08] edge_iiotset/ModernBERT-base_s1_noid: training done 922s
+[2026-12-12 14:40:09]   eval 0/31,567
+[2026-12-12 14:40:30]   eval 4,000/31,567
+[2026-12-12 14:40:51]   eval 8,000/31,567
+[2026-12-12 14:41:13]   eval 12,000/31,567
+[2026-12-12 14:41:35]   eval 16,000/31,567
+[2026-12-12 14:41:57]   eval 20,000/31,567
+[2026-12-12 14:42:19]   eval 24,000/31,567
+[2026-12-12 14:42:40]   eval 28,000/31,567
+[2026-12-12 14:43:00]   eval 0/3,002
+[2026-12-12 14:43:17] [edge_iiotset/ModernBERT-base_s1_noid] macroF1=0.8817 (present 0.8817) acc=0.9119 device=0.8779 AUROC=1.0
+[2026-12-12 14:43:17] ALL DONE
+=== 2026-12-12 14:43:18 GPU0 noid: answerdotai/ModernBERT-base | seed 2
+[2026-12-12 14:43:22] edge_iiotset: serializing 58,895 records (45 features, style=full)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-12-12 14:43:28] edge_iiotset/ModernBERT-base_s2_noid: MAX_LEN=522 {'p50': 497.0, 'p99': 506.0, 'max': 533, 'max_len': 522, 'trunc_rate': 0.0003333333333333333, 'n': 3000} | train=27,328 eval=31,567 device=3,002 K=15
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] [1mModernBertForSequenceClassification LOAD REPORT[0m from: answerdotai/ModernBERT-base
+Key               | Status     | 
+------------------+------------+-
+decoder.bias      | UNEXPECTED | 
+classifier.bias   | MISSING    | 
+classifier.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'loss': '5.258', 'grad_norm': '30.83', 'learning_rate': '4.855e-05', 'epoch': '0.05855'}
+{'loss': '3.491', 'grad_norm': '35.86', 'learning_rate': '4.782e-05', 'epoch': '0.08782'}
+{'loss': '2.839', 'grad_norm': '25.74', 'learning_rate': '4.709e-05', 'epoch': '0.1171'}
+
+{'loss': '1.868', 'grad_norm': '12', 'learning_rate': '4.562e-05', 'epoch': '0.1756'}
+{'loss': '1.575', 'grad_norm': '20.35', 'learning_rate': '4.489e-05', 'epoch': '0.2049'}
+{'loss': '1.171', 'grad_norm': '4.787', 'learning_rate': '4.416e-05', 'epoch': '0.2342'}
+
+{'loss': '1.267', 'grad_norm': '9.666', 'learning_rate': '4.27e-05', 'epoch': '0.2927'}
+{'loss': '0.993', 'grad_norm': '23.17', 'learning_rate': '4.196e-05', 'epoch': '0.322'}
+{'loss': '0.9076', 'grad_norm': '4.584', 'learning_rate': '4.123e-05', 'epoch': '0.3513'}
+
+{'loss': '0.7055', 'grad_norm': '3.39', 'learning_rate': '3.977e-05', 'epoch': '0.4098'}
+{'loss': '0.7722', 'grad_norm': '31.48', 'learning_rate': '3.904e-05', 'epoch': '0.4391'}
+{'loss': '0.6898', 'grad_norm': '8.013', 'learning_rate': '3.831e-05', 'epoch': '0.4684'}
+
+{'loss': '0.5735', 'grad_norm': '32.03', 'learning_rate': '3.684e-05', 'epoch': '0.5269'}
+{'loss': '0.5806', 'grad_norm': '11', 'learning_rate': '3.611e-05', 'epoch': '0.5562'}
+{'loss': '0.5027', 'grad_norm': '1.306', 'learning_rate': '3.538e-05', 'epoch': '0.5855'}
+
+{'loss': '0.6338', 'grad_norm': '5.277', 'learning_rate': '3.391e-05', 'epoch': '0.644'}
+{'loss': '0.5735', 'grad_norm': '3.203', 'learning_rate': '3.318e-05', 'epoch': '0.6733'}
+{'loss': '0.5379', 'grad_norm': '27.4', 'learning_rate': '3.245e-05', 'epoch': '0.7026'}
+
+{'loss': '0.5915', 'grad_norm': '1.681', 'learning_rate': '3.099e-05', 'epoch': '0.7611'}
+{'loss': '0.4017', 'grad_norm': '1.595', 'learning_rate': '3.025e-05', 'epoch': '0.7904'}
+{'loss': '0.5265', 'grad_norm': '2.981', 'learning_rate': '2.952e-05', 'epoch': '0.8197'}
+
+{'loss': '0.4527', 'grad_norm': '3.389', 'learning_rate': '2.806e-05', 'epoch': '0.8782'}
+{'loss': '0.5525', 'grad_norm': '7.14', 'learning_rate': '2.733e-05', 'epoch': '0.9075'}
+{'loss': '0.5007', 'grad_norm': '1.827', 'learning_rate': '2.66e-05', 'epoch': '0.9368'}
+
+{'loss': '0.4092', 'grad_norm': '4.542', 'learning_rate': '2.513e-05', 'epoch': '0.9953'}
+{'loss': '0.5244', 'grad_norm': '2.233', 'learning_rate': '2.44e-05', 'epoch': '1.025'}
+{'loss': '0.4357', 'grad_norm': '2.406', 'learning_rate': '2.367e-05', 'epoch': '1.054'}
+
+{'loss': '0.4782', 'grad_norm': '8.937', 'learning_rate': '2.22e-05', 'epoch': '1.112'}
+{'loss': '0.4804', 'grad_norm': '2.676', 'learning_rate': '2.147e-05', 'epoch': '1.142'}
+{'loss': '0.3843', 'grad_norm': '6.971', 'learning_rate': '2.074e-05', 'epoch': '1.171'}
+
+{'loss': '0.4236', 'grad_norm': '4.955', 'learning_rate': '1.928e-05', 'epoch': '1.23'}
+{'loss': '0.4381', 'grad_norm': '1.095', 'learning_rate': '1.855e-05', 'epoch': '1.259'}
+{'loss': '0.3117', 'grad_norm': '2.599', 'learning_rate': '1.781e-05', 'epoch': '1.288'}
+
+{'loss': '0.4896', 'grad_norm': '2.945', 'learning_rate': '1.635e-05', 'epoch': '1.347'}
+{'loss': '0.3807', 'grad_norm': '4.931', 'learning_rate': '1.562e-05', 'epoch': '1.376'}
+{'loss': '0.4162', 'grad_norm': '4.363', 'learning_rate': '1.489e-05', 'epoch': '1.405'}
+
+{'loss': '0.3851', 'grad_norm': '5.114', 'learning_rate': '1.342e-05', 'epoch': '1.464'}
+{'loss': '0.485', 'grad_norm': '3.168', 'learning_rate': '1.269e-05', 'epoch': '1.493'}
+{'loss': '0.494', 'grad_norm': '3.466', 'learning_rate': '1.196e-05', 'epoch': '1.522'}
+
+{'loss': '0.4309', 'grad_norm': '3.856', 'learning_rate': '1.049e-05', 'epoch': '1.581'}
+{'loss': '0.4058', 'grad_norm': '7.5', 'learning_rate': '9.763e-06', 'epoch': '1.61'}
+{'loss': '0.4206', 'grad_norm': '6.811', 'learning_rate': '9.031e-06', 'epoch': '1.639'}
+
+{'loss': '0.3979', 'grad_norm': '1.936', 'learning_rate': '7.567e-06', 'epoch': '1.698'}
+{'loss': '0.4243', 'grad_norm': '2.5', 'learning_rate': '6.835e-06', 'epoch': '1.727'}
+{'loss': '0.3904', 'grad_norm': '3.417', 'learning_rate': '6.104e-06', 'epoch': '1.756'}
+
+{'loss': '0.3904', 'grad_norm': '0.4735', 'learning_rate': '4.64e-06', 'epoch': '1.815'}
+{'loss': '0.4726', 'grad_norm': '4.535', 'learning_rate': '3.908e-06', 'epoch': '1.844'}
+{'loss': '0.4106', 'grad_norm': '1.67', 'learning_rate': '3.176e-06', 'epoch': '1.874'}
+
+{'loss': '0.2869', 'grad_norm': '0.02975', 'learning_rate': '1.713e-06', 'epoch': '1.932'}
+{'loss': '0.4306', 'grad_norm': '1.49', 'learning_rate': '9.807e-07', 'epoch': '1.961'}
+{'loss': '0.3879', 'grad_norm': '8.145', 'learning_rate': '2.488e-07', 'epoch': '1.991'}
+
+{'train_runtime': '921.9', 'train_samples_per_second': '59.29', 'train_steps_per_second': '3.705', 'train_loss': '0.8155', 'epoch': '2'}
+[2026-12-12 14:58:50] edge_iiotset/ModernBERT-base_s2_noid: training done 922s
+[2026-12-12 14:58:51]   eval 0/31,567
+[2026-12-12 14:59:12]   eval 4,000/31,567
+[2026-12-12 14:59:34]   eval 8,000/31,567
+[2026-12-12 14:59:55]   eval 12,000/31,567
+[2026-12-12 15:00:17]   eval 16,000/31,567
+[2026-12-12 15:00:39]   eval 20,000/31,567
+[2026-12-12 15:01:01]   eval 24,000/31,567
+[2026-12-12 15:01:23]   eval 28,000/31,567
+[2026-12-12 15:01:42]   eval 0/3,002
+[2026-12-12 15:01:59] [edge_iiotset/ModernBERT-base_s2_noid] macroF1=0.8981 (present 0.8981) acc=0.9174 device=0.8875 AUROC=1.0
+[2026-12-12 15:01:59] ALL DONE
+=== 2026-12-12 15:02:00 GPU0 noid: answerdotai/ModernBERT-base | seed 3
+[2026-12-12 15:02:04] edge_iiotset: serializing 58,895 records (45 features, style=full)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-12-12 15:02:09] edge_iiotset/ModernBERT-base_s3_noid: MAX_LEN=522 {'p50': 497.0, 'p99': 506.0, 'max': 533, 'max_len': 522, 'trunc_rate': 0.0003333333333333333, 'n': 3000} | train=27,328 eval=31,567 device=3,002 K=15
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] [1mModernBertForSequenceClassification LOAD REPORT[0m from: answerdotai/ModernBERT-base
+Key               | Status     | 
+------------------+------------+-
+decoder.bias      | UNEXPECTED | 
+classifier.bias   | MISSING    | 
+classifier.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'loss': '4.163', 'grad_norm': '31.89', 'learning_rate': '4.855e-05', 'epoch': '0.05855'}
+{'loss': '2.249', 'grad_norm': '22.45', 'learning_rate': '4.782e-05', 'epoch': '0.08782'}
+{'loss': '1.649', 'grad_norm': '21.59', 'learning_rate': '4.709e-05', 'epoch': '0.1171'}
+
+{'loss': '0.9202', 'grad_norm': '8.183', 'learning_rate': '4.562e-05', 'epoch': '0.1756'}
+{'loss': '0.8365', 'grad_norm': '12.19', 'learning_rate': '4.489e-05', 'epoch': '0.2049'}
+{'loss': '0.7031', 'grad_norm': '45.45', 'learning_rate': '4.416e-05', 'epoch': '0.2342'}
+
+{'loss': '0.6723', 'grad_norm': '10.11', 'learning_rate': '4.27e-05', 'epoch': '0.2927'}
+{'loss': '0.6001', 'grad_norm': '19.96', 'learning_rate': '4.196e-05', 'epoch': '0.322'}
+{'loss': '0.5063', 'grad_norm': '6.472', 'learning_rate': '4.123e-05', 'epoch': '0.3513'}
+
+{'loss': '0.6662', 'grad_norm': '3.988', 'learning_rate': '3.977e-05', 'epoch': '0.4098'}
+{'loss': '0.6589', 'grad_norm': '16.3', 'learning_rate': '3.904e-05', 'epoch': '0.4391'}
+{'loss': '0.5631', 'grad_norm': '13.65', 'learning_rate': '3.831e-05', 'epoch': '0.4684'}
+
+{'loss': '0.5527', 'grad_norm': '3.269', 'learning_rate': '3.684e-05', 'epoch': '0.5269'}
+{'loss': '0.5393', 'grad_norm': '12.69', 'learning_rate': '3.611e-05', 'epoch': '0.5562'}
+{'loss': '0.5471', 'grad_norm': '4.567', 'learning_rate': '3.538e-05', 'epoch': '0.5855'}
+
+{'loss': '0.4486', 'grad_norm': '1.937', 'learning_rate': '3.391e-05', 'epoch': '0.644'}
+{'loss': '0.4737', 'grad_norm': '2.615', 'learning_rate': '3.318e-05', 'epoch': '0.6733'}
+{'loss': '0.5558', 'grad_norm': '2.812', 'learning_rate': '3.245e-05', 'epoch': '0.7026'}
+
+{'loss': '0.4487', 'grad_norm': '1.069', 'learning_rate': '3.099e-05', 'epoch': '0.7611'}
+{'loss': '0.5872', 'grad_norm': '1.44', 'learning_rate': '3.025e-05', 'epoch': '0.7904'}
+{'loss': '0.5063', 'grad_norm': '8.483', 'learning_rate': '2.952e-05', 'epoch': '0.8197'}
+
+{'loss': '0.4307', 'grad_norm': '1.812', 'learning_rate': '2.806e-05', 'epoch': '0.8782'}
+{'loss': '0.5554', 'grad_norm': '1.993', 'learning_rate': '2.733e-05', 'epoch': '0.9075'}
+{'loss': '0.3425', 'grad_norm': '2.814', 'learning_rate': '2.66e-05', 'epoch': '0.9368'}
+
+{'loss': '0.4824', 'grad_norm': '1.67', 'learning_rate': '2.513e-05', 'epoch': '0.9953'}
+{'loss': '0.4982', 'grad_norm': '2.943', 'learning_rate': '2.44e-05', 'epoch': '1.025'}
+{'loss': '0.4308', 'grad_norm': '1.333', 'learning_rate': '2.367e-05', 'epoch': '1.054'}
+
+{'loss': '0.4091', 'grad_norm': '14.73', 'learning_rate': '2.22e-05', 'epoch': '1.112'}
+{'loss': '0.4324', 'grad_norm': '4.959', 'learning_rate': '2.147e-05', 'epoch': '1.142'}
+{'loss': '0.3651', 'grad_norm': '2.428', 'learning_rate': '2.074e-05', 'epoch': '1.171'}
+
+{'loss': '0.4681', 'grad_norm': '2.259', 'learning_rate': '1.928e-05', 'epoch': '1.23'}
+{'loss': '0.5098', 'grad_norm': '1.278', 'learning_rate': '1.855e-05', 'epoch': '1.259'}
+{'loss': '0.4112', 'grad_norm': '3.142', 'learning_rate': '1.781e-05', 'epoch': '1.288'}
+
+{'loss': '0.4068', 'grad_norm': '5.781', 'learning_rate': '1.635e-05', 'epoch': '1.347'}
+{'loss': '0.4258', 'grad_norm': '1.994', 'learning_rate': '1.562e-05', 'epoch': '1.376'}
+{'loss': '0.4502', 'grad_norm': '3.478', 'learning_rate': '1.489e-05', 'epoch': '1.405'}
+
+{'loss': '0.425', 'grad_norm': '3.582', 'learning_rate': '1.342e-05', 'epoch': '1.464'}
+{'loss': '0.4289', 'grad_norm': '4.465', 'learning_rate': '1.269e-05', 'epoch': '1.493'}
+{'loss': '0.4399', 'grad_norm': '4.297', 'learning_rate': '1.196e-05', 'epoch': '1.522'}
+
+{'loss': '0.4675', 'grad_norm': '7.866', 'learning_rate': '1.049e-05', 'epoch': '1.581'}
+{'loss': '0.5159', 'grad_norm': '2.487', 'learning_rate': '9.763e-06', 'epoch': '1.61'}
+{'loss': '0.4542', 'grad_norm': '1.609', 'learning_rate': '9.031e-06', 'epoch': '1.639'}
+
+{'loss': '0.4175', 'grad_norm': '1.07', 'learning_rate': '7.567e-06', 'epoch': '1.698'}
+{'loss': '0.3992', 'grad_norm': '1.168', 'learning_rate': '6.835e-06', 'epoch': '1.727'}
+{'loss': '0.3838', 'grad_norm': '1.748', 'learning_rate': '6.104e-06', 'epoch': '1.756'}
+
+{'loss': '0.4476', 'grad_norm': '3.542', 'learning_rate': '4.64e-06', 'epoch': '1.815'}
+{'loss': '0.4334', 'grad_norm': '2.64', 'learning_rate': '3.908e-06', 'epoch': '1.844'}
+{'loss': '0.4081', 'grad_norm': '2.604', 'learning_rate': '3.176e-06', 'epoch': '1.874'}
+
+{'loss': '0.3623', 'grad_norm': '3.361', 'learning_rate': '1.713e-06', 'epoch': '1.932'}
+{'loss': '0.4113', 'grad_norm': '1.866', 'learning_rate': '9.807e-07', 'epoch': '1.961'}
+{'loss': '0.4165', 'grad_norm': '2.03', 'learning_rate': '2.488e-07', 'epoch': '1.991'}
+
+{'train_runtime': '921.9', 'train_samples_per_second': '59.28', 'train_steps_per_second': '3.705', 'train_loss': '0.6735', 'epoch': '2'}
+[2026-12-12 15:17:32] edge_iiotset/ModernBERT-base_s3_noid: training done 922s
+[2026-12-12 15:17:33]   eval 0/31,567
+[2026-12-12 15:17:54]   eval 4,000/31,567
+[2026-12-12 15:18:15]   eval 8,000/31,567
+[2026-12-12 15:18:37]   eval 12,000/31,567
+[2026-12-12 15:18:59]   eval 16,000/31,567
+[2026-12-12 15:19:21]   eval 20,000/31,567
+[2026-12-12 15:19:42]   eval 24,000/31,567
+[2026-12-12 15:20:04]   eval 28,000/31,567
+[2026-12-12 15:20:24]   eval 0/3,002
+[2026-12-12 15:20:40] [edge_iiotset/ModernBERT-base_s3_noid] macroF1=0.9034 (present 0.9034) acc=0.9187 device=0.8921 AUROC=1.0
+[2026-12-12 15:20:40] ALL DONE
+=== 2026-12-12 15:20:41 GPU0 noid: answerdotai/ModernBERT-base | seed 4
+[2026-12-12 15:20:45] edge_iiotset: serializing 58,895 records (45 features, style=full)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-12-12 15:20:54] edge_iiotset/ModernBERT-base_s4_noid: MAX_LEN=522 {'p50': 497.0, 'p99': 506.0, 'max': 533, 'max_len': 522, 'trunc_rate': 0.0003333333333333333, 'n': 3000} | train=27,328 eval=31,567 device=3,002 K=15
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] [1mModernBertForSequenceClassification LOAD REPORT[0m from: answerdotai/ModernBERT-base
+Key               | Status     | 
+------------------+------------+-
+decoder.bias      | UNEXPECTED | 
+classifier.weight | MISSING    | 
+classifier.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'loss': '3.766', 'grad_norm': '14.14', 'learning_rate': '4.855e-05', 'epoch': '0.05855'}
+{'loss': '1.886', 'grad_norm': '13.69', 'learning_rate': '4.782e-05', 'epoch': '0.08782'}
+{'loss': '1.133', 'grad_norm': '14.46', 'learning_rate': '4.709e-05', 'epoch': '0.1171'}
+
+{'loss': '0.8109', 'grad_norm': '19.84', 'learning_rate': '4.562e-05', 'epoch': '0.1756'}
+{'loss': '0.7464', 'grad_norm': '9.161', 'learning_rate': '4.489e-05', 'epoch': '0.2049'}
+{'loss': '0.6595', 'grad_norm': '11.38', 'learning_rate': '4.416e-05', 'epoch': '0.2342'}
+
+{'loss': '0.6664', 'grad_norm': '10.99', 'learning_rate': '4.27e-05', 'epoch': '0.2927'}
+{'loss': '0.5416', 'grad_norm': '4.207', 'learning_rate': '4.196e-05', 'epoch': '0.322'}
+{'loss': '0.617', 'grad_norm': '6.204', 'learning_rate': '4.123e-05', 'epoch': '0.3513'}
+
+{'loss': '0.5068', 'grad_norm': '4.025', 'learning_rate': '3.977e-05', 'epoch': '0.4098'}
+{'loss': '0.5141', 'grad_norm': '3.993', 'learning_rate': '3.904e-05', 'epoch': '0.4391'}
+{'loss': '0.5195', 'grad_norm': '2.742', 'learning_rate': '3.831e-05', 'epoch': '0.4684'}
+
+{'loss': '0.5599', 'grad_norm': '12.01', 'learning_rate': '3.684e-05', 'epoch': '0.5269'}
+{'loss': '0.5295', 'grad_norm': '2.719', 'learning_rate': '3.611e-05', 'epoch': '0.5562'}
+{'loss': '0.3929', 'grad_norm': '1.915', 'learning_rate': '3.538e-05', 'epoch': '0.5855'}
+
+{'loss': '0.4731', 'grad_norm': '17.73', 'learning_rate': '3.391e-05', 'epoch': '0.644'}
+{'loss': '0.4155', 'grad_norm': '4.097', 'learning_rate': '3.318e-05', 'epoch': '0.6733'}
+{'loss': '0.4716', 'grad_norm': '6.551', 'learning_rate': '3.245e-05', 'epoch': '0.7026'}
+
+{'loss': '0.5087', 'grad_norm': '1.385', 'learning_rate': '3.099e-05', 'epoch': '0.7611'}
+{'loss': '0.4423', 'grad_norm': '0.8867', 'learning_rate': '3.025e-05', 'epoch': '0.7904'}
+{'loss': '0.4509', 'grad_norm': '17.92', 'learning_rate': '2.952e-05', 'epoch': '0.8197'}
+
+{'loss': '0.4514', 'grad_norm': '5.358', 'learning_rate': '2.806e-05', 'epoch': '0.8782'}
+{'loss': '0.5224', 'grad_norm': '3.008', 'learning_rate': '2.733e-05', 'epoch': '0.9075'}
+{'loss': '0.4255', 'grad_norm': '5.52', 'learning_rate': '2.66e-05', 'epoch': '0.9368'}
+
+{'loss': '0.4109', 'grad_norm': '2.642', 'learning_rate': '2.513e-05', 'epoch': '0.9953'}
+{'loss': '0.4616', 'grad_norm': '5.221', 'learning_rate': '2.44e-05', 'epoch': '1.025'}
+{'loss': '0.4803', 'grad_norm': '8.87', 'learning_rate': '2.367e-05', 'epoch': '1.054'}
+
+{'loss': '0.4181', 'grad_norm': '2.886', 'learning_rate': '2.22e-05', 'epoch': '1.112'}
+{'loss': '0.3889', 'grad_norm': '0.4846', 'learning_rate': '2.147e-05', 'epoch': '1.142'}
+{'loss': '0.4638', 'grad_norm': '3.496', 'learning_rate': '2.074e-05', 'epoch': '1.171'}
+
+{'loss': '0.4663', 'grad_norm': '2.674', 'learning_rate': '1.928e-05', 'epoch': '1.23'}
+{'loss': '0.4767', 'grad_norm': '7.208', 'learning_rate': '1.855e-05', 'epoch': '1.259'}
+{'loss': '0.4771', 'grad_norm': '6.143', 'learning_rate': '1.781e-05', 'epoch': '1.288'}
+
+{'loss': '0.4192', 'grad_norm': '3.375', 'learning_rate': '1.635e-05', 'epoch': '1.347'}
+{'loss': '0.4445', 'grad_norm': '4.04', 'learning_rate': '1.562e-05', 'epoch': '1.376'}
+{'loss': '0.4514', 'grad_norm': '9.568', 'learning_rate': '1.489e-05', 'epoch': '1.405'}
+
+{'loss': '0.3875', 'grad_norm': '1.491', 'learning_rate': '1.342e-05', 'epoch': '1.464'}
+{'loss': '0.4594', 'grad_norm': '1.463', 'learning_rate': '1.269e-05', 'epoch': '1.493'}
+{'loss': '0.3981', 'grad_norm': '2.37', 'learning_rate': '1.196e-05', 'epoch': '1.522'}
+
+{'loss': '0.4258', 'grad_norm': '7.577', 'learning_rate': '1.049e-05', 'epoch': '1.581'}
+{'loss': '0.4299', 'grad_norm': '1.274', 'learning_rate': '9.763e-06', 'epoch': '1.61'}
+{'loss': '0.4728', 'grad_norm': '4.896', 'learning_rate': '9.031e-06', 'epoch': '1.639'}
+
+{'loss': '0.4561', 'grad_norm': '5.269', 'learning_rate': '7.567e-06', 'epoch': '1.698'}
+{'loss': '0.4264', 'grad_norm': '1.772', 'learning_rate': '6.835e-06', 'epoch': '1.727'}
+{'loss': '0.3531', 'grad_norm': '6.365', 'learning_rate': '6.104e-06', 'epoch': '1.756'}
+
+{'loss': '0.4007', 'grad_norm': '5.47', 'learning_rate': '4.64e-06', 'epoch': '1.815'}
+{'loss': '0.453', 'grad_norm': '0.8882', 'learning_rate': '3.908e-06', 'epoch': '1.844'}
+{'loss': '0.4766', 'grad_norm': '4.136', 'learning_rate': '3.176e-06', 'epoch': '1.874'}
+
+{'loss': '0.4438', 'grad_norm': '7.27', 'learning_rate': '1.713e-06', 'epoch': '1.932'}
+{'loss': '0.3483', 'grad_norm': '0.4842', 'learning_rate': '9.807e-07', 'epoch': '1.961'}
+{'loss': '0.4781', 'grad_norm': '4.773', 'learning_rate': '2.488e-07', 'epoch': '1.991'}
+
+{'train_runtime': '917.1', 'train_samples_per_second': '59.6', 'train_steps_per_second': '3.725', 'train_loss': '0.6385', 'epoch': '2'}
+[2026-12-12 15:36:12] edge_iiotset/ModernBERT-base_s4_noid: training done 917s
+[2026-12-12 15:36:12]   eval 0/31,567
+[2026-12-12 15:36:33]   eval 4,000/31,567
+[2026-12-12 15:36:54]   eval 8,000/31,567
+[2026-12-12 15:37:15]   eval 12,000/31,567
+[2026-12-12 15:37:37]   eval 16,000/31,567
+[2026-12-12 15:37:58]   eval 20,000/31,567
+[2026-12-12 15:38:19]   eval 24,000/31,567
+[2026-12-12 15:38:41]   eval 28,000/31,567
+[2026-12-12 15:39:00]   eval 0/3,002
+[2026-12-12 15:39:16] [edge_iiotset/ModernBERT-base_s4_noid] macroF1=0.8871 (present 0.8871) acc=0.9163 device=0.8819 AUROC=0.9999
+[2026-12-12 15:39:16] ALL DONE
+=== 2026-12-12 15:39:17 GPU0 noid: Qwen/Qwen2.5-1.5B | seed 42
+[2026-12-12 15:39:21] edge_iiotset: serializing 58,895 records (45 features, style=full)
+[2026-12-12 15:39:26] edge_iiotset/Qwen2.5-1.5B_s42_noid: MAX_LEN=427 {'p50': 398.0, 'p99': 411.0, 'max': 446, 'max_len': 427, 'trunc_rate': 0.0003333333333333333, 'n': 3000} | train=27,328 eval=31,567 device=3,002 K=15
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  torch._check_is_size(blocksize)
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'loss': '22.9', 'grad_norm': '195.5', 'learning_rate': '0.0001971', 'epoch': '0.02927'}
+{'loss': '15.11', 'grad_norm': '415.5', 'learning_rate': '0.0001942', 'epoch': '0.05855'}
+{'loss': '11.16', 'grad_norm': '221.6', 'learning_rate': '0.0001913', 'epoch': '0.08782'}
+{'loss': '9.356', 'grad_norm': '354.9', 'learning_rate': '0.0001883', 'epoch': '0.1171'}
+{'loss': '7.667', 'grad_norm': '343.5', 'learning_rate': '0.0001854', 'epoch': '0.1464'}
+{'loss': '5.482', 'grad_norm': '162.7', 'learning_rate': '0.0001825', 'epoch': '0.1756'}
+{'loss': '5.078', 'grad_norm': '139.7', 'learning_rate': '0.0001796', 'epoch': '0.2049'}
+{'loss': '3.731', 'grad_norm': '214.9', 'learning_rate': '0.0001766', 'epoch': '0.2342'}
+{'loss': '3.754', 'grad_norm': '83.87', 'learning_rate': '0.0001737', 'epoch': '0.2635'}
+{'loss': '3.16', 'grad_norm': '76.02', 'learning_rate': '0.0001708', 'epoch': '0.2927'}
+{'loss': '3.863', 'grad_norm': '130.1', 'learning_rate': '0.0001679', 'epoch': '0.322'}
+{'loss': '3.37', 'grad_norm': '160.5', 'learning_rate': '0.0001649', 'epoch': '0.3513'}
+{'loss': '3.094', 'grad_norm': '88.14', 'learning_rate': '0.000162', 'epoch': '0.3806'}
+{'loss': '2.629', 'grad_norm': '76.74', 'learning_rate': '0.0001591', 'epoch': '0.4098'}
+{'loss': '3.187', 'grad_norm': '155.3', 'learning_rate': '0.0001561', 'epoch': '0.4391'}
+{'loss': '2.871', 'grad_norm': '153', 'learning_rate': '0.0001532', 'epoch': '0.4684'}
+{'loss': '2.219', 'grad_norm': '152.4', 'learning_rate': '0.0001503', 'epoch': '0.4977'}
+{'loss': '2.874', 'grad_norm': '142.1', 'learning_rate': '0.0001474', 'epoch': '0.5269'}
+{'loss': '3.341', 'grad_norm': '87.43', 'learning_rate': '0.0001444', 'epoch': '0.5562'}
+{'loss': '2.633', 'grad_norm': '169.5', 'learning_rate': '0.0001415', 'epoch': '0.5855'}
+{'loss': '2.77', 'grad_norm': '70.52', 'learning_rate': '0.0001386', 'epoch': '0.6148'}
+{'loss': '2.727', 'grad_norm': '156.8', 'learning_rate': '0.0001357', 'epoch': '0.644'}
+{'loss': '2.812', 'grad_norm': '118.3', 'learning_rate': '0.0001327', 'epoch': '0.6733'}
+{'loss': '2.631', 'grad_norm': '81.55', 'learning_rate': '0.0001298', 'epoch': '0.7026'}
+{'loss': '2.482', 'grad_norm': '110.5', 'learning_rate': '0.0001269', 'epoch': '0.7319'}
+{'loss': '2.447', 'grad_norm': '76.38', 'learning_rate': '0.0001239', 'epoch': '0.7611'}
+{'loss': '2.275', 'grad_norm': '218.8', 'learning_rate': '0.000121', 'epoch': '0.7904'}
+{'loss': '2.702', 'grad_norm': '122.8', 'learning_rate': '0.0001181', 'epoch': '0.8197'}
+{'loss': '2.013', 'grad_norm': '82.73', 'learning_rate': '0.0001152', 'epoch': '0.8489'}
+{'loss': '2.246', 'grad_norm': '65.22', 'learning_rate': '0.0001122', 'epoch': '0.8782'}
+{'loss': '2.183', 'grad_norm': '104.6', 'learning_rate': '0.0001093', 'epoch': '0.9075'}
+{'loss': '2.225', 'grad_norm': '77.37', 'learning_rate': '0.0001064', 'epoch': '0.9368'}
+{'loss': '2.421', 'grad_norm': '101.6', 'learning_rate': '0.0001035', 'epoch': '0.966'}
+{'loss': '2.103', 'grad_norm': '83.7', 'learning_rate': '0.0001005', 'epoch': '0.9953'}
+{'loss': '2.029', 'grad_norm': '81.84', 'learning_rate': '9.76e-05', 'epoch': '1.025'}
+{'loss': '2.019', 'grad_norm': '132.4', 'learning_rate': '9.467e-05', 'epoch': '1.054'}
+{'loss': '1.931', 'grad_norm': '129.2', 'learning_rate': '9.174e-05', 'epoch': '1.083'}
+{'loss': '2.308', 'grad_norm': '31.33', 'learning_rate': '8.882e-05', 'epoch': '1.112'}
+{'loss': '2.007', 'grad_norm': '40.84', 'learning_rate': '8.589e-05', 'epoch': '1.142'}
+{'loss': '2.375', 'grad_norm': '115.5', 'learning_rate': '8.296e-05', 'epoch': '1.171'}
+{'loss': '2.053', 'grad_norm': '127.1', 'learning_rate': '8.004e-05', 'epoch': '1.2'}
+{'loss': '2.096', 'grad_norm': '81.24', 'learning_rate': '7.711e-05', 'epoch': '1.23'}
+{'loss': '1.741', 'grad_norm': '54.95', 'learning_rate': '7.418e-05', 'epoch': '1.259'}
+{'loss': '2.265', 'grad_norm': '124.6', 'learning_rate': '7.125e-05', 'epoch': '1.288'}
+{'loss': '1.895', 'grad_norm': '116.7', 'learning_rate': '6.833e-05', 'epoch': '1.317'}
+{'loss': '2.043', 'grad_norm': '95.94', 'learning_rate': '6.54e-05', 'epoch': '1.347'}
+{'loss': '1.523', 'grad_norm': '65.04', 'learning_rate': '6.247e-05', 'epoch': '1.376'}
+{'loss': '2.068', 'grad_norm': '76.32', 'learning_rate': '5.954e-05', 'epoch': '1.405'}
+{'loss': '2.291', 'grad_norm': '97.92', 'learning_rate': '5.662e-05', 'epoch': '1.434'}
+{'loss': '1.69', 'grad_norm': '31.26', 'learning_rate': '5.369e-05', 'epoch': '1.464'}
+{'loss': '1.9', 'grad_norm': '107.1', 'learning_rate': '5.076e-05', 'epoch': '1.493'}
+{'loss': '1.956', 'grad_norm': '118.6', 'learning_rate': '4.783e-05', 'epoch': '1.522'}
+{'loss': '1.744', 'grad_norm': '81.12', 'learning_rate': '4.491e-05', 'epoch': '1.552'}
+{'loss': '1.537', 'grad_norm': '132.5', 'learning_rate': '4.198e-05', 'epoch': '1.581'}
+{'loss': '1.564', 'grad_norm': '100', 'learning_rate': '3.905e-05', 'epoch': '1.61'}
+{'loss': '1.85', 'grad_norm': '51.31', 'learning_rate': '3.612e-05', 'epoch': '1.639'}
+{'loss': '1.641', 'grad_norm': '96.39', 'learning_rate': '3.32e-05', 'epoch': '1.669'}
+{'loss': '1.91', 'grad_norm': '108.7', 'learning_rate': '3.027e-05', 'epoch': '1.698'}
+{'loss': '1.839', 'grad_norm': '109.2', 'learning_rate': '2.734e-05', 'epoch': '1.727'}
+{'loss': '1.701', 'grad_norm': '78.34', 'learning_rate': '2.441e-05', 'epoch': '1.756'}
+{'loss': '1.584', 'grad_norm': '28.57', 'learning_rate': '2.149e-05', 'epoch': '1.786'}
+{'loss': '1.535', 'grad_norm': '86.89', 'learning_rate': '1.856e-05', 'epoch': '1.815'}
+{'loss': '1.559', 'grad_norm': '77.1', 'learning_rate': '1.563e-05', 'epoch': '1.844'}
+{'loss': '1.593', 'grad_norm': '12.98', 'learning_rate': '1.27e-05', 'epoch': '1.874'}
+{'loss': '1.913', 'grad_norm': '52.18', 'learning_rate': '9.778e-06', 'epoch': '1.903'}
+{'loss': '1.973', 'grad_norm': '29.57', 'learning_rate': '6.85e-06', 'epoch': '1.932'}
+{'loss': '1.793', 'grad_norm': '114.5', 'learning_rate': '3.923e-06', 'epoch': '1.961'}
+{'loss': '1.413', 'grad_norm': '96.26', 'learning_rate': '9.953e-07', 'epoch': '1.991'}
+{'train_runtime': '6622', 'train_samples_per_second': '8.254', 'train_steps_per_second': '0.516', 'train_loss': '3.154', 'epoch': '2'}
+[2026-12-12 17:29:50] edge_iiotset/Qwen2.5-1.5B_s42_noid: training done 6622s
+[2026-12-12 17:29:51]   eval 0/31,567
+[2026-12-12 17:31:26]   eval 4,000/31,567
+[2026-12-12 17:33:02]   eval 8,000/31,567
+[2026-12-12 17:34:38]   eval 12,000/31,567
+[2026-12-12 17:36:15]   eval 16,000/31,567
+[2026-12-12 17:37:54]   eval 20,000/31,567
+[2026-12-12 17:39:34]   eval 24,000/31,567
+[2026-12-12 17:41:16]   eval 28,000/31,567
+[2026-12-12 17:42:46]   eval 0/3,002
+[2026-12-12 17:44:00] [edge_iiotset/Qwen2.5-1.5B_s42_noid] macroF1=0.9001 (present 0.9001) acc=0.9172 device=0.8944 AUROC=1.0
+[2026-12-12 17:44:00] ALL DONE
+=== 2026-12-12 17:44:01 GPU0 noid control finished

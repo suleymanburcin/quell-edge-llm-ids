@@ -1,0 +1,882 @@
+{
+ "dataset": "nbaiot",
+ "seed": 42,
+ "holdout": "family",
+ "benign": "benign",
+ "protocol": {
+  "train_rows": "splits/v5 train_s42 minus held-out class rows (TRAIN_CAP=2000/class)",
+  "epochs": 2,
+  "eval_rows": "fixed v5 eval subset; H/benign/known each capped at 5000 (seed 0)",
+  "score": "1 - P(benign)",
+  "fpr_targets": [
+   0.01,
+   0.05
+  ],
+  "max_len_rule": "q.maxlen_rule on the full training pool (same L as the main run)",
+  "hyperparameters": "RF/XGB/MLP as 31_v5_classic.py (n_jobs=1); QLoRA / ModernBERT as 32_v5_detect.py"
+ },
+ "fold_members": {
+  "gafgyt": [
+   "gafgyt_combo",
+   "gafgyt_junk",
+   "gafgyt_scan",
+   "gafgyt_tcp",
+   "gafgyt_udp"
+  ],
+  "mirai": [
+   "mirai_ack",
+   "mirai_scan",
+   "mirai_syn",
+   "mirai_udp",
+   "mirai_udpplain"
+  ]
+ },
+ "folds": {
+  "gafgyt": {
+   "mlp": {
+    "unseen_recall": 0.3178,
+    "benign_fpr": 0.0148,
+    "known_recall": 1.0,
+    "n_unseen": 5000,
+    "n_benign": 5000,
+    "n_known": 5000,
+    "auroc_unseen": 0.9861,
+    "auroc_known": 0.9897,
+    "recall_at_fpr_roc_point": {
+     "0.01": {
+      "threshold": 1.0,
+      "unseen_recall": 0.0,
+      "known_recall": 0.0,
+      "achieved_benign_fpr": 0.0
+     },
+     "0.05": {
+      "threshold": 9.5367431640625e-07,
+      "unseen_recall": 0.9986,
+      "known_recall": 1.0,
+      "achieved_benign_fpr": 0.0394
+     }
+    },
+    "recall_at_fpr_val_threshold": {
+     "0.01": {
+      "threshold": 0.050103843212127686,
+      "unseen_recall": 0.9708,
+      "known_recall": 1.0,
+      "test_benign_fpr": 0.0154,
+      "val_benign_fpr": 0.0095,
+      "n_val_benign": 2000
+     },
+     "0.05": {
+      "threshold": 5.9604644775390625e-06,
+      "unseen_recall": 0.9986,
+      "known_recall": 1.0,
+      "test_benign_fpr": 0.0278,
+      "val_benign_fpr": 0.0495,
+      "n_val_benign": 2000
+     }
+    },
+    "fold": "gafgyt",
+    "members": [
+     "gafgyt_combo",
+     "gafgyt_junk",
+     "gafgyt_scan",
+     "gafgyt_tcp",
+     "gafgyt_udp"
+    ],
+    "det": "mlp",
+    "n_train": 12000,
+    "K": 6,
+    "seed": 42,
+    "sec": 3
+   },
+   "modernbert": {
+    "unseen_recall": 0.6436,
+    "benign_fpr": 0.0024,
+    "known_recall": 0.9996,
+    "n_unseen": 5000,
+    "n_benign": 5000,
+    "n_known": 5000,
+    "auroc_unseen": 0.9756,
+    "auroc_known": 1.0,
+    "recall_at_fpr_roc_point": {
+     "0.01": {
+      "threshold": 0.040787339210510254,
+      "unseen_recall": 0.6456,
+      "known_recall": 0.9998,
+      "achieved_benign_fpr": 0.0098
+     },
+     "0.05": {
+      "threshold": 0.00058746337890625,
+      "unseen_recall": 0.75,
+      "known_recall": 1.0,
+      "achieved_benign_fpr": 0.0498
+     }
+    },
+    "recall_at_fpr_val_threshold": {
+     "0.01": {
+      "threshold": 0.999927282333374,
+      "unseen_recall": 0.6332,
+      "known_recall": 0.9986,
+      "test_benign_fpr": 0.0002,
+      "val_benign_fpr": 0.0095,
+      "n_val_benign": 2000
+     },
+     "0.05": {
+      "threshold": 0.001548171043395996,
+      "unseen_recall": 0.6728,
+      "known_recall": 1.0,
+      "test_benign_fpr": 0.0352,
+      "val_benign_fpr": 0.0495,
+      "n_val_benign": 2000
+     }
+    },
+    "fold": "gafgyt",
+    "members": [
+     "gafgyt_combo",
+     "gafgyt_junk",
+     "gafgyt_scan",
+     "gafgyt_tcp",
+     "gafgyt_udp"
+    ],
+    "det": "modernbert",
+    "n_train": 12000,
+    "K": 6,
+    "seed": 42,
+    "sec": 1890,
+    "model": "answerdotai/ModernBERT-base",
+    "max_len": 1680,
+    "max_len_main_run": 1680,
+    "len_stats": {
+     "p50": 1621.0,
+     "p99": 1664.0199999999995,
+     "max": 1701,
+     "max_len": 1680,
+     "trunc_rate": 0.005666666666666667,
+     "n": 3000
+    },
+    "lr": 5e-05,
+    "bs": 8,
+    "ga": 2,
+    "train_s": 1540,
+    "resumed_from": null,
+    "peak_gpu_mem_gb": 12.01
+   },
+   "qwen15": {
+    "unseen_recall": 0.3472,
+    "benign_fpr": 0.0004,
+    "known_recall": 0.9998,
+    "n_unseen": 5000,
+    "n_benign": 5000,
+    "n_known": 5000,
+    "auroc_unseen": 0.999,
+    "auroc_known": 1.0,
+    "recall_at_fpr_roc_point": {
+     "0.01": {
+      "threshold": 0.00034940242767333984,
+      "unseen_recall": 0.9974,
+      "known_recall": 1.0,
+      "achieved_benign_fpr": 0.0098
+     },
+     "0.05": {
+      "threshold": 1.3947486877441406e-05,
+      "unseen_recall": 0.9988,
+      "known_recall": 1.0,
+      "achieved_benign_fpr": 0.0496
+     }
+    },
+    "recall_at_fpr_val_threshold": {
+     "0.01": {
+      "threshold": 0.0019306540489196777,
+      "unseen_recall": 0.9956,
+      "known_recall": 1.0,
+      "test_benign_fpr": 0.004,
+      "val_benign_fpr": 0.0095,
+      "n_val_benign": 2000
+     },
+     "0.05": {
+      "threshold": 5.4836273193359375e-06,
+      "unseen_recall": 0.9992,
+      "known_recall": 1.0,
+      "test_benign_fpr": 0.0664,
+      "val_benign_fpr": 0.0495,
+      "n_val_benign": 2000
+     }
+    },
+    "fold": "gafgyt",
+    "members": [
+     "gafgyt_combo",
+     "gafgyt_junk",
+     "gafgyt_scan",
+     "gafgyt_tcp",
+     "gafgyt_udp"
+    ],
+    "det": "qwen15",
+    "n_train": 12000,
+    "K": 6,
+    "seed": 42,
+    "sec": 4017,
+    "model": "Qwen/Qwen2.5-1.5B",
+    "max_len": 1727,
+    "max_len_main_run": 1727,
+    "len_stats": {
+     "p50": 1524.0,
+     "p99": 1711.039999999999,
+     "max": 1839,
+     "max_len": 1727,
+     "trunc_rate": 0.009,
+     "n": 3000
+    },
+    "lr": 0.0002,
+    "bs": 2,
+    "ga": 8,
+    "train_s": 2350,
+    "resumed_from": "/home/workspace/quell-edge-llm-ids/models/v5/ckpt/gen_nbaiot_gafgyt_Qwen2.5-1.5B_s42/checkpoint-1200",
+    "peak_gpu_mem_gb": 3.49
+   },
+   "rf": {
+    "unseen_recall": 0.3344,
+    "benign_fpr": 0.0014,
+    "known_recall": 1.0,
+    "n_unseen": 5000,
+    "n_benign": 5000,
+    "n_known": 5000,
+    "auroc_unseen": 0.9982,
+    "auroc_known": 1.0,
+    "recall_at_fpr_roc_point": {
+     "0.01": {
+      "threshold": 0.09333333333333338,
+      "unseen_recall": 0.9996,
+      "known_recall": 1.0,
+      "achieved_benign_fpr": 0.0096
+     },
+     "0.05": {
+      "threshold": 0.07333333333333336,
+      "unseen_recall": 0.9996,
+      "known_recall": 1.0,
+      "achieved_benign_fpr": 0.0474
+     }
+    },
+    "recall_at_fpr_val_threshold": {
+     "0.01": {
+      "threshold": 0.64,
+      "unseen_recall": 0.3342,
+      "known_recall": 1.0,
+      "test_benign_fpr": 0.0014,
+      "val_benign_fpr": 0.009,
+      "n_val_benign": 2000
+     },
+     "0.05": {
+      "threshold": 0.01666666666666672,
+      "unseen_recall": 0.9998,
+      "known_recall": 1.0,
+      "test_benign_fpr": 0.5012,
+      "val_benign_fpr": 0.0465,
+      "n_val_benign": 2000
+     }
+    },
+    "fold": "gafgyt",
+    "members": [
+     "gafgyt_combo",
+     "gafgyt_junk",
+     "gafgyt_scan",
+     "gafgyt_tcp",
+     "gafgyt_udp"
+    ],
+    "det": "rf",
+    "n_train": 12000,
+    "K": 6,
+    "seed": 42,
+    "sec": 4
+   },
+   "xgb": {
+    "unseen_recall": 0.2332,
+    "benign_fpr": 0.0016,
+    "known_recall": 1.0,
+    "n_unseen": 5000,
+    "n_benign": 5000,
+    "n_known": 5000,
+    "auroc_unseen": 0.9957,
+    "auroc_known": 1.0,
+    "recall_at_fpr_roc_point": {
+     "0.01": {
+      "threshold": 0.024898529052734375,
+      "unseen_recall": 0.972,
+      "known_recall": 1.0,
+      "achieved_benign_fpr": 0.0098
+     },
+     "0.05": {
+      "threshold": 0.0007529258728027344,
+      "unseen_recall": 0.9994,
+      "known_recall": 1.0,
+      "achieved_benign_fpr": 0.0498
+     }
+    },
+    "recall_at_fpr_val_threshold": {
+     "0.01": {
+      "threshold": 0.18396395444869995,
+      "unseen_recall": 0.3284,
+      "known_recall": 1.0,
+      "test_benign_fpr": 0.0042,
+      "val_benign_fpr": 0.002,
+      "n_val_benign": 2000
+     },
+     "0.05": {
+      "threshold": 0.00047588348388671875,
+      "unseen_recall": 0.9994,
+      "known_recall": 1.0,
+      "test_benign_fpr": 0.0644,
+      "val_benign_fpr": 0.0495,
+      "n_val_benign": 2000
+     }
+    },
+    "fold": "gafgyt",
+    "members": [
+     "gafgyt_combo",
+     "gafgyt_junk",
+     "gafgyt_scan",
+     "gafgyt_tcp",
+     "gafgyt_udp"
+    ],
+    "det": "xgb",
+    "n_train": 12000,
+    "K": 6,
+    "seed": 42,
+    "sec": 3
+   }
+  },
+  "mirai": {
+   "mlp": {
+    "unseen_recall": 0.799,
+    "benign_fpr": 0.007,
+    "known_recall": 0.9992,
+    "n_unseen": 5000,
+    "n_benign": 5000,
+    "n_known": 5000,
+    "auroc_unseen": 0.883,
+    "auroc_known": 0.9978,
+    "recall_at_fpr_roc_point": {
+     "0.01": {
+      "threshold": 0.19569408893585205,
+      "unseen_recall": 0.8186,
+      "known_recall": 0.9994,
+      "achieved_benign_fpr": 0.0098
+     },
+     "0.05": {
+      "threshold": 0.0014563798904418945,
+      "unseen_recall": 0.863,
+      "known_recall": 0.9994,
+      "achieved_benign_fpr": 0.0498
+     }
+    },
+    "recall_at_fpr_val_threshold": {
+     "0.01": {
+      "threshold": 0.997121274471283,
+      "unseen_recall": 0.7002,
+      "known_recall": 0.9976,
+      "test_benign_fpr": 0.0024,
+      "val_benign_fpr": 0.0095,
+      "n_val_benign": 2000
+     },
+     "0.05": {
+      "threshold": 0.1752408742904663,
+      "unseen_recall": 0.8196,
+      "known_recall": 0.9994,
+      "test_benign_fpr": 0.0104,
+      "val_benign_fpr": 0.0495,
+      "n_val_benign": 2000
+     }
+    },
+    "fold": "mirai",
+    "members": [
+     "mirai_ack",
+     "mirai_scan",
+     "mirai_syn",
+     "mirai_udp",
+     "mirai_udpplain"
+    ],
+    "det": "mlp",
+    "n_train": 12000,
+    "K": 6,
+    "seed": 42,
+    "sec": 3
+   },
+   "modernbert": {
+    "unseen_recall": 0.2068,
+    "benign_fpr": 0.0016,
+    "known_recall": 0.9998,
+    "n_unseen": 5000,
+    "n_benign": 5000,
+    "n_known": 5000,
+    "auroc_unseen": 0.8801,
+    "auroc_known": 0.9998,
+    "recall_at_fpr_roc_point": {
+     "0.01": {
+      "threshold": 0.0031369924545288086,
+      "unseen_recall": 0.6484,
+      "known_recall": 1.0,
+      "achieved_benign_fpr": 0.0098
+     },
+     "0.05": {
+      "threshold": 0.00029844045639038086,
+      "unseen_recall": 0.8294,
+      "known_recall": 1.0,
+      "achieved_benign_fpr": 0.0498
+     }
+    },
+    "recall_at_fpr_val_threshold": {
+     "0.01": {
+      "threshold": 0.005079329013824463,
+      "unseen_recall": 0.5768,
+      "known_recall": 1.0,
+      "test_benign_fpr": 0.0074,
+      "val_benign_fpr": 0.0095,
+      "n_val_benign": 2000
+     },
+     "0.05": {
+      "threshold": 0.00043016672134399414,
+      "unseen_recall": 0.8178,
+      "known_recall": 1.0,
+      "test_benign_fpr": 0.0368,
+      "val_benign_fpr": 0.0495,
+      "n_val_benign": 2000
+     }
+    },
+    "fold": "mirai",
+    "members": [
+     "mirai_ack",
+     "mirai_scan",
+     "mirai_syn",
+     "mirai_udp",
+     "mirai_udpplain"
+    ],
+    "det": "modernbert",
+    "n_train": 12000,
+    "K": 6,
+    "seed": 42,
+    "sec": 1893,
+    "model": "answerdotai/ModernBERT-base",
+    "max_len": 1680,
+    "max_len_main_run": 1680,
+    "len_stats": {
+     "p50": 1621.0,
+     "p99": 1664.0199999999995,
+     "max": 1701,
+     "max_len": 1680,
+     "trunc_rate": 0.005666666666666667,
+     "n": 3000
+    },
+    "lr": 5e-05,
+    "bs": 8,
+    "ga": 2,
+    "train_s": 1550,
+    "resumed_from": null,
+    "peak_gpu_mem_gb": 12.01
+   },
+   "qwen15": {
+    "unseen_recall": 0.9994,
+    "benign_fpr": 0.0038,
+    "known_recall": 0.9992,
+    "n_unseen": 5000,
+    "n_benign": 5000,
+    "n_known": 5000,
+    "auroc_unseen": 1.0,
+    "auroc_known": 0.9998,
+    "recall_at_fpr_roc_point": {
+     "0.01": {
+      "threshold": 0.09649544954299927,
+      "unseen_recall": 0.9998,
+      "known_recall": 0.9992,
+      "achieved_benign_fpr": 0.0098
+     },
+     "0.05": {
+      "threshold": 0.0001188516616821289,
+      "unseen_recall": 1.0,
+      "known_recall": 0.9994,
+      "achieved_benign_fpr": 0.0498
+     }
+    },
+    "recall_at_fpr_val_threshold": {
+     "0.01": {
+      "threshold": 0.00377500057220459,
+      "unseen_recall": 0.9998,
+      "known_recall": 0.9994,
+      "test_benign_fpr": 0.018,
+      "val_benign_fpr": 0.0095,
+      "n_val_benign": 2000
+     },
+     "0.05": {
+      "threshold": 5.519390106201172e-05,
+      "unseen_recall": 1.0,
+      "known_recall": 0.9996,
+      "test_benign_fpr": 0.0862,
+      "val_benign_fpr": 0.0495,
+      "n_val_benign": 2000
+     }
+    },
+    "fold": "mirai",
+    "members": [
+     "mirai_ack",
+     "mirai_scan",
+     "mirai_syn",
+     "mirai_udp",
+     "mirai_udpplain"
+    ],
+    "det": "qwen15",
+    "n_train": 12000,
+    "K": 6,
+    "seed": 42,
+    "sec": 13376,
+    "model": "Qwen/Qwen2.5-1.5B",
+    "max_len": 1727,
+    "max_len_main_run": 1727,
+    "len_stats": {
+     "p50": 1524.0,
+     "p99": 1711.039999999999,
+     "max": 1839,
+     "max_len": 1727,
+     "trunc_rate": 0.009,
+     "n": 3000
+    },
+    "lr": 0.0002,
+    "bs": 2,
+    "ga": 8,
+    "train_s": 11712,
+    "resumed_from": null,
+    "peak_gpu_mem_gb": 3.49
+   },
+   "rf": {
+    "unseen_recall": 0.9998,
+    "benign_fpr": 0.0016,
+    "known_recall": 0.9986,
+    "n_unseen": 5000,
+    "n_benign": 5000,
+    "n_known": 5000,
+    "auroc_unseen": 1.0,
+    "auroc_known": 1.0,
+    "recall_at_fpr_roc_point": {
+     "0.01": {
+      "threshold": 0.18999999999999995,
+      "unseen_recall": 0.9998,
+      "known_recall": 0.9994,
+      "achieved_benign_fpr": 0.0098
+     },
+     "0.05": {
+      "threshold": 0.040000000000000036,
+      "unseen_recall": 1.0,
+      "known_recall": 1.0,
+      "achieved_benign_fpr": 0.0484
+     }
+    },
+    "recall_at_fpr_val_threshold": {
+     "0.01": {
+      "threshold": 0.8066666666666666,
+      "unseen_recall": 0.9998,
+      "known_recall": 0.9982,
+      "test_benign_fpr": 0.0004,
+      "val_benign_fpr": 0.0095,
+      "n_val_benign": 2000
+     },
+     "0.05": {
+      "threshold": 0.07333333333333336,
+      "unseen_recall": 1.0,
+      "known_recall": 0.9998,
+      "test_benign_fpr": 0.0282,
+      "val_benign_fpr": 0.0495,
+      "n_val_benign": 2000
+     }
+    },
+    "fold": "mirai",
+    "members": [
+     "mirai_ack",
+     "mirai_scan",
+     "mirai_syn",
+     "mirai_udp",
+     "mirai_udpplain"
+    ],
+    "det": "rf",
+    "n_train": 12000,
+    "K": 6,
+    "seed": 42,
+    "sec": 4
+   },
+   "xgb": {
+    "unseen_recall": 0.9988,
+    "benign_fpr": 0.0006,
+    "known_recall": 0.9992,
+    "n_unseen": 5000,
+    "n_benign": 5000,
+    "n_known": 5000,
+    "auroc_unseen": 0.9999,
+    "auroc_known": 1.0,
+    "recall_at_fpr_roc_point": {
+     "0.01": {
+      "threshold": 0.03016871213912964,
+      "unseen_recall": 0.9998,
+      "known_recall": 0.9998,
+      "achieved_benign_fpr": 0.0098
+     },
+     "0.05": {
+      "threshold": 0.0005015134811401367,
+      "unseen_recall": 1.0,
+      "known_recall": 1.0,
+      "achieved_benign_fpr": 0.0498
+     }
+    },
+    "recall_at_fpr_val_threshold": {
+     "0.01": {
+      "threshold": 0.07273024320602417,
+      "unseen_recall": 0.9998,
+      "known_recall": 0.9998,
+      "test_benign_fpr": 0.0054,
+      "val_benign_fpr": 0.0095,
+      "n_val_benign": 2000
+     },
+     "0.05": {
+      "threshold": 0.0007578134536743164,
+      "unseen_recall": 1.0,
+      "known_recall": 1.0,
+      "test_benign_fpr": 0.0402,
+      "val_benign_fpr": 0.0495,
+      "n_val_benign": 2000
+     }
+    },
+    "fold": "mirai",
+    "members": [
+     "mirai_ack",
+     "mirai_scan",
+     "mirai_syn",
+     "mirai_udp",
+     "mirai_udpplain"
+    ],
+    "det": "xgb",
+    "n_train": 12000,
+    "K": 6,
+    "seed": 42,
+    "sec": 4
+   }
+  }
+ },
+ "summary": {
+  "mlp": {
+   "n_folds": 2,
+   "unseen_recall": {
+    "mean": 0.5584,
+    "min": 0.3178,
+    "n": 2
+   },
+   "benign_fpr": {
+    "mean": 0.0109,
+    "min": 0.007,
+    "n": 2
+   },
+   "known_recall": {
+    "mean": 0.9996,
+    "min": 0.9992,
+    "n": 2
+   },
+   "auroc_unseen": {
+    "mean": 0.9345,
+    "min": 0.883,
+    "n": 2
+   },
+   "unseen_recall_at_fpr0.01_roc": {
+    "mean": 0.4093,
+    "min": 0.0,
+    "n": 2
+   },
+   "unseen_recall_at_fpr0.05_roc": {
+    "mean": 0.9308,
+    "min": 0.863,
+    "n": 2
+   },
+   "unseen_recall_at_fpr0.01_val": {
+    "mean": 0.8355,
+    "min": 0.7002,
+    "n": 2
+   },
+   "unseen_recall_at_fpr0.05_val": {
+    "mean": 0.9091,
+    "min": 0.8196,
+    "n": 2
+   }
+  },
+  "modernbert": {
+   "n_folds": 2,
+   "unseen_recall": {
+    "mean": 0.4252,
+    "min": 0.2068,
+    "n": 2
+   },
+   "benign_fpr": {
+    "mean": 0.002,
+    "min": 0.0016,
+    "n": 2
+   },
+   "known_recall": {
+    "mean": 0.9997,
+    "min": 0.9996,
+    "n": 2
+   },
+   "auroc_unseen": {
+    "mean": 0.9279,
+    "min": 0.8801,
+    "n": 2
+   },
+   "unseen_recall_at_fpr0.01_roc": {
+    "mean": 0.647,
+    "min": 0.6456,
+    "n": 2
+   },
+   "unseen_recall_at_fpr0.05_roc": {
+    "mean": 0.7897,
+    "min": 0.75,
+    "n": 2
+   },
+   "unseen_recall_at_fpr0.01_val": {
+    "mean": 0.605,
+    "min": 0.5768,
+    "n": 2
+   },
+   "unseen_recall_at_fpr0.05_val": {
+    "mean": 0.7453,
+    "min": 0.6728,
+    "n": 2
+   }
+  },
+  "qwen15": {
+   "n_folds": 2,
+   "unseen_recall": {
+    "mean": 0.6733,
+    "min": 0.3472,
+    "n": 2
+   },
+   "benign_fpr": {
+    "mean": 0.0021,
+    "min": 0.0004,
+    "n": 2
+   },
+   "known_recall": {
+    "mean": 0.9995,
+    "min": 0.9992,
+    "n": 2
+   },
+   "auroc_unseen": {
+    "mean": 0.9995,
+    "min": 0.999,
+    "n": 2
+   },
+   "unseen_recall_at_fpr0.01_roc": {
+    "mean": 0.9986,
+    "min": 0.9974,
+    "n": 2
+   },
+   "unseen_recall_at_fpr0.05_roc": {
+    "mean": 0.9994,
+    "min": 0.9988,
+    "n": 2
+   },
+   "unseen_recall_at_fpr0.01_val": {
+    "mean": 0.9977,
+    "min": 0.9956,
+    "n": 2
+   },
+   "unseen_recall_at_fpr0.05_val": {
+    "mean": 0.9996,
+    "min": 0.9992,
+    "n": 2
+   }
+  },
+  "rf": {
+   "n_folds": 2,
+   "unseen_recall": {
+    "mean": 0.6671,
+    "min": 0.3344,
+    "n": 2
+   },
+   "benign_fpr": {
+    "mean": 0.0015,
+    "min": 0.0014,
+    "n": 2
+   },
+   "known_recall": {
+    "mean": 0.9993,
+    "min": 0.9986,
+    "n": 2
+   },
+   "auroc_unseen": {
+    "mean": 0.9991,
+    "min": 0.9982,
+    "n": 2
+   },
+   "unseen_recall_at_fpr0.01_roc": {
+    "mean": 0.9997,
+    "min": 0.9996,
+    "n": 2
+   },
+   "unseen_recall_at_fpr0.05_roc": {
+    "mean": 0.9998,
+    "min": 0.9996,
+    "n": 2
+   },
+   "unseen_recall_at_fpr0.01_val": {
+    "mean": 0.667,
+    "min": 0.3342,
+    "n": 2
+   },
+   "unseen_recall_at_fpr0.05_val": {
+    "mean": 0.9999,
+    "min": 0.9998,
+    "n": 2
+   }
+  },
+  "xgb": {
+   "n_folds": 2,
+   "unseen_recall": {
+    "mean": 0.616,
+    "min": 0.2332,
+    "n": 2
+   },
+   "benign_fpr": {
+    "mean": 0.0011,
+    "min": 0.0006,
+    "n": 2
+   },
+   "known_recall": {
+    "mean": 0.9996,
+    "min": 0.9992,
+    "n": 2
+   },
+   "auroc_unseen": {
+    "mean": 0.9978,
+    "min": 0.9957,
+    "n": 2
+   },
+   "unseen_recall_at_fpr0.01_roc": {
+    "mean": 0.9859,
+    "min": 0.972,
+    "n": 2
+   },
+   "unseen_recall_at_fpr0.05_roc": {
+    "mean": 0.9997,
+    "min": 0.9994,
+    "n": 2
+   },
+   "unseen_recall_at_fpr0.01_val": {
+    "mean": 0.6641,
+    "min": 0.3284,
+    "n": 2
+   },
+   "unseen_recall_at_fpr0.05_val": {
+    "mean": 0.9997,
+    "min": 0.9994,
+    "n": 2
+   }
+  }
+ },
+ "complete": {
+  "mlp": true,
+  "modernbert": true,
+  "qwen15": true,
+  "rf": true,
+  "xgb": true
+ }
+}

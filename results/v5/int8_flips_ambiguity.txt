@@ -1,0 +1,12 @@
+QUELL v5 — Edge-IIoTset, Qwen2.5-1.5B seed 42: where do LLM.int8() and the trained NF4 detector disagree?
+Ambiguous record = its exact strict-set feature vector (41 features) also occurs with another label in the v5
+evaluation set (full test partition, 31,567 records; see edge_label_ambiguity.txt).
+Inputs: results/v5/preds/edge_iiotset_v5_Qwen2.5-1.5B_s42.npz (NF4, 32_v5_detect.py) and
+        results/v5/preds/edge_iiotset_v5_Qwen2.5-1.5B_s42_int8.npz (LLM.int8(), 43_v5_quant.py).
+Produced on 2026-12-13 (YPB host) with:
+  E=df.iloc[ev]; amb=(E.groupby(E[f].astype(str).agg('|'.join,axis=1))[lab].transform('nunique')>1).values
+  P[k]=classes[eval_proba.argmax(1)];  flip = P['nf4'] != P['int8'];  f1_score(..., average='macro')
+
+flipped: 2902 of 31567 | on ambiguous records: 2896 | on unique records: 6
+nf4 macroF1 all=0.7351  unique only=0.9954  ambiguous only=0.4527
+int8 macroF1 all=0.7527  unique only=0.9953  ambiguous only=0.4841

@@ -1,0 +1,69 @@
+{
+ "device": "bluefin-desktop",
+ "machine": "aarch64",
+ "threads": 6,
+ "sklearn": "1.7.2",
+ "xgboost": "3.2.0",
+ "onnxruntime": "1.24.0",
+ "ort_providers": [
+  "TensorrtExecutionProvider",
+  "CUDAExecutionProvider",
+  "CPUExecutionProvider"
+ ],
+ "idle_w": 6.032,
+ "dataset": "nbaiot",
+ "n_device": 3003,
+ "n_features": 115,
+ "classic": {},
+ "modernbert": {
+  "cuda": {
+   "provider": "cuda",
+   "n": 300,
+   "max_len": 1680,
+   "tokens_mean": 1611.7,
+   "macro_f1_on_rows": 0.9923,
+   "batch1_latency_ms": {
+    "mean": 476.0,
+    "p50": 494.9,
+    "p95": 513.2
+   },
+   "batch1_energy": {
+    "energy_mj": 9825.55,
+    "energy_net_mj": 6954.33
+   },
+   "power_batch1": {
+    "mean_w": 20.642,
+    "max_w": 20.916,
+    "n_samples": 1363,
+    "ram_peak_mb": 3562,
+    "ram_min_mb": 3549,
+    "swap_peak_mb": 1,
+    "tj_max_c": 69.031,
+    "gpu_util_mean": 98.7,
+    "idle_w": 6.032,
+    "net_mean_w": 14.61
+   },
+   "batched_bs": 4,
+   "batched_throughput_per_s": 2.22,
+   "batched_energy_per_record": {
+    "energy_mj": 9364.354,
+    "energy_net_mj": 6651.3
+   },
+   "power_batched": {
+    "mean_w": 20.82,
+    "max_w": 21.148,
+    "n_samples": 688,
+    "ram_peak_mb": 4605,
+    "ram_min_mb": 3560,
+    "swap_peak_mb": 1,
+    "tj_max_c": 69.718,
+    "gpu_util_mean": 98.3,
+    "idle_w": 6.032,
+    "net_mean_w": 14.788
+   }
+  },
+  "workstation_onnx_macro_f1_device": 0.9922,
+  "onnx_file_mb": 571.3
+ },
+ "peak_rss_mb": 4096
+}

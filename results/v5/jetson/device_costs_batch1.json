@@ -1,0 +1,81 @@
+{
+ "_source": "Jetson Orin Nano Super, MAXN_SUPER, batch 1; latency_ms = mean batch-1 latency, energy_mJ = energy per record net of idle power (results/v5/jetson). Classical detectors: ONNX Runtime, CPU; ModernBERT-base: ONNX Runtime, GPU; Qwen2.5: GGUF Q8_0, llama.cpp, at each dataset's length.",
+ "edge_iiotset": {
+  "rf": {
+   "latency_ms": 0.042,
+   "energy_mJ": 0.18
+  },
+  "xgb": {
+   "latency_ms": 0.063,
+   "energy_mJ": 0.29
+  },
+  "mlp": {
+   "latency_ms": 0.055,
+   "energy_mJ": 0.069
+  },
+  "ModernBERT-base": {
+   "latency_ms": 79.1,
+   "energy_mJ": 1150.308
+  },
+  "Qwen2.5-1.5B": {
+   "latency_ms": 240.4,
+   "energy_mJ": 2675.145
+  },
+  "Qwen2.5-0.5B": {
+   "latency_ms": 104.9,
+   "energy_mJ": 1143.102
+  }
+ },
+ "ciciot2023": {
+  "rf": {
+   "latency_ms": 0.085,
+   "energy_mJ": 0.367
+  },
+  "xgb": {
+   "latency_ms": 0.166,
+   "energy_mJ": 0.88
+  },
+  "mlp": {
+   "latency_ms": 0.058,
+   "energy_mJ": 0.07
+  },
+  "ModernBERT-base": {
+   "latency_ms": 57.5,
+   "energy_mJ": 817.471
+  },
+  "Qwen2.5-1.5B": {
+   "latency_ms": 242.9,
+   "energy_mJ": 2670.263
+  },
+  "Qwen2.5-0.5B": {
+   "latency_ms": 105.7,
+   "energy_mJ": 1133.281
+  }
+ },
+ "nbaiot": {
+  "rf": {
+   "latency_ms": 0.039,
+   "energy_mJ": 0.168
+  },
+  "xgb": {
+   "latency_ms": 0.047,
+   "energy_mJ": 0.21
+  },
+  "mlp": {
+   "latency_ms": 0.06,
+   "energy_mJ": 0.077
+  },
+  "ModernBERT-base": {
+   "latency_ms": 476.0,
+   "energy_mJ": 6954.33
+  },
+  "Qwen2.5-1.5B": {
+   "latency_ms": 804.8,
+   "energy_mJ": 9161.19
+  },
+  "Qwen2.5-0.5B": {
+   "latency_ms": 313.7,
+   "energy_mJ": 3539.517
+  }
+ }
+}

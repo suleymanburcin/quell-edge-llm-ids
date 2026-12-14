@@ -1,0 +1,4 @@
+Format,Macro-F1,Acc.,Agree. (%),"F1, eps = 0.1",Evasion (%)
+"NF4, trained detector (QLoRA)",0.7351,0.7699,—,0.254,11.0
+"FP16, merged into de-quantized base",0.7352,0.7699,99.99,0.259,11.1
+LLM.int8() of the merged model,0.7527,0.7752,90.8,0.273,10.5
